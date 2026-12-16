@@ -1,23 +1,27 @@
 # Kevin Jiang — Portfolio
 
-**Theme: "The Messenger Between Atoms & Agents."** Hermes carried messages between worlds. This site
-casts Kevin as the go-between for physical engineering (CAD, gliders, detonation engines) and AI agents
-(XVANT, Mirum, Intent).
+**Theme: The Museum of Mirum.** The site tells the story of [Mirum](https://github.com/Azrkiel/Mirum),
+Kevin's text-to-CAD system, as five galleries in the order it grew:
 
-- **Look:** single-ink electric blue with thin condensed display type (Antonio), mono body text
-  (IBM Plex Mono), sunburst engravings and film grain. Press `i` or the ◐ icon to switch to blue ink on paper.
-- **Hero art:** an adjustable **polyhedral glider**, adapted from [Mirum](https://github.com/Azrkiel/Mirum).
-  Drag to rotate; change wingspan, root chord, taper and effective dihedral below the canvas.
+| Gallery | Era | Exhibit |
+|---|---|---|
+| 01 Airfoils | April 2026 | Live NACA 4-digit explorer, plus the adjustable polyhedral glider and its flight lab |
+| 02 Geometries | Apr–May | The generation pipeline, the seven domains and the evaluation scores |
+| 03 Rocket nozzles | May–Nov | A regen-cooled nozzle whose helical channel count you can change (12–120) |
+| 04 Dragsters | November | Wedge, teardrop and narrow-waist CO2 dragsters rendered by Mirum |
+| 05 The kernel | Nov–now | Stage gates N0–N4 of the Rust geometry kernel |
+
+- **Look:** one dark theme, IBM Plex Sans and Mono, a single blue accent and a blueprint grid behind exhibits.
+  All sizes, spacing, radii and colours come from the tokens at the top of `styles.css`.
+- **Hero:** a wireframe solid that switches between a box and a box with a through-hole while its
+  vertex, edge, face and inner-loop counts are checked against Euler–Poincaré. Drag to rotate, double-click to switch.
+- **Floor plan:** the gallery bar sticks under the nav and marks the room you're in.
 - **Flight lab:** click **Fly glider** or run `fly` in the console for a four-second flight. An optional
   public alias (default `Anonymous`) and the frozen design are logged to the shared leaderboard.
   `leaderboard` opens the top ten, including each wing's specifications. Reduced motion skips travel.
-- **Agent console:** press `~`, `` ` `` or `Ctrl/⌘ K` (or click *Open Console*). Try `help`, `ls`,
-  `open mirum`, `wins`, `research`, `fly`, `sudo hire kevin`.
-- **Broadcast player:** a mini browser window at the top of Dispatches that cycles through projects like a
-  playlist. Live apps (SignLine, Speak Up, Intent) load inside it on demand, Venn and Benchwarmers play their
-  YouTube demos, and the ⧉ button pops it out into a draggable floating mini-player. Edit the `items` list in
-  `main.js` to change what plays. Console: `play <name>`, `popout`.
-- Sections follow an agent's anatomy: Ⅰ Memory · Ⅱ Skills · Ⅲ Dispatches · Ⅳ Research · Ⅴ Trail · Ⅵ Summon.
+- **Console:** press `~`, `` ` `` or `Ctrl/⌘ K`. Try `help`, `tour`, `gallery 3`, `naca 4415`,
+  `channels 96`, `kernel`, `fly`, `sudo hire kevin`. There's also a hidden file for `ls -a`.
+- **Staff only:** earlier jobs and volunteering sit behind the footer's *Staff only* door.
 
 No framework, dependencies or build step. The browser uses HTML/CSS/Canvas; the optional Node server
 adds shared rankings with SQLite. `glider-model.js` is used by both browser and server.
