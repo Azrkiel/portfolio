@@ -561,10 +561,9 @@ html:not(.has-claude) .no-claude{display:block}
       <div class="cap"><span>Real results for five submitted thicknesses</span><span>The 6.56 mm part sits inside the solver's error band, so it is called inconclusive, not passed</span></div>
     </div>
 
-    <dl class="facts rv" style="--n:3">
+    <dl class="facts rv" style="--n:2">
       <div><dt class="acc">78/82</dt><dd>evaluation prompts produced a valid part (full run, May 26, 2026)</dd></div>
       <div><dt>&lt;0.05%</dt><dd>gap between Mirum's FEA grader and CalculiX on every control part</dd></div>
-      <div><dt>vs SOTA</dt><dd>Mirum against frontier models and Zoo on the same 82 prompts <span class="ph">fill in: head-to-head result</span></dd></div>
     </dl>
 
     <div class="about rv">
@@ -574,7 +573,7 @@ html:not(.has-claude) .no-claude{display:block}
       </div>
       <div class="side">
         <div><p class="k">// stack</p><p>Python · Gemini · CadQuery · OpenCASCADE · PicoGK · XFOIL · CalculiX · FastAPI · Docker</p></div>
-        <div><p class="k">// fine-tune</p><p>Qwen2.5-Coder-7B with LoRA, lifting valid CAD output from 48% to 78% <span class="ph">check: confirm this result</span></p></div>
+        <div><p class="k">// fine-tune</p><p>Qwen2.5-Coder-7B with LoRA lifted valid CAD output from 48% to 78% (an earlier run, fall 2026)</p></div>
         <div class="links"><a class="btn" href="https://github.com/Azrkiel/Mirum">source on github ↗</a></div>
       </div>
     </div>
@@ -681,7 +680,7 @@ html:not(.has-claude) .no-claude{display:block}
       <div class="side">
         <div><p class="k">// stack</p><p>Rust · Python · OpenCASCADE (XDE) · CadQuery · NumPy</p></div>
         <div><p class="k">// also replays</p><p>A structural beam, a thermal bar, and an equipment bay that catches a supplier part off by 2 mm.</p></div>
-        <div><span class="ph">fill in: repo is private — link, demo clip or "source on request"</span></div>
+        <div><p class="k">// source</p><p>Private repo, available on request.</p></div>
       </div>
     </div>
   </div>
@@ -815,7 +814,7 @@ html:not(.has-claude) .no-claude{display:block}
       </div>
       <div class="side">
         <div><p class="k">// stack</p><p>React · TypeScript · MediaPipe · in-browser random forest · WebRTC · Python · PostgreSQL</p></div>
-        <div><p class="k">// my role</p><p><span class="ph">fill in: your role on the team of four</span></p></div>
+        <div><p class="k">// my role</p><p>Team lead and lead developer, on a team of four</p></div>
         <div class="links"><a class="btn" href="https://devpost.com/software/signal-zku8j7">devpost ↗</a></div>
       </div>
     </div>
@@ -880,7 +879,7 @@ html:not(.has-claude) .no-claude{display:block}
       </div>
       <div class="side">
         <div><p class="k">// stack</p><p>TypeScript · Python · speech AI · PostgreSQL · Docker</p></div>
-        <div><p class="k">// my role</p><p><span class="ph">fill in: your role, and any usage numbers from the demo</span></p></div>
+        <div><p class="k">// my role</p><p>Team lead and lead developer</p></div>
         <div class="links"><a class="btn" href="https://devpost.com/software/speak-up-4ofanr">devpost ↗</a></div>
       </div>
     </div>
@@ -910,9 +909,10 @@ html:not(.has-claude) .no-claude{display:block}
       <div class="cap"><span>Try a command</span><span>Illustration, outputs paraphrase what the tool does</span></div>
     </div>
 
-    <dl class="facts rv" style="--n:2">
-      <div><dt class="acc">5.6 MB</dt><dd>one self-contained binary, MCP server included</dd></div>
-      <div><dt>py vs rs</dt><dd>harness replays the same cases through both builds for accuracy, speed and memory <span class="ph">fill in: benchmark result</span></dd></div>
+    <dl class="facts rv" style="--n:3">
+      <div><dt class="acc">~9×</dt><dd>faster paper fetch after the Rust rebuild: 13 ms vs 122 ms median, 7.5 vs 39.7 MiB, on the same replayed pages</dd></div>
+      <div><dt>50/51</dt><dd>captured cases right in Rust with the renderer (47 without it); the Python version got 28 of 47</dd></div>
+      <div><dt>5.6 MB</dt><dd>one self-contained binary, MCP server included</dd></div>
     </dl>
 
     <div class="about rv">
