@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEL documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0e;--bg2:#101216;--bg3:#16191e;--ink:#ecebe6;--dim:#a3a8b0;--mute:#6a707b;--line:#22262d;--acc:#ff6a2b;--ok:#86e3a8;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;background:rgba(11,12,14,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--mono)}
+header .mark{font-weight:700;text-decoration:none;color:var(--ink)}
+header .mark i{font-style:normal;color:var(--acc)}
+header nav{display:flex;gap:16px;font-size:13px}
+header nav a{color:var(--dim);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+aside{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow:auto;padding:28px 20px;border-right:1px solid var(--line);font:13px/1.5 var(--mono)}
+aside p{color:var(--mute);margin:18px 0 6px;font-size:12px}
+aside p:first-child{margin-top:0}
+aside a{display:block;color:var(--dim);text-decoration:none;padding:5px 0 5px 10px;border-left:1px solid transparent}
+aside a:hover{color:var(--ink)}
+aside a.on{color:var(--ink);border-left-color:var(--acc)}
+main{padding:48px 56px 120px;max-width:900px}
+h1{font:400 clamp(52px,7vw,96px)/.95 var(--serif);letter-spacing:-.02em;margin:0}
+h1 em{color:var(--acc)}
+.lede{font-size:19px;color:var(--dim);max-width:62ch;margin:20px 0 0}
+h2{font:400 clamp(34px,4vw,48px)/1.05 var(--serif);margin:88px 0 14px;padding-top:28px;border-top:1px solid var(--line)}
+h3{font:600 18px/1.3 var(--sans);margin:36px 0 8px}
+p,li{color:#d4d3cd;max-width:70ch}
+code{font:13.5px var(--mono);background:var(--bg3);padding:1px 6px;color:var(--ink)}
+.pre{position:relative;margin:16px 0 24px}
+pre{margin:0;padding:18px 20px;background:var(--bg2);border:1px solid var(--line);font:13.5px/1.65 var(--mono);color:#cfcec8;overflow-x:auto}
+pre .kw{color:var(--acc)}pre .u{color:var(--ok)}pre .s{color:#d6b98c}pre .cm{color:var(--mute)}
+.copy{position:absolute;top:8px;right:8px;font:12px var(--mono);background:var(--bg3);color:var(--dim);border:1px solid var(--line);padding:6px 10px;cursor:pointer;min-height:32px}
+.copy:hover{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 24px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font:500 12.5px var(--mono)}
+td code{white-space:nowrap}
+.scroll{overflow-x:auto}
+.note{border-left:2px solid var(--acc);padding:10px 16px;background:var(--bg2);color:var(--dim);font-size:15px;margin:18px 0}
+.tag{display:inline-block;font:500 12px var(--mono);border:1px solid var(--line);color:var(--dim);padding:1px 8px;margin-right:6px}
+.tag.ok{border-color:rgba(134,227,168,.5);color:var(--ok)}.tag.pr{border-color:rgba(255,106,43,.5);color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.cards a{display:block;border:1px solid var(--line);padding:16px;text-decoration:none;color:var(--ink);background:var(--bg2)}
+.cards a:hover{border-color:var(--mute)}
+.cards b{font:400 24px/1.1 var(--serif);display:block;margin-bottom:6px}
+.cards span{color:var(--dim);font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px;color:var(--mute);font:13px var(--mono);text-align:center}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}aside{display:none}main{padding:32px 18px 80px}header nav .hide{display:none}.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <a class="mark" href="#top">mel<i>_</i>docs</a>
+  <nav><a href="../">portfolio</a><a href="#quickstart">quickstart</a><a href="#python" class="hide">python api</a><a href="#errors" class="hide">errors</a><a href="https://github.com/Azrkiel/Mirum">github ↗</a></nav>
+</header>
+<div class="wrap">
+<aside id="toc">
+  <p>start</p>
+  <a href="#top">Overview</a>
+  <a href="#quickstart">Quickstart</a>
+  <a href="#rules">The four rules</a>
+  <p>language</p>
+  <a href="#structure">File structure</a>
+  <a href="#units">Units</a>
+  <a href="#sketches">Sketches</a>
+  <a href="#steps">Steps</a>
+  <a href="#selectors">Faces and edges</a>
+  <a href="#require">Requirements</a>
+  <a href="#arith">Arithmetic (0.3)</a>
+  <a href="#components">Components (0.4)</a>
+  <a href="#assemblies">Typed faces and assemblies (0.5)</a>
+  <p>reference</p>
+  <a href="#errors">Error codes</a>
+  <a href="#python">Python API</a>
+  <a href="#versions">Versions and specs</a>
+</aside>
+<main id="top">
+  <h1>MEL, the Mirum <em>Engineering</em> Language</h1>
+  <p class="lede">MEL describes mechanical parts and assemblies as small, checked programs. Every file is finite, pure and unit-safe, and compiles to an intermediate form that Mirum builds on OpenCASCADE and checks against your requirements.</p>
+  <div class="cards">
+    <a href="#quickstart"><b>Write your first part</b><span>A mounting plate in about 70 lines, checked by the real compiler.</span></a>
+    <a href="#python"><b>Use it from Python</b><span>Compile, check and format MEL from the reference implementation.</span></a>
+  </div>
+  <div class="note">This page covers MEL 0.2 to 0.5 as written in the Mirum repository's specifications. Every example below was compiled with Mirum's own compiler. Where a feature is specified but not yet implemented, it is marked <span class="tag pr">specified</span>.</div>
+
+  <h2 id="quickstart">Quickstart</h2>
+  <p>This file describes a 100 × 80 × 4 mm aluminium mounting plate with rounded corners and four Ø4 mm holes on a 76 × 56 mm pitch. The <code>require</code> block says how big and how heavy it may be.</p>
+  <div class="pre"><pre data-mir>language mirum &quot;0.2&quot;;
+design module_mount_plate {
+  // Mounting plate for the kernel&#x27;s 100 x 80 mm electronics module.
+  require {
+    envelope = [100 mm, 80 mm, 4 mm];
+    mass_max = 0.1 kg;
+    density = 2700 kg_per_m3;
+  }
+  sketch outline {
+    plane = &quot;XY&quot;;
+    offset = 0 mm;
+    profile = [
+      [&quot;start&quot;, 0 mm, 0 mm],
+      [&quot;line&quot;, &quot;du&quot;, 100 mm, &quot;horizontal&quot;],
+      [&quot;line&quot;, &quot;vertical&quot;, &quot;v&quot;, 80 mm],
+      [&quot;line&quot;, &quot;horizontal&quot;, &quot;u&quot;, 0 mm],
+      [&quot;close&quot;]
+    ];
+  }
+  extrude plate {
+    profile = outline;
+    distance = 4 mm;
+  }
+  fillet rounded {
+    target = plate;
+    edges = plate.side_edges;
+    radius = 6 mm;
+  }
+  sketch low_bore {
+    plane = &quot;XY&quot;;
+    offset = 0 mm;
+    profile = [[&quot;circle&quot;, 12 mm, 12 mm, 2 mm]];
+  }
+  extrude low_pin {
+    profile = low_bore;
+    distance = 4 mm;
+  }
+  pattern low_pins {
+    target = low_pin;
+    arrangement = &quot;linear&quot;;
+    count = 2;
+    direction = &quot;X&quot;;
+    spacing = 76 mm;
+  }
+  sketch high_bore {
+    plane = &quot;XY&quot;;
+    offset = 0 mm;
+    profile = [[&quot;circle&quot;, 12 mm, 68 mm, 2 mm]];
+  }
+  extrude high_pin {
+    profile = high_bore;
+    distance = 4 mm;
+  }
+  pattern high_pins {
+    target = high_pin;
+    arrangement = &quot;linear&quot;;
+    count = 2;
+    direction = &quot;X&quot;;
+    spacing = 76 mm;
+  }
+  boolean drilled_low {
+    operation = &quot;subtract&quot;;
+    target = rounded;
+    tool = low_pins;
+  }
+  boolean body {
+    operation = &quot;subtract&quot;;
+    target = drilled_low;
+    tool = high_pins;
+  }
+}</pre></div>
+  <p>Checking it runs every compile-time stage without touching the CAD kernel: parsing, names, units, exact sketch solving, work-unit caps and requirements. The result is a content-hashed IR plus a check plan with two measured predicates, <code>require.envelope</code> and <code>require.mass_max</code>, which run after the OpenCASCADE build.</p>
+  <div class="pre"><pre>from engineering.program.offline import check_source
+
+result = check_source(open("module_plate.mir", "rb").read())
+result.compiler_version   # 'mirum_mel_compiler_v0_2'
+result.checks             # ('compile', 'supports')
+result.kernel_calls       # 0</pre></div>
+
+  <h2 id="rules">The four rules</h2>
+  <p>Every version of MEL keeps these four rules. A later version may only add features inside them.</p>
+  <table><thead><tr><th>Rule</th><th>What it means for you</th></tr></thead><tbody>
+    <tr><td>Termination</td><td>No recursion, <code>while</code>, <code>for</code>, <code>map</code> or <code>reduce</code>. A name is defined above its first use, so a file compiles in one pass.</td></tr>
+    <tr><td>Purity</td><td>No I/O, clock, randomness, environment or imports of code. Text never turns into a reference.</td></tr>
+    <tr><td>Units</td><td>Every quantity carries a dimension. There is no default length unit, so a forgotten <code>25.4</code> or <code>1000</code> fails to compile.</td></tr>
+    <tr><td>Determinism</td><td>Literals convert to binary64 exactly once, arithmetic runs in a fixed order with no fused multiply-add, and the same file always gives the same IR.</td></tr>
+  </tbody></table>
+
+  <h2 id="structure">File structure</h2>
+  <p>A file starts with the language version and holds exactly one <code>design</code> (or, in 0.4 and later, a <code>part</code>; in 0.5, an <code>assembly</code>). Inside it go <code>let</code> constants, named steps, optional <code>name</code> aliases and at most one <code>require</code> block. Comments start with <code>//</code>.</p>
+  <div class="pre"><pre data-mir>language mirum "0.2";
+design bracket {
+  let wall = 3 mm;          // a constant: a literal, no references
+  // named steps go here; the last one is the output and must be one solid
+}</pre></div>
+  <h3>Names</h3>
+  <p>A reference is <code>n</code>, <code>n.selector</code> or <code>require.field</code>, and <code>n</code> must be declared above it. <code>name alias = plate.start_cap;</code> gives a face, edge or step a second name. A name used before it exists is <code>MEL-C006</code>.</p>
+
+  <h2 id="units">Units</h2>
+  <p>A bare number is dimensionless. A length field given a bare number is <code>MEL-C010</code>; an unknown unit is <code>MEL-C011</code>.</p>
+  <div class="scroll"><table><thead><tr><th>Dimension</th><th>Units you can write</th><th>Stored as</th></tr></thead><tbody>
+    <tr><td>length</td><td><code>mm</code> <code>cm</code> <code>m</code> <code>um</code> <code>in</code></td><td><code>mm</code></td></tr>
+    <tr><td>angle</td><td><code>deg</code></td><td><code>deg</code></td></tr>
+    <tr><td>mass</td><td><code>kg</code> <code>g</code></td><td><code>kg</code></td></tr>
+    <tr><td>density</td><td><code>kg_per_m3</code> <code>g_per_cm3</code></td><td><code>kg_per_mm3</code></td></tr>
+    <tr><td>temperature</td><td><code>K</code> <code>degC</code></td><td><code>K</code></td></tr>
+    <tr><td>dimensionless</td><td>a bare number</td><td><code>1</code></td></tr>
+  </tbody></table></div>
+  <p><code>rad</code> is not accepted: converting it needs π, which comes with trigonometry in a later version.</p>
+
+  <h2 id="sketches">Sketches</h2>
+  <p>A <code>sketch</code> takes a <code>plane</code> (<code>"XY"</code>, <code>"YZ"</code> or <code>"XZ"</code>), an <code>offset</code> length and a <code>profile</code>. The profile is a list of entries, each a list starting with a tag.</p>
+  <div class="scroll"><table><thead><tr><th>Entry</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><code>["start", u, v]</code></td><td>First point, at explicit coordinates.</td></tr>
+    <tr><td><code>["line", c…]</code></td><td>A straight segment to a new point fixed by constraints.</td></tr>
+    <tr><td><code>["arc", "via", du, dv, c…]</code></td><td>A three-point arc through the previous point plus (du, dv).</td></tr>
+    <tr><td><code>["close"]</code></td><td>Closes the path back to the start. Last entry of a closed path.</td></tr>
+    <tr><td><code>["circle", u, v, r]</code></td><td>A full circle. The only entry of a circle profile.</td></tr>
+  </tbody></table></div>
+  <p>Constraints on the new point are <code>"u", q</code>, <code>"v", q</code>, <code>"du", q</code>, <code>"dv", q</code>, <code>"horizontal"</code> and <code>"vertical"</code>. Each is a linear equation, and the compiler solves the profile exactly over the rationals. Too few equations is <code>MEL-C014</code> (under-constrained, naming the free coordinate); a redundant or conflicting one is <code>MEL-C015</code>.</p>
+  <div class="pre"><pre data-mir>sketch outline {
+  plane = "XY";
+  offset = 0 mm;
+  profile = [
+    ["start", 0 mm, 0 mm],
+    ["line", "du", 80 mm, "horizontal"],
+    ["line", "vertical", "v", 50 mm],
+    ["line", "horizontal", "u", 0 mm],
+    ["close"]
+  ];
+}</pre></div>
+
+  <h2 id="steps">Steps</h2>
+  <p>Every field is required; there are no defaults.</p>
+  <div class="scroll"><table><thead><tr><th>Step</th><th>Fields</th><th>Makes</th></tr></thead><tbody>
+    <tr><td><code>extrude</code></td><td><code>profile</code> closed sketch, <code>distance</code> length &gt; 0</td><td>solid</td></tr>
+    <tr><td><code>revolve</code></td><td><code>profile</code>, <code>axis</code> X/Y/Z, <code>angle</code> in (0, 360] deg</td><td>solid</td></tr>
+    <tr><td><code>sweep</code></td><td><code>profile</code> closed sketch, <code>path</code> open sketch</td><td>solid</td></tr>
+    <tr><td><code>loft</code></td><td><code>profiles</code> two or more closed sketches, <code>mode</code> ruled/smooth</td><td>solid</td></tr>
+    <tr><td><code>boolean</code></td><td><code>operation</code> union/subtract/intersect, <code>target</code>, <code>tool</code></td><td>solid</td></tr>
+    <tr><td><code>fillet</code></td><td><code>target</code>, <code>edges</code>, <code>radius</code></td><td>solid</td></tr>
+    <tr><td><code>chamfer</code></td><td><code>target</code>, <code>edges</code>, <code>distance</code></td><td>solid</td></tr>
+    <tr><td><code>shell</code></td><td><code>target</code>, <code>remove</code> faces, <code>thickness</code></td><td>solid</td></tr>
+    <tr><td><code>pattern</code></td><td><code>target</code>, <code>arrangement</code> linear/polar, <code>count</code> 2–256, then <code>direction</code> + <code>spacing</code> or <code>axis</code> + <code>step</code></td><td>solid set</td></tr>
+  </tbody></table></div>
+  <p>After each step the builder checks the result is one valid solid and checks the step's mathematical post-conditions: a union never loses volume, a subtraction never gains it, and a fillet, chamfer or shell must change the volume. A kernel result that breaks one is rejected as <code>MEL-X002</code>.</p>
+
+  <h2 id="selectors">Faces and edges</h2>
+  <p>Faces and edges are named by the step that made them, never by kernel index. <code>k</code> counts profile segments from 1 in source order.</p>
+  <div class="scroll"><table><thead><tr><th>Step</th><th>Faces</th><th>Edges</th></tr></thead><tbody>
+    <tr><td>extrude</td><td><code>start_cap</code>, <code>end_cap</code>, <code>side_k</code></td><td><code>start_edges</code>, <code>end_edges</code>, <code>side_edges</code>, <code>start_edge_k</code>, <code>end_edge_k</code>, <code>side_edge_k</code></td></tr>
+    <tr><td>revolve</td><td><code>side_k</code>; caps when angle &lt; 360</td><td>none</td></tr>
+    <tr><td>sweep, loft</td><td><code>start_cap</code>, <code>end_cap</code></td><td>none</td></tr>
+  </tbody></table></div>
+  <p>A selector keeps naming the same face after later steps change the body. If a later step removed it, the build stops with <code>MEL-X003</code>.</p>
+
+  <h2 id="require">Requirements</h2>
+  <p>One <code>require</code> block per design. Each field compiles to a check predicate in the design's check plan; a predicate that is not evaluated is reported <code>not_evaluated</code>, never passed.</p>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>Check</th><th>Status</th></tr></thead><tbody>
+    <tr><td><code>envelope = [x, y, z]</code></td><td>bounding box extents ≤ x, y, z</td><td><span class="tag ok">measured</span></td></tr>
+    <tr><td><code>mass_max</code> + <code>density</code></td><td>volume × density ≤ mass_max</td><td><span class="tag ok">measured</span></td></tr>
+    <tr><td><code>clearance = [a, b, d]</code></td><td>minimum distance between steps a and b ≥ d</td><td><span class="tag ok">measured</span></td></tr>
+    <tr><td><code>min_wall</code>, <code>safety_factor</code>, <code>temperature</code></td><td>bound to later analyses</td><td><span class="tag">registered</span></td></tr>
+  </tbody></table></div>
+  <p>Requirements flow one way: they may read <code>let</code> values, never steps, and construction may read <code>require.&lt;field&gt;</code>. The fixed-requirements hash changes when a requirement or a let it reads changes, and never when only construction changes.</p>
+
+  <h2 id="arith">Arithmetic <span class="tag ok">0.3</span></h2>
+  <p>0.3 adds <code>+ - * /</code>, parentheses and <code>sqrt</code> wherever 0.2 takes a quantity. Dimensions are checked through the arithmetic. Expression depth is capped at 32.</p>
+  <div class="pre"><pre data-mir>language mirum &quot;0.3&quot;;
+design spacer {
+  let w = 100 mm / 4 + 2 * 5 mm;
+  let r = sqrt(w * w + 9 mm * 9 mm) / 2;
+  sketch s {
+    plane = &quot;XY&quot;;
+    offset = 0 mm;
+    profile = [[&quot;circle&quot;, 0 mm, 0 mm, r]];
+  }
+  extrude body {
+    profile = s;
+    distance = w - 5 mm;
+  }
+  require {
+    mass_max = 2 kg * 0.5;
+    density = 2700 kg_per_m3;
+  }
+}</pre></div>
+
+  <h2 id="components">Components and contracts <span class="tag ok">0.4</span></h2>
+  <p>A <code>component</code> is a reusable, typed block of steps. It sees only its own parameters and the components above it, so recursion can't be written. <code>use</code> expands it into named steps such as <code>left__body</code>.</p>
+  <div class="pre"><pre data-mir>language mirum &quot;0.4&quot;;
+component boss(r: length, h: length, at: length) {
+  let d = r * 2;
+  sketch c { plane = &quot;XY&quot;; offset = at; profile = [[&quot;circle&quot;, 0 mm, 0 mm, d / 2]]; }
+  extrude body { profile = c; distance = h; }
+}
+design bracket {
+  sketch s { plane = &quot;XY&quot;; offset = 0 mm; profile = [[&quot;start&quot;, 0 mm, 0 mm], [&quot;line&quot;, &quot;du&quot;, 40 mm, &quot;horizontal&quot;],
+    [&quot;line&quot;, &quot;vertical&quot;, &quot;dv&quot;, 20 mm], [&quot;line&quot;, &quot;horizontal&quot;, &quot;u&quot;, 0 mm], [&quot;close&quot;]]; }
+  extrude plate { profile = s; distance = 10 mm; }
+  use boss left { r = 3 mm; h = 4 mm; at = 10 mm; }
+  boolean out { operation = &quot;union&quot;; target = plate; tool = left.body; }
+}</pre></div>
+  <p>Components can carry contracts: <code>where</code> on a parameter, <code>requires</code>, <code>ensures value</code> and <code>ensures measured</code> (volume, extents or distance compared against the parameters). Part imports by content hash are specified in 0.4 section 13.</p>
+
+  <h2 id="assemblies">Typed faces and assemblies <span class="tag ok">0.5 faces</span> <span class="tag pr">0.5 assemblies specified</span></h2>
+  <p>In 0.5 every selector has a kind worked out exactly at compile time: planar, cylindrical, conical, spherical or toroidal faces, and line or circular edges, with the exact plane of a planar face. Asking for a feature that needs a different kind, such as shelling through a conical face, is refused before the build.</p>
+  <p>Assemblies are specified for 0.5 and their implementation follows. An assembly imports parts by content hash, places them, and states checks:</p>
+  <div class="pre"><pre data-mir>language mirum "0.5";
+assembly bolt_field {
+  use part bolt = sha256:3f5a…;
+  use part plate = sha256:9c01…;
+  place base = plate;
+  place b1 = bolt { turn = [["X", 180 deg]]; attach = [tip, base.hole_1]; seat = [head_face, base.top]; }
+  array field = bolt { move = [10 mm, 10 mm, 8 mm]; grid = [[20 mm, 0 mm, 0 mm, 1000], [0 mm, 20 mm, 0 mm, 1000]]; }
+  export top = base.top;
+  check clearance(field) >= 2 mm;
+  check no_interference;
+}</pre></div>
+
+  <h2 id="errors">Error codes</h2>
+  <p>Compilation stops at the first error. Every diagnostic has a code, a category, a message, a hint and a span with line and column.</p>
+  <div class="scroll"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody id="codes"></tbody></table></div>
+  <p>Later versions add codes for their own features (contracts, imports, face kinds and assemblies); each version's spec lists them.</p>
+
+  <h2 id="python">Python API</h2>
+  <p>The reference implementation is the Python package under <code>backend/engineering</code> in the Mirum repository. Run from <code>backend/</code>.</p>
+  <h3>Compile a construction design</h3>
+  <div class="pre"><pre>from engineering.language.semantic import compile_construction
+from engineering.language.diagnostics import MelError
+
+try:
+    c = compile_construction(source_bytes)        # 0.2 to 0.5 files
+    c.language_version   # '0.2'
+    c.work_units         # e.g. 8248
+    c.ir_sha256          # content hash of the IR
+    c.fixed_requirements_sha256
+except MelError as e:
+    d = e.diagnostic     # code, category, message, hint, span, field
+    print(e)             # 'MEL-C010 at 22:16: distance needs a length unit; ...'</pre></div>
+  <h3>Run every compile-time check, no kernel</h3>
+  <div class="pre"><pre>from engineering.program.offline import check_source
+from engineering.program.interface import InterfaceFailure
+
+try:
+    r = check_source(source_bytes)
+    r.design_kind, r.compiler_version, r.ir_sha256, r.kernel_calls
+except InterfaceFailure as f:
+    f.error              # the refusal, with the same code a full build would give</pre></div>
+  <h3>Format and migrate</h3>
+  <div class="pre"><pre>from engineering.language.formatter import format_source
+from engineering.language.migrate import migrate_v0_2_to_v0_3, migrate_v0_3_to_v0_4
+
+pretty = format_source(source_text)              # stable style, same meaning
+report = migrate_v0_2_to_v0_3(source_text)       # rewrites the header; reports clean or refused</pre></div>
+  <p><code>compile_source</code> in the same module compiles 0.1 capability designs. Each call takes an optional <code>source_id</code> label and a cooperative <code>deadline_s</code> of at most 2 seconds.</p>
+
+  <h2 id="versions">Versions and specs</h2>
+  <div class="scroll"><table><thead><tr><th>Version</th><th>Adds</th><th>Spec</th></tr></thead><tbody>
+    <tr><td>0.1</td><td>Forms for registered capabilities</td><td><a href="https://github.com/Azrkiel/Mirum/blob/main/docs/plans/checked-engineering-v1/phase-3-framework-language/LANGUAGE.md">LANGUAGE.md</a></td></tr>
+    <tr><td>0.2</td><td>Named shape steps, exact sketches, require</td><td><a href="https://github.com/Azrkiel/Mirum/blob/main/docs/plans/checked-engineering-v1/phase-3-framework-language/LANGUAGE-0.2.md">LANGUAGE-0.2.md</a></td></tr>
+    <tr><td>0.3</td><td>Arithmetic and linear solids</td><td><a href="https://github.com/Azrkiel/Mirum/blob/main/docs/plans/checked-engineering-v1/phase-3-framework-language/LANGUAGE-0.3.md">LANGUAGE-0.3.md</a></td></tr>
+    <tr><td>0.4</td><td>Components, contracts, part imports</td><td><a href="https://github.com/Azrkiel/Mirum/blob/main/docs/plans/checked-engineering-v1/phase-3-framework-language/LANGUAGE-0.4.md">LANGUAGE-0.4.md</a></td></tr>
+    <tr><td>0.5</td><td>Typed faces and edges; assemblies</td><td><a href="https://github.com/Azrkiel/Mirum/blob/main/docs/plans/checked-engineering-v1/phase-3-framework-language/LANGUAGE-0.5.md">LANGUAGE-0.5.md</a></td></tr>
+  </tbody></table></div>
+  <p>Older files keep compiling byte for byte under their own version: a 0.2 file is never reinterpreted by a newer front end.</p>
+</main>
+</div>
+<footer>MEL is part of <a href="https://github.com/Azrkiel/Mirum">Mirum</a> by azrkiel · examples compiled with mirum_mel_compiler v0.2 to v0.4</footer>
+<script>
+{
+const CODES=[['MEL-C001','Capability items and construction items in one design'],['MEL-C002','Unknown step kind'],['MEL-C003','Unknown field for this step kind'],['MEL-C004','Missing required field (no defaults)'],['MEL-C005','Duplicate field or duplicate name'],['MEL-C006','Undefined name, or a name used above its definition'],['MEL-C007','Reference to the wrong kind of thing'],['MEL-C008','Unknown selector for this step'],['MEL-C009','Wrong kind of value'],['MEL-C010','Wrong dimension, including a bare number where a unit is needed'],['MEL-C011','Unknown unit'],['MEL-C012','Value out of range'],['MEL-C013','Invalid choice for a text field'],['MEL-C014','Sketch under-constrained'],['MEL-C015','Sketch over-constrained (redundant or conflicting)'],['MEL-C016','Invalid sketch profile'],['MEL-C017','Geometry precondition not met'],['MEL-C018','Invalid requirement'],['MEL-C019','Requirement reads construction'],['MEL-C020','The last step does not produce one solid'],['MEL-C021','Text contains a control, format or separator character'],['MEL-R001–R006','Resource caps exceeded'],['MEL-X001','Step not supported by the backend'],['MEL-X002','Kernel operation failed, or broke a post-condition'],['MEL-X003','A selector no longer matches the body'],['MEL-X004','Result is not exactly one valid solid'],['MEL-X005','Backend unavailable']];
+document.getElementById('codes').innerHTML=CODES.map(([c,m])=>`<tr><td><code>${c}</code></td><td>${m}</td></tr>`).join('');
+const hl=s=>{if(/^\s*\/\//.test(s))return '<span class="cm">'+s+'</span>';return s.replace(/(&quot;.*?&quot;|"[^"]*")/g,'<span class="s">$1</span>').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(language|design|part|assembly|component|use|place|array|export|check|sketch|extrude|revolve|sweep|loft|pattern|boolean|fillet|chamfer|shell|require|let|name|sqrt)\b(?![^<]*>)/g,'<span class="kw">$1</span>').replace(/(\d+(?:\.\d+)?) (mm|kg|deg|kg_per_m3)\b/g,'$1 <span class="u">$2</span>')};
+document.querySelectorAll('pre[data-mir]').forEach(p=>{p.innerHTML=p.innerHTML.split('\n').map(hl).join('\n')});
+document.querySelectorAll('.pre').forEach(w=>{const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(w.querySelector('pre').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)});w.appendChild(b)});
+const links=[...document.querySelectorAll('#toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('main h2[id],main#top').forEach(h=>io.observe(h));
+}
+</script>
+</body>
+</html>

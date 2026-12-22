@@ -1,26 +1,24 @@
 # Kevin Jiang — Portfolio
 
-**Theme: "The Messenger Between Atoms & Agents."** Hermes carried messages between worlds. This site
-casts Kevin as the go-between for physical engineering (CAD, gliders, detonation engines) and AI agents
-(XVANT, Mirum, Intent).
+A dark, terminal-style portfolio, one project per chapter, each with a live demo:
 
-- **Look:** single-ink electric blue with thin condensed display type (Antonio), mono body text
-  (IBM Plex Mono), sunburst engravings and film grain. Press `i` or the ◐ icon to switch to blue ink on paper.
-- **Hero art:** an adjustable **polyhedral glider**, adapted from [Mirum](https://github.com/Azrkiel/Mirum).
-  Drag to rotate; change wingspan, root chord, taper and effective dihedral below the canvas.
-- **Flight lab:** click **Fly glider** or run `fly` in the console for a four-second flight. An optional
-  public alias (default `Anonymous`) and the frozen design are logged to the shared leaderboard.
-  `leaderboard` opens the top ten, including each wing's specifications. Reduced motion skips travel.
-- **Agent console:** press `~`, `` ` `` or `Ctrl/⌘ K` (or click *Open Console*). Try `help`, `ls`,
-  `open mirum`, `wins`, `research`, `fly`, `sudo hire kevin`.
-- **Broadcast player:** a mini browser window at the top of Dispatches that cycles through projects like a
-  playlist. Live apps (SignLine, Speak Up, Intent) load inside it on demand, Venn and Benchwarmers play their
-  YouTube demos, and the ⧉ button pops it out into a draggable floating mini-player. Edit the `items` list in
-  `main.js` to change what plays. Console: `play <name>`, `popout`.
-- Sections follow an agent's anatomy: Ⅰ Memory · Ⅱ Skills · Ⅲ Dispatches · Ⅳ Research · Ⅴ Trail · Ⅵ Summon.
+- **Hero:** a 3D cutaway of Mirum's reference regeneratively cooled thrust chamber (three.js).
+- **Mirum:** a thrust-chamber configurator using Mirum's real design rules, and a solver-graded beam.
+- **Mirum Kernel:** a 3D model of the EV platform (battery pack, drive, cooling loop, electronics bay, wheels)
+  placed from the kernel's vehicle fixture, with the configurations the kernel checked.
+- **MEL:** a mounting plate compiled by MEL's real compiler, plus full documentation at `/mel/`.
+- **SignLine, Speak Up, OnPaper, BenchCAD, XVANT** and contact. Press `Ctrl K` or `/` to jump anywhere.
 
-No framework, dependencies or build step. The browser uses HTML/CSS/Canvas; the optional Node server
-adds shared rankings with SQLite. `glider-model.js` is used by both browser and server.
+The previous "Messenger Between Atoms & Agents" site, with its glider flight lab and leaderboard, is kept at
+`/classic/`.
+
+No framework and no build step. `index.html` is the whole main page; three.js loads from cdnjs.
+
+### Demos that need Claude
+
+The SignLine camera demo and the Speak Up speech grader use Claude, which is only available when the page is
+opened as an artifact on claude.ai. Everywhere else those two blocks are hidden and the page links to the live
+SignLine and Speak Up apps. No API keys are in this repository.
 
 ## Run locally
 
@@ -61,7 +59,7 @@ Submissions are limited to 20 per minute per remote address. Request bodies are 
 
 ## Hosting
 
-**Static / GitHub Pages:** the portfolio and practice animation work with any static server, including
+**Static / GitHub Pages:** every page, including the classic site's practice animation, works with any static server, including
 `python -m http.server 8000`. The UI labels flights practice-only when no API exists. A shared leaderboard
 requires the Node server; GitHub Pages alone cannot save rankings. Failed/uncertain network writes are
 not retried automatically.
@@ -82,5 +80,5 @@ Geometry attribution and the Mirum MIT notice are in `assets/MIRUM-LICENSE.txt`.
 
 ## Editing content
 
-All copy lives in `index.html`. Console answers live in the `projects` and `commands` objects in `main.js`.
-The resume is served from `assets/Kevin-Jiang-Resume.pdf`.
+The main page is the single file `index.html`. The MEL docs are `mel/index.html`. The previous site lives in
+`classic/` (its console answers are in `classic/main.js`). The resume is served from `assets/Kevin-Jiang-Resume.pdf`.

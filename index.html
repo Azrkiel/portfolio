@@ -1,668 +1,1824 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Kevin Jiang — Messenger Between Atoms &amp; Agents</title>
-  <meta name="description" content="Kevin Jiang (Azrkiel) — Mechanical Engineering at UVA. Multi-agent systems that design physical things, text-to-CAD research, and award-winning hackathon builds." />
-  <meta name="theme-color" content="#1212e6" />
-  <meta property="og:title" content="Kevin Jiang — Messenger Between Atoms &amp; Agents" />
-  <meta property="og:description" content="Multi-agent systems, text-to-CAD research, and hackathon builds by Kevin Jiang (Azrkiel)." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231212e6'/%3E%3Cpath d='M32 10v46M20 22c8 0 12 6 12 6s4-6 12-6M22 34c6 4 14 4 20 0M22 34c-6-4-10-10-12-14M42 34c6-4 10-10 12-14' stroke='%23f2f2ff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100;200;300;400;600&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script>
-    document.documentElement.classList.add("js");
-    try { if (localStorage.getItem("kj-theme") === "paper") document.documentElement.dataset.theme = "paper"; } catch (e) {}
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>azrkiel — portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0e;--bg2:#101216;--bg3:#16191e;--ink:#ecebe6;--dim:#9aa0a9;--mute:#5f6570;--line:#22262d;--acc:#ff6a2b;--ok:#86e3a8;--bad:#ff4d4d;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--serif:"Instrument Serif",Georgia,serif;--top:56px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--top)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--mono);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--acc);color:#000}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+kbd{font:500 12px var(--mono);border:1px solid var(--line);padding:1px 6px;color:var(--dim)}
+.ph{display:inline-block;border:1px dashed var(--acc);color:var(--acc);padding:1px 8px;font-size:13px;line-height:1.5}
+.cur{display:inline-block;width:.55em;height:1.05em;background:var(--acc);vertical-align:-.16em;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.acc{color:var(--acc)}.ok{color:var(--ok)}.bad{color:var(--bad)}.mute{color:var(--mute)}.dim{color:var(--dim)}
+.note{font-size:12.5px;color:var(--mute);margin:12px 0 0}
+
+/* top bar */
+#top{position:fixed;inset:0 0 auto;height:var(--top);z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(11,12,14,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mark{font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.02em}
+.mark i{font-style:normal;color:var(--acc);animation:blink 1.05s steps(1) infinite}
+#where{font-size:13px;color:var(--mute)}
+#where b{color:var(--ink);font-weight:500}
+.kbtn{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border:1px solid var(--line);font-size:13px;color:var(--dim)}
+.kbtn:hover{border-color:var(--mute);color:var(--ink)}
+#prog{position:absolute;left:0;bottom:-1px;height:1px;background:var(--acc);width:0}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:9;display:grid;gap:14px}
+#dots a{display:block;width:18px;height:2px;background:var(--line);transition:width .3s,background .3s}
+#dots a.on{width:34px;background:var(--acc)}
+#dots a:hover{background:var(--dim)}
+
+/* hero */
+#hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+#gl,#fb{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fb{display:none}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,12,14,.94) 0,rgba(11,12,14,.55) 36%,rgba(11,12,14,0) 60%),linear-gradient(0deg,var(--bg) 0,rgba(11,12,14,0) 22%);pointer-events:none}
+.hcopy{position:absolute;z-index:2;left:max(28px,calc((100vw - 1240px)/2 + 48px));bottom:13vh;max-width:min(760px,calc(100vw - 56px))}
+.boot{font-size:14px;color:var(--dim);margin:0 0 28px;min-height:3.4em}
+.boot p{margin:0}
+h1{font:400 clamp(52px,7.4vw,116px)/.94 var(--serif);letter-spacing:-.025em;margin:0}
+h1 em{color:var(--acc)}
+.hsub{color:var(--dim);max-width:52ch;margin:28px 0 0;font-size:15.5px}
+.hsub b{color:var(--ink);font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid var(--line);text-decoration:none;font-size:14px;background:rgba(11,12,14,.6)}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--acc);color:#0b0c0e;border-color:var(--acc);font-weight:700}
+.hmeta{position:absolute;z-index:2;right:max(28px,calc((100vw - 1240px)/2 + 48px));bottom:13vh;text-align:right;font-size:12.5px;color:var(--mute);display:grid;gap:4px;max-width:300px}
+.hmeta b{color:var(--ink);font-weight:500}
+.scue{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scue span{width:1px;height:38px;background:linear-gradient(var(--acc),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* proof strip */
+#proof{border-top:1px solid var(--line)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip a{display:block;padding:44px 28px 40px;text-decoration:none;border-left:1px solid var(--line);transition:background .3s}
+.strip a:first-child{border-left:0}
+.strip a:hover{background:var(--bg2)}
+.strip .v{font-size:clamp(30px,3.4vw,50px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.strip .l{color:var(--dim);font-size:13.5px;line-height:1.5;margin-top:14px;max-width:28ch}
+.strip .k{font-size:12px;color:var(--acc);margin-bottom:16px}
+
+/* chapters */
+.chap{position:relative;border-top:1px solid var(--line);overflow:clip}
+.in{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 48px}
+.pad{padding-top:22vh;padding-bottom:20vh}
+.num{position:absolute;z-index:0;right:-3vw;top:8vh;font:400 clamp(220px,36vw,560px)/.8 var(--serif);color:transparent;-webkit-text-stroke:1px #1c1f25;pointer-events:none;user-select:none;will-change:transform}
+.eyebrow{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.eyebrow b{color:var(--acc);font-weight:500}
+.badge{background:var(--acc);color:#0b0c0e;font-weight:700;padding:3px 10px;font-size:12.5px}
+h2{font:400 clamp(72px,12vw,188px)/.86 var(--serif);letter-spacing:-.03em;margin:26px 0 0}
+h2 em{color:var(--acc)}
+.hook{font:italic 400 clamp(26px,3vw,40px)/1.15 var(--serif);color:var(--dim);margin:22px 0 0;max-width:24ch}
+.mask{display:block;overflow:hidden}
+.mask>span{display:block}
+.js .mask>span{transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.js .mask.in-view>span{transform:none}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in-view{opacity:1;transform:none}
+
+.demo{margin-top:14vh}
+.demo+.demo{margin-top:12vh}
+.dh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.dh h3{font:400 clamp(30px,3.2vw,46px)/1.05 var(--serif);margin:0;max-width:22ch}
+.dh p{margin:0;color:var(--dim);font-size:13.5px;max-width:46ch}
+.cap{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:10px}
+.frame{border:1px solid var(--line);background:radial-gradient(120% 100% at 50% 30%,#14171c 0,var(--bg) 75%);position:relative}
+.corner{position:absolute;width:14px;height:14px;border:solid var(--acc);pointer-events:none}
+.c1{top:-1px;left:-1px;border-width:1px 0 0 1px}.c2{top:-1px;right:-1px;border-width:1px 1px 0 0}.c3{bottom:-1px;left:-1px;border-width:0 0 1px 1px}.c4{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);font-size:13px;color:var(--dim);text-align:left}
+.chip:hover{color:var(--ink);border-color:var(--mute)}
+.chip[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.chip.go{background:var(--acc);border-color:var(--acc);color:#0b0c0e;font-weight:700}
+
+.facts{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin-top:14vh;border-top:1px solid var(--line)}
+.facts div{padding:26px 24px 0 0}
+.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts dt{font-size:clamp(34px,4.2vw,60px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.facts dd{margin:12px 0 0;color:var(--dim);font-size:13.5px;line-height:1.5;max-width:30ch}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:64px;margin-top:12vh}
+.about p{margin:0 0 18px;font-size:16.5px;line-height:1.75;max-width:62ch;color:#cfcec8}
+.side{font-size:13.5px;color:var(--dim);display:grid;gap:22px;align-content:start}
+.side .k{color:var(--mute);margin:0 0 6px}
+.side p{margin:0;font-size:13.5px;line-height:1.7;color:var(--dim)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+
+/* regen configurator */
+.rg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 320px}
+.rg canvas{display:block;width:100%;height:100%;min-height:360px}
+.rg>div+div{border-left:1px solid var(--line)}
+.pane{position:relative}
+.pane .lbl{position:absolute;top:12px;left:14px;font-size:12.5px;color:var(--mute);pointer-events:none}
+.pane .lbl b{color:var(--ink);font-weight:500}
+.knobs{padding:20px;display:flex;flex-direction:column;gap:16px;font-size:13px}
+.knob label{display:flex;justify-content:space-between;color:var(--dim);margin-bottom:6px}
+.knob label b{color:var(--ink);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px;margin:0}
+.verdict{border:1px solid var(--line);padding:12px 14px;font-size:13px;line-height:1.5;min-height:92px}
+.verdict.ok{border-color:rgba(134,227,168,.5)}.verdict.no{border-color:rgba(255,77,77,.6)}
+.verdict b{display:block;font-size:15px;margin-bottom:4px}
+.checks{display:grid;gap:4px;font-size:12.5px;color:var(--dim)}
+.checks div{display:flex;justify-content:space-between;gap:10px}
+
+/* rows (fea, bars) */
+.rows{display:grid}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 128px;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font-size:13.5px}
+.row:last-child{border-bottom:0}
+.row .t{color:var(--dim)}
+.track{position:relative;height:30px}
+.track i{position:absolute;left:0;height:12px;background:var(--dim);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.track i.a{top:0}.track i.b{top:16px;background:var(--mute)}
+.track .lim{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--acc)}
+.row .vd{text-align:right;font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:18px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:8px;margin-right:8px;background:var(--dim);vertical-align:1px}
+.legend .b2::before{background:var(--mute)}.legend .l2::before{background:var(--acc);width:2px;height:12px}
+
+/* ev */
+.ev{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.ev svg{display:block;width:100%;height:auto}
+.evr{border-left:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:18px;font-size:13.5px}
+.scn{display:grid;gap:6px}
+.scn .chip{min-height:44px;width:100%}
+.big{font-size:52px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.spec div{padding:14px 20px;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.spec div:nth-child(odd){border-right:1px solid var(--line)}
+.spec b{display:block;color:var(--ink);font-size:20px;font-weight:500;letter-spacing:-.02em}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.vs .frame{padding:22px}
+.vs h4{margin:0 0 4px;font:400 26px/1.1 var(--serif)}
+.vs .sub{color:var(--mute);font-size:12.5px;margin:0 0 18px}
+.pair{display:grid;gap:10px;margin-bottom:14px;font-size:13px}
+.pair div{display:grid;grid-template-columns:130px minmax(0,1fr) 92px;gap:12px;align-items:center}
+.pair i{display:block;height:14px;background:var(--dim);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.pair .me i{background:var(--acc)}
+.pair span:last-child{text-align:right}
+.delta{font-size:42px;font-weight:500;letter-spacing:-.04em}
+
+/* mel */
+.mel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.code{margin:0;padding:20px 22px;font:13.5px/1.7 var(--mono);color:#cfcec8;white-space:pre;overflow-x:auto;background:var(--bg2)}
+.code .kw{color:var(--acc)}.code .u{color:var(--ok)}.code .cm{color:var(--mute)}.code .s{color:#d6b98c}
+.code .hl{background:rgba(255,77,77,.16);outline:1px solid rgba(255,77,77,.5)}
+.melr{border-left:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:18px;font-size:13.5px}
+#mout{background:var(--bg);border:1px solid var(--line);padding:14px 16px;min-height:150px;white-space:pre-wrap;font-size:13px;line-height:1.65}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:0}
+.rules div{padding:20px;border-left:1px solid var(--line);font-size:13px;color:var(--dim)}
+.rules div:first-child{border-left:0}
+.rules b{display:block;color:var(--ink);font:400 24px/1.1 var(--serif);margin-bottom:6px}
+.vers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.vers li{padding:18px 18px 0 0;font-size:13px;color:var(--dim)}
+.vers li+li{padding-left:18px;border-left:1px solid var(--line)}
+.vers b{display:block;color:var(--acc);font-weight:500;font-size:15px;margin-bottom:4px}
+
+/* power + pcb */
+.pw{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.pw>div+div{border-left:1px solid var(--line)}
+.pw svg{display:block;width:100%;height:auto}
+.pcbw{padding:18px;display:flex;flex-direction:column;gap:12px}
+.pcbw .ctl .chip{min-height:36px;font-size:12.5px}
+.ptw{padding:18px}
+@media(max-width:1000px){.pw{grid-template-columns:minmax(0,1fr)}.pw>div+div{border-left:0;border-top:1px solid var(--line)}}
+/* mel guide */
+.code{max-height:560px;overflow:auto}
+.code .ln{display:inline-block;width:2.4em;color:#3b4049;user-select:none}
+.guide{margin-top:12vh;border-top:1px solid var(--line)}
+.guide h3{font:400 clamp(34px,4vw,56px)/1 var(--serif);margin:40px 0 8px}
+.guide>p{color:var(--dim);max-width:60ch;margin:0 0 28px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.steps li{padding:24px 24px 24px 0;border-bottom:1px solid var(--line)}
+.steps li:nth-child(even){padding-left:24px;padding-right:0;border-left:1px solid var(--line)}
+.steps b{display:block;font:400 26px/1.1 var(--serif);margin-bottom:8px}
+.steps b span{color:var(--acc);font:500 13px var(--mono);margin-right:10px;vertical-align:4px}
+.steps p{margin:0 0 12px;color:var(--dim);font-size:14px;line-height:1.65}
+.steps pre{margin:0;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);font:12.5px/1.6 var(--mono);color:#cfcec8;overflow-x:auto}
+.steps code{color:var(--ink);background:var(--bg3);padding:1px 5px;font-size:13px}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}.steps li:nth-child(even){padding-left:0;border-left:0}}
+/* signline */
+.sl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.sl svg{display:block;width:100%;height:auto;max-height:560px}
+.slr{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:24px;font-size:13.5px;justify-content:center}
+.win{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}
+.win i{height:22px;background:var(--line);transition:background .15s}
+.win i.f{background:var(--dim)}.win i.h{background:var(--acc)}
+.meter{height:10px;background:var(--line);position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ok);transition:width .12s,background .2s}
+.meter b{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);left:72%}
+.gate{border:1px solid var(--line);padding:14px 16px;font-size:14px;min-height:54px;display:flex;align-items:center;gap:10px}
+.math{font-size:13px;color:var(--mute)}
+.math b{color:var(--ink);font-weight:500}
+
+/* speakup */
+.su{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lane{padding:26px;display:flex;flex-direction:column;gap:18px;font-size:13.5px}
+.lane+.lane{border-left:2px solid var(--acc)}
+.lane h3{margin:0;font:400 30px/1.05 var(--serif)}
+.wave{height:120px;display:block;width:100%}
+.score{font-size:clamp(72px,9vw,132px);font-weight:500;letter-spacing:-.05em;line-height:.9}
+.runs{display:flex;flex-wrap:wrap;gap:6px}
+.runs span{border:1px solid var(--line);padding:4px 8px;font-size:12.5px;color:var(--ok)}
+.flash{animation:fl .6s ease}
+@keyframes fl{0%{color:var(--acc)}100%{color:var(--ink)}}
+
+/* onpaper */
+.op{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:500px}
+.op canvas{display:block;width:100%;height:100%}
+.term{border-left:1px solid var(--line);background:rgba(16,18,22,.85);display:flex;flex-direction:column}
+.term-h{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12.5px}
+#out{flex:1;padding:16px;font-size:13.5px;overflow:auto;max-height:400px}
+#out p{margin:0 0 4px;white-space:pre-wrap}
+.cmds{border-top:1px solid var(--line);padding:12px;display:flex;flex-wrap:wrap;gap:6px}
+.cmds .chip{min-height:36px;font-size:12.5px}
+
+/* minor */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:12vh}
+.card{border:1px solid var(--line);display:flex;flex-direction:column}
+.card .vis{height:240px;border-bottom:1px solid var(--line);position:relative}
+.card .vis svg{display:block;width:100%;height:100%}
+.card .body{padding:26px;display:flex;flex-direction:column;gap:14px}
+.card h3{font:400 clamp(44px,5vw,72px)/.95 var(--serif);margin:0}
+.card .hk{font:italic 400 22px/1.2 var(--serif);color:var(--dim);margin:0}
+.card p{margin:0;color:#cfcec8;font-size:15px;line-height:1.7}
+
+/* log & contact */
+.log{list-style:none;margin:10vh 0 0;padding:0;border-top:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:120px 130px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline;font-size:15px}
+.log .d{color:var(--mute)}.log .r{color:var(--acc)}
+.log .m{font:400 clamp(22px,2.2vw,30px)/1.2 var(--serif)}
+.cl{border-top:1px solid var(--line);margin-top:10vh}
+.cl a,.cl div{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:center}
+.cl .t{color:var(--mute);font-size:13px}
+.cl .v{font:400 clamp(28px,3.6vw,52px)/1.05 var(--serif);overflow-wrap:anywhere}
+.cl a:hover .v{color:var(--acc)}
+.cl .ar{color:var(--mute);font-size:22px}
+footer{border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:28px;color:var(--mute);font-size:13px}
+
+/* palette */
+#pal{position:fixed;inset:0;z-index:30;background:rgba(5,6,8,.74);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:14vh 16px 16px}
+#pal[hidden]{display:none}
+.pbox{width:min(600px,100%);background:var(--bg2);border:1px solid var(--mute);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pin{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line)}
+.pin span{color:var(--acc)}
+#q{flex:1;background:none;border:0;color:var(--ink);font:16px var(--mono);padding:16px 0;outline:none}
+#pl{list-style:none;margin:0;padding:6px;max-height:52vh;overflow:auto}
+#pl li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;font-size:14px;color:var(--dim);cursor:pointer}
+#pl li small{color:var(--mute);font-size:12.5px}
+#pl li.sel{background:var(--bg3);color:var(--ink);box-shadow:inset 2px 0 0 var(--acc)}
+.pfoot{border-top:1px solid var(--line);padding:8px 16px;font-size:12.5px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}
+
+@media(max-width:1100px){
+  .rg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rg>.knobs{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--line)}
+}
+@media(max-width:1000px){
+  .in{padding:0 28px}
+  #dots{display:none}
+  .ev,.sl,.su,.op,.duo,.about,.mel,.vs{grid-template-columns:minmax(0,1fr)}
+  .evr,.slr,.term,.melr{border-left:0;border-top:1px solid var(--line)}
+  .lane+.lane{border-left:0;border-top:2px solid var(--acc)}
+  .op canvas{height:260px}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip a:nth-child(3){border-left:0}
+  .strip a:nth-child(n+3){border-top:1px solid var(--line)}
+  .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules div:nth-child(3){border-left:0}
+  .rules div:nth-child(n+3){border-top:1px solid var(--line)}
+  .vers{grid-template-columns:minmax(0,1fr)}
+  .vers li,.vers li+li{padding:12px 0;border-left:0;border-bottom:1px solid var(--line)}
+  #hero::after{background:linear-gradient(0deg,var(--bg) 0,rgba(11,12,14,.86) 45%,rgba(11,12,14,.15) 80%)}
+  .hmeta{display:none}
+}
+@media(max-width:700px){
+  .rg{grid-template-columns:minmax(0,1fr)}
+  .rg>div+div{border-left:0;border-top:1px solid var(--line)}
+  .rg canvas{min-height:280px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts div,.facts div+div{padding-left:0;border-left:0}
+  .facts div:nth-child(n+2){margin-top:20px;border-top:1px solid var(--line)}
+  .row{grid-template-columns:72px minmax(0,1fr) 92px;padding:14px;gap:10px;font-size:12.5px}
+  .pair div{grid-template-columns:96px minmax(0,1fr) 78px}
+}
+@media(max-width:600px){
+  #top{padding:0 16px}#where{display:none}
+  .in{padding:0 18px}
+  .pad{padding-top:14vh;padding-bottom:12vh}
+  .hcopy{left:18px;bottom:11vh}
+  .strip{grid-template-columns:minmax(0,1fr)}
+  .strip a,.strip a:nth-child(3){border-left:0;border-top:1px solid var(--line);padding:28px 18px}
+  .strip a:first-child{border-top:0}
+  .log li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .cl a,.cl div{grid-template-columns:minmax(0,1fr) auto}
+  .cl .t{grid-column:1/-1}
+  .spec{grid-template-columns:minmax(0,1fr)}
+  .spec div:nth-child(odd){border-right:0}
+  .rules{grid-template-columns:minmax(0,1fr)}
+  .rules div,.rules div:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+  .code{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .mask>span{opacity:1;transform:none}
+}
+/* v5: 3D car */
+.car3{position:relative;min-height:420px;height:clamp(420px,46vw,600px);overflow:hidden;touch-action:pan-y}
+.car3 canvas{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab}
+.car3.on3 canvas{display:block}.car3.on3 #car{display:none}
+.car3:not(.on3){height:auto;min-height:0}
+.car3 canvas:active{cursor:grabbing}
+.lbls{position:absolute;inset:0;pointer-events:none;display:none}
+.car3.on3 .lbls{display:block}
+.lb{position:absolute;left:0;top:0;font-size:11.5px;color:var(--ink);white-space:nowrap;will-change:transform}
+.lb i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.lb span{position:absolute;left:8px;bottom:6px;padding:2px 7px;background:rgba(11,12,14,.78);border-left:1px solid var(--acc)}
+.lb.l span{left:auto;right:8px;border-left:0;border-right:1px solid var(--ok)}.lb.d span{bottom:auto;top:6px}.lb.c i{background:#5cc8ff}.lb.c span{border-color:#5cc8ff}.lb.g i{background:var(--ok)}.lb.g span{border-color:var(--ok)}.lb.w i{background:var(--dim)}.lb.w span{border-color:var(--mute);color:var(--dim)}
+.c3ctl{position:absolute;left:14px;top:14px;display:none;flex-wrap:wrap;gap:6px;max-width:calc(100% - 28px)}
+.car3.on3 .c3ctl{display:flex}
+.c3ctl .chip{min-height:34px;font-size:12px;padding:0 10px;background:rgba(11,12,14,.7)}
+.c3key{position:absolute;left:14px;bottom:12px;display:none;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);pointer-events:none}
+.car3.on3 .c3key{display:flex}
+.c3key span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:3px;background:var(--acc)}
+.c3key .k2::before{background:#5cc8ff}.c3key .k3::before{background:var(--ok)}.c3key .k4::before{background:#3d4b57;height:8px;vertical-align:0}
+.c3hint{position:absolute;right:14px;bottom:12px;font-size:11.5px;color:var(--mute);display:none}
+.car3.on3 .c3hint{display:block}
+@media(max-width:700px){.lb span{font-size:10px}.lb.o span{display:none}}
+/* v5: MEL docs link */
+.docs{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;border:1px solid var(--line);margin-top:12vh;text-decoration:none;background:var(--bg2)}
+.docs:hover{border-color:var(--mute)}
+.docs .dl{padding:30px}
+.docs h3{font:400 clamp(36px,4vw,56px)/1 var(--serif);margin:0 0 12px}
+.docs p{margin:0;color:var(--dim);font-size:14.5px;max-width:52ch}
+.docs ul{list-style:none;margin:0;padding:24px 30px;border-left:1px solid var(--line);display:grid;gap:8px;font-size:13px;color:var(--dim);align-content:center}
+.docs ul li::before{content:"› ";color:var(--acc)}
+.docs .go{display:inline-block;margin-top:22px;color:var(--acc);font-size:14px}
+/* v5: try-it panels */
+.try{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.cam{position:relative;background:#060708;min-height:360px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cam video,.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam video{transform:scaleX(-1)}
+.cam .camoff{color:var(--mute);font-size:13px;text-align:center;padding:24px;max-width:36ch;position:relative}
+.cam .cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 120px/1 var(--serif);color:var(--acc);text-shadow:0 0 30px rgba(0,0,0,.8);pointer-events:none}
+.cam .live{position:absolute;left:12px;top:12px;font-size:12px;color:var(--bad);display:none}
+.cam.on .live{display:block}
+.tr{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:18px;font-size:13.5px}
+.res{border:1px solid var(--line);padding:16px;min-height:92px}
+.res .sg{font:400 64px/1 var(--serif);color:var(--ink)}
+.res .why{color:var(--dim);font-size:13px;margin-top:8px}
+.capbox{display:flex;gap:6px}
+.capbox input,.sutx{flex:1;min-height:42px;background:var(--bg2);border:1px solid var(--line);color:var(--ink);font:14px var(--mono);padding:0 12px}
+.capline{font:400 30px/1.2 var(--serif);min-height:38px;border-bottom:1px solid var(--line);padding-bottom:6px;word-break:break-word}
+.file{display:inline-flex;align-items:center;cursor:pointer}.file[hidden]{display:none}
+.chip:disabled{opacity:.4;cursor:default}
+/* v5: speak up trainer */
+.sut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sul{padding:24px;display:flex;flex-direction:column;gap:16px;font-size:13.5px}
+.sur{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:14px;font-size:13.5px}
+.motion{font:400 clamp(24px,2.4vw,32px)/1.15 var(--serif);min-height:2.3em}
+.sutx{width:100%;min-height:170px;padding:12px;line-height:1.6;resize:vertical;font-size:13.5px}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+.meters div{padding:10px 12px;color:var(--mute);font-size:12px}
+.meters div+div{border-left:1px solid var(--line)}
+.meters b{display:block;color:var(--ink);font-size:22px;font-weight:500}
+.partial{color:var(--mute);font-size:12.5px;min-height:1.4em}
+.sc2{display:flex;align-items:baseline;gap:14px}
+.sc2 .score{font-size:clamp(64px,7vw,104px)}
+.crit{display:grid;gap:12px}
+.crit>div{border-top:1px solid var(--line);padding-top:10px}
+.crit .h{display:flex;justify-content:space-between;gap:10px}
+.crit .h b{font-weight:500}
+.crit .bar{height:6px;background:var(--line);margin:6px 0}
+.crit .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.crit .q{color:var(--dim);font-size:12.5px;margin:4px 0 0}
+.crit .q em{color:var(--ink);font-style:normal}
+.tips{margin:0;padding-left:18px;color:#cfcec8}
+.tips li{margin-bottom:6px}
+.grp{color:var(--acc);font-size:12px;margin-top:6px}
+.rub{margin-top:8vh;border-top:1px solid var(--line)}
+.rub h3{font:400 clamp(30px,3vw,44px)/1 var(--serif);margin:36px 0 10px}
+.rub>p{color:var(--dim);max-width:70ch;margin:0 0 18px;font-size:14px}
+.rubt{width:100%;border-collapse:collapse;font-size:13px}
+.rubt th,.rubt td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rubt th{color:var(--mute);font-weight:500}
+.rubt td:first-child{color:var(--ink);white-space:nowrap}
+.rubt td.w{color:var(--acc);white-space:nowrap}
+.rubwrap{overflow-x:auto}
+/* v5: benchcad */
+.bcx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.bcx .vw{position:relative;min-height:440px;touch-action:pan-y}
+.bcx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bcx .r{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:16px;font-size:13.5px}
+.chk{display:grid;gap:0;border-top:1px solid var(--line)}
+.chk div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:0}
+.tasks>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--dim)}
+.tasks h4{margin:0;font:400 26px/1.05 var(--serif);color:var(--ink)}
+.tasks .io{color:var(--mute);font-size:12.5px}
+.tasks .io b{color:var(--dim);font-weight:400}
+.tasks .bs{display:flex;align-items:center;gap:10px}
+.tasks .bs i{flex:1;height:8px;background:var(--line);position:relative}
+.tasks .bs i u{position:absolute;inset:0 auto 0 0;background:var(--acc);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.tasks .bs b{color:var(--ink);font-weight:500;font-size:18px;min-width:3.2ch;text-align:right}
+.find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.find div{padding:22px 22px 0 0;font-size:14px;color:var(--dim)}
+.find div+div{padding-left:22px;border-left:1px solid var(--line)}
+.find b{display:block;font:500 clamp(30px,3.4vw,46px)/1 var(--mono);letter-spacing:-.03em;color:var(--ink);margin-bottom:10px}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--dim)}
+.tl .d{color:var(--acc)}
+.tl b{color:var(--ink);font-weight:500}
+.duo.solo{grid-template-columns:minmax(0,1fr)}
+.duo.solo .card{flex-direction:row}
+.duo.solo .card .vis{flex:1.1;height:auto;min-height:260px;border-bottom:0;border-right:1px solid var(--line)}
+.duo.solo .card .body{flex:1}
+@media(max-width:1000px){
+  .try,.sut,.bcx,.docs{grid-template-columns:minmax(0,1fr)}
+  .tr,.sur,.bcx .r{border-left:0;border-top:1px solid var(--line)}
+  .docs ul{border-left:0;border-top:1px solid var(--line)}
+  .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .find{grid-template-columns:minmax(0,1fr)}
+  .find div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:18px}
+  .duo.solo .card{flex-direction:column}
+  .duo.solo .card .vis{border-right:0;border-bottom:1px solid var(--line);height:240px}
+  .ev{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){.tasks{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}.meters b{font-size:18px}}
+.ev{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+.no-claude{display:none}
+html:not(.has-claude) .only-claude{display:none}
+html:not(.has-claude) .no-claude{display:block}
+.fbk{border:1px solid var(--line);padding:32px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--bg2)}
+.fbk p{margin:0;color:var(--dim);font-size:15px;line-height:1.7;max-width:56ch}
+.fbk .ctl{justify-content:flex-end}
+@media(max-width:800px){.fbk{grid-template-columns:minmax(0,1fr)}.fbk .ctl{justify-content:flex-start}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#memory">Skip to content</a>
 
-  <div class="frame">
-    <!-- ───────────── NAV ───────────── -->
-    <header class="nav" id="top">
-      <nav class="nav-side nav-left" aria-label="Primary">
-        <a href="#memory">Memory</a>
-        <a href="#dispatches">Dispatches</a>
-      </nav>
-      <a class="logo" href="#top" aria-label="Kevin Jiang, home">
-        <span>KEVIN</span><span>JIANG</span>
-      </a>
-      <nav class="nav-side nav-right" aria-label="Secondary">
-        <a href="#research">Research</a>
-        <a href="#trail">Trail</a>
-        <a class="btn btn-solid btn-sm" href="#summon">Summon Kevin</a>
-      </nav>
-      <div class="nav-icons">
-        <a href="https://github.com/Azrkiel" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-        </a>
-        <a href="https://devpost.com/Azrkiel" target="_blank" rel="noopener" aria-label="Devpost">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.002 1.61 0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.436-3.21 6.302-6.456 6.302H7.595zm2.517 2.449v7.714h1.241c2.646 0 3.862-1.55 3.862-3.861.009-2.569-1.096-3.853-3.767-3.853z"/></svg>
-        </a>
-        <button class="icon-btn" id="invert" type="button" aria-label="Invert colors" title="Invert (i)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg>
-        </button>
-      </div>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
-      <div class="mobile-menu" id="mobileMenu" hidden>
-        <a href="#memory">Ⅰ Memory</a>
-        <a href="#skills">Ⅱ Skills</a>
-        <a href="#dispatches">Ⅲ Dispatches</a>
-        <a href="#research">Ⅳ Research</a>
-        <a href="#trail">Ⅴ Trail</a>
-        <a href="#summon">Ⅵ Summon</a>
-      </div>
-    </header>
+<header id="top">
+  <a class="mark" href="#hero">azrkiel<i>_</i></a>
+  <span id="where">~/<b id="wname">boot</b></span>
+  <button class="kbtn" data-k type="button"><span>jump to</span><kbd>Ctrl K</kbd></button>
+  <span id="prog"></span>
+</header>
 
-    <!-- ───────────── HERO ───────────── -->
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow reveal">Azrkiel · Mechanical Engineering @ UVA · Agent Builder</p>
-        <h1 class="display reveal">
-          <span>The Messenger</span>
-          <span>Between Atoms</span>
-          <span><em>&amp;</em> Agents</span>
-        </h1>
-        <p class="lede reveal">
-          I build multi-agent systems that design real, physical things — text-to-CAD assemblies,
-          verified glider wings, benchmarks for AI-generated geometry — and the harnesses that keep
-          those agents honest.
-        </p>
-        <div class="cta-row reveal">
-          <button class="btn btn-solid" type="button" data-open-console>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 5 5-5 5M11 18h9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-            Open Console
-          </button>
-          <a class="btn btn-ghost" href="#dispatches">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-            Read Dispatches
-          </a>
-        </div>
+<nav id="dots" aria-label="Chapters">
+  <a href="#hero" aria-label="Top"></a>
+  <a href="#mirum" aria-label="Mirum"></a>
+  <a href="#kernel" aria-label="Mirum Kernel"></a>
+  <a href="#mel" aria-label="MEL"></a>
+  <a href="#signline" aria-label="SignLine"></a>
+  <a href="#speakup" aria-label="Speak Up"></a>
+  <a href="#onpaper" aria-label="OnPaper"></a>
+  <a href="#benchcad" aria-label="BenchCAD"></a>
+  <a href="#more" aria-label="XVANT"></a>
+  <a href="#contact" aria-label="Contact"></a>
+</nav>
 
-        <div class="install reveal" role="group" aria-label="Ways to reach Kevin">
-          <p class="install-label">Summon via terminal</p>
-          <div class="install-box">
-            <div class="install-tabs" role="tablist">
-              <button role="tab" aria-selected="true" data-cmd="echo &quot;hi kevin&quot; | mail fac3cq@virginia.edu" data-copy="fac3cq@virginia.edu">email</button>
-              <button role="tab" aria-selected="false" data-cmd="git clone https://github.com/Azrkiel/xvant-agent" data-copy="https://github.com/Azrkiel">github</button>
-              <button role="tab" aria-selected="false" data-cmd="open https://devpost.com/Azrkiel" data-copy="https://devpost.com/Azrkiel">devpost</button>
-            </div>
-            <div class="install-cmd">
-              <code id="installCmd"><span class="prompt">$</span> echo "hi kevin" | mail fac3cq@virginia.edu</code>
-              <button class="copy" id="copyBtn" type="button" aria-label="Copy">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V4H4v12h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-              </button>
-            </div>
+<main>
+<!-- HERO -->
+<section id="hero" data-name="boot">
+  <canvas id="gl" aria-label="3D cutaway of a regeneratively cooled rocket thrust chamber with 32 helical cooling channels"></canvas>
+  <canvas id="fb" aria-hidden="true"></canvas>
+  <div class="hcopy">
+    <div class="boot" id="boot">
+      <p><span class="acc">$</span> whoami</p>
+      <p>azrkiel · builder · undergraduate researcher at UVA</p>
+    </div>
+    <h1><span class="mask"><span>Software that</span></span><span class="mask"><span>designs the <em>part,</em></span></span><span class="mask"><span>then <em>checks</em> it.</span></span></h1>
+    <p class="hsub">I build <b>Mirum</b>, which turns engineering intent into real CAD, and <b>Mirum Kernel</b>, which checks every design against independent measurements.</p>
+    <div class="ctas">
+      <a class="btn pri" href="#mirum">See it work ↓</a>
+      <a class="btn" href="https://github.com/azrkiel">github ↗</a>
+      <a class="btn" href="https://devpost.com/azrkiel">devpost ↗</a>
+    </div>
+  </div>
+  <div class="hmeta">
+    <span>fig.00 · <b>regen-cooled thrust chamber</b></span>
+    <span>32 helical cooling channels inside a 7 mm wall, from Mirum's reference build</span>
+    <span>cut open to show the channels · move your mouse</span>
+  </div>
+  <div class="scue">scroll<span></span></div>
+</section>
+
+<!-- PROOF -->
+<section id="proof" data-name="results">
+  <div class="strip">
+    <a href="#kernel" class="rv"><div class="k">vs real-world data</div><div class="v">3.6%</div><div class="l">from INL's measured energy use of a real Nissan Leaf on the EPA highway cycle</div></a>
+    <a href="#kernel" class="rv"><div class="k">vs learned models</div><div class="v">67.5%</div><div class="l">held-out completion for the kernel's rules, against 50% for a specialist model</div></a>
+    <a href="#signline" class="rv"><div class="k">vs other teams</div><div class="v">Winner</div><div class="l">Best Live Demo at Girls Hoo Hack 2026, with SignLine</div></a>
+    <a href="#speakup" class="rv"><div class="k">vs other teams</div><div class="v">1st place</div><div class="l">Beginner track at HackNC 2026, with Speak Up</div></a>
+  </div>
+</section>
+
+<!-- 01 MIRUM -->
+<section class="chap" id="mirum" data-name="mirum">
+  <div class="num" aria-hidden="true">01</div>
+  <div class="in pad">
+    <div class="eyebrow rv"><b>[01]</b><span>text-to-CAD and checked design</span><span>built solo since March 2026</span></div>
+    <h2><span class="mask"><span>Mirum</span></span></h2>
+    <p class="hook rv">Type a sentence. Get a part you can machine.</p>
+
+    <div class="demo rv">
+      <div class="dh"><h3>Design a regen-cooled thrust chamber, live.</h3><p>Move the sliders. The verdict uses the same spec rules Mirum checks before it will start the voxel build.</p></div>
+      <div class="frame">
+        <div class="rg">
+          <div class="pane"><canvas id="rgx" aria-label="Cross-section at the throat"></canvas><div class="lbl">section at the <b>throat</b></div></div>
+          <div class="pane"><canvas id="rgs" aria-label="Side profile with channel paths"></canvas><div class="lbl"><b>side profile</b> · channel paths</div></div>
+          <div class="knobs">
+            <div class="knob"><label for="kc">channels <b id="vc">32</b></label><input id="kc" type="range" min="4" max="96" step="1" value="32"></div>
+            <div class="knob"><label for="kr">channel radius <b id="vr">1.0 mm</b></label><input id="kr" type="range" min="0.6" max="2.4" step="0.1" value="1"></div>
+            <div class="knob"><label for="kw">wall thickness <b id="vw">7.0 mm</b></label><input id="kw" type="range" min="4" max="12" step="0.5" value="7"></div>
+            <div class="knob"><label for="kt">twist <b id="vt">0.012 rad/mm</b></label><input id="kt" type="range" min="0" max="0.04" step="0.001" value="0.012"></div>
+            <div class="verdict" id="rv"></div>
+            <div class="checks" id="rchk"></div>
+            <div class="ctl"><button class="chip" id="rref" type="button">reference build</button><button class="chip" id="rbad" type="button">try 64 channels</button></div>
           </div>
         </div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
       </div>
+      <div class="cap"><span>Fixed contour: chamber R35, throat R20, exit R45, 170 mm long, 0.4 mm voxels</span><span>Drawing is a preview, not the voxel build</span></div>
+    </div>
 
-      <div class="hero-workshop reveal">
-        <figure class="hero-fig">
-          <canvas id="sigil" aria-label="Adjustable polyhedral glider wireframe; drag to rotate" role="img"></canvas>
-          <figcaption>
-            <span>Fig. 01 — Mirum glider study</span>
-            <span>drag to rotate</span>
-          </figcaption>
-          <div class="flight-telemetry" id="flightTelemetry" aria-hidden="true" hidden></div>
-        </figure>
+    <div class="demo rv">
+      <div class="dh"><h3>Then a physics grader decides if the part works.</h3><p>A 100 mm cantilever under 50 N must deflect at most 0.50 mm. Mirum's solver and CalculiX solve each submitted STEP independently.</p></div>
+      <div class="frame">
+        <div class="legend"><span>Mirum solver</span><span class="b2">CalculiX</span><span class="l2">0.50 mm limit</span></div>
+        <div class="rows" id="fea"></div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      </div>
+      <div class="cap"><span>Real results for five submitted thicknesses</span><span>The 6.56 mm part sits inside the solver's error band, so it is called inconclusive, not passed</span></div>
+    </div>
 
-        <section class="flight-lab" aria-labelledby="flightLabTitle">
-          <div class="flight-heading">
-            <h2 id="flightLabTitle">A little flight experiment</h2>
-            <button class="flight-text-button" id="resetGlider" type="button">Reset ↺</button>
+    <dl class="facts rv" style="--n:3">
+      <div><dt class="acc">78/82</dt><dd>evaluation prompts produced a valid part (full run, May 26, 2026)</dd></div>
+      <div><dt>&lt;0.05%</dt><dd>gap between Mirum's FEA grader and CalculiX on every control part</dd></div>
+      <div><dt>vs SOTA</dt><dd>Mirum against frontier models and Zoo on the same 82 prompts <span class="ph">fill in: head-to-head result</span></dd></div>
+    </dl>
+
+    <div class="about rv">
+      <div>
+        <p>Mirum turns a plain-English description of a mechanical part into real CAD: an exact B-Rep STEP file, a viewable GLB and the CadQuery script that made it. A multi-agent pipeline plans the assembly, writes code for each part, runs it on OpenCASCADE in a sandbox, and repairs its own failures from the traceback. Nothing ships unless the solid passes a geometry certificate.</p>
+        <p>The newer deterministic paths go further with no model in the loop: regen-cooled thrust chambers built in PicoGK, CO2 dragsters, and a glider designer that searches conventional, T-tail and V-tail layouts to maximize trimmed glide ratio for a mission.</p>
+      </div>
+      <div class="side">
+        <div><p class="k">// stack</p><p>Python · Gemini · CadQuery · OpenCASCADE · PicoGK · XFOIL · CalculiX · FastAPI · Docker</p></div>
+        <div><p class="k">// fine-tune</p><p>Qwen2.5-Coder-7B with LoRA, lifting valid CAD output from 48% to 78% <span class="ph">check: confirm this result</span></p></div>
+        <div class="links"><a class="btn" href="https://github.com/Azrkiel/Mirum">source on github ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 KERNEL -->
+<section class="chap" id="kernel" data-name="mirum-kernel">
+  <div class="num" aria-hidden="true">02</div>
+  <div class="in pad">
+    <div class="eyebrow rv"><b>[02]</b><span>engineering execution kernel</span><span>rust · python</span></div>
+    <h2><span class="mask"><span>Mirum <em>Kernel</em></span></span></h2>
+    <p class="hook rv">A large engineering model to engineer the future.</p>
+
+    <div class="demo rv">
+      <div class="dh"><h3>One supplier change, checked across a whole EV platform.</h3><p>A rolling platform built on a 2011 Nissan Leaf drives a 100 km EPA highway mission. Every configuration is checked against 22 hard requirements. Drag the car to turn it, and pick a configuration to see what fails.</p></div>
+      <div class="frame">
+        <div class="ev">
+          <div class="car3" id="car3">
+            <canvas id="carc" role="img" aria-label="3D model of the rolling platform: battery pack, drive unit, cooling loop, electronics bay, wheels and suspension, placed from the kernel's vehicle fixture"></canvas>
+            <div class="lbls" id="lbls" aria-hidden="true"></div>
+            <div class="c3ctl">
+              <button class="chip" type="button" data-v="iso" aria-pressed="true">3/4 view</button>
+              <button class="chip" type="button" data-v="side" aria-pressed="false">side</button>
+              <button class="chip" type="button" data-v="top" aria-pressed="false">top</button>
+              <button class="chip" type="button" id="c3x" aria-pressed="true">x-ray body</button>
+              <button class="chip" type="button" id="c3f" aria-pressed="true">power flow</button>
+            </div>
+            <div class="c3key" aria-hidden="true"><span>364.8 V HV bus</span><span class="k2">coolant loop</span><span class="k3">12 V auxiliary</span><span class="k4">192 cells</span></div>
+            <div class="c3hint">drag to turn</div>
+            <svg id="car" viewBox="0 0 560 300" role="img" aria-label="Top view of the rolling platform with its electronics bay"></svg>
           </div>
-          <p class="flight-intro">Shape the wing. See how far it goes.</p>
-          <fieldset class="wing-controls" id="wingControls">
-            <legend class="sr-only">Wing specifications</legend>
-            <label for="wingSpan">Wingspan <output id="spanValue" for="wingSpan">1.10 m</output>
-              <input id="wingSpan" data-wing="span_m" type="range" min="0.60" max="1.40" step="0.01" value="1.10" />
-            </label>
-            <label for="wingChord">Root chord <output id="chordValue" for="wingChord">0.16 m</output>
-              <input id="wingChord" data-wing="root_chord_m" type="range" min="0.10" max="0.22" step="0.005" value="0.16" />
-            </label>
-            <label for="wingTaper">Taper ratio <output id="taperValue" for="wingTaper">0.60</output>
-              <input id="wingTaper" data-wing="taper" type="range" min="0.35" max="1.00" step="0.01" value="0.60" />
-            </label>
-            <label for="wingDihedral">Dihedral <output id="dihedralValue" for="wingDihedral">6°</output>
-              <input id="wingDihedral" data-wing="dihedral_deg" type="range" min="3" max="12" step="0.5" value="6" aria-describedby="flightAssumptions" />
-            </label>
-          </fieldset>
-          <div class="flight-estimate" id="flightEstimate"></div>
-          <form class="flight-launch" id="flightForm">
-            <label for="pilotName">Pilot alias <span>public on the leaderboard</span></label>
-            <div class="flight-launch-row">
-              <input id="pilotName" type="text" maxlength="24" placeholder="Anonymous" autocomplete="nickname" spellcheck="false" aria-describedby="flightAssumptions" />
-              <button class="btn btn-solid btn-sm" id="launchGlider" type="submit">Fly glider ↗</button>
-            </div>
-          </form>
-          <p class="flight-hint">Or open the console and type <button type="button" class="flight-text-button" id="flyCommand">fly</button>.</p>
-          <p class="flight-status" id="flightStatus" role="status" aria-live="polite">Ready for takeoff.</p>
-          <p class="flight-assumptions" id="flightAssumptions">10 m launch · still air · estimated distance. Compact model, not Mirum’s full solver. Dihedral is the effective tip angle.</p>
-          <details class="flight-board" id="flightBoard">
-            <summary>Flight log <span>shared leaderboard ↗</span></summary>
-            <div class="flight-board-head"><p id="boardStatus" role="status">Open to load the flight log.</p><button class="flight-text-button" id="refreshBoard" type="button">Refresh</button></div>
-            <div class="flight-table-scroll" tabindex="0" role="region" aria-label="Flight leaderboard and wing specifications">
-              <table class="flight-table">
-                <caption class="sr-only">Top ten designs by estimated distance, all launched from 10 metres in still air.</caption>
-                <thead><tr><th scope="col">#</th><th scope="col">Pilot / wing specs</th><th scope="col">Distance</th></tr></thead>
-                <tbody id="leaderboardRows"></tbody>
-              </table>
-            </div>
-            <p class="flight-assumptions">Top 10 · estimated flights · aliases are not verified identities. Identical alias + design entries appear once.</p>
-          </details>
-          <a class="flight-source" href="https://github.com/Azrkiel/Mirum" target="_blank" rel="noopener">Adapted from Mirum ↗</a>
-        </section>
+
+          <div class="evr">
+            <div class="mute">pick an electronics configuration</div>
+            <div class="scn" id="scn"></div>
+            <div><div class="mute">arrival reserve margin</div><div class="big" id="evm">+54.7 Wh</div><div id="evv" class="ok">PASS</div></div>
+            <p class="dim" id="evn" style="margin:0"></p>
+          </div>
+        </div>
+        <div class="spec">
+          <div><b>1,809.46 kg</b>baseline mass with 180 kg payload</div>
+          <div><b>34.81 kW · 116.58 N·m</b>peak motor demand</div>
+          <div><b>13 / 13</b>configurations match a cold rebuild</div>
+          <div><b>10.0 mm</b>tightest service margin under keepouts</div>
+        </div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
       </div>
+      <div class="cap"><span>Results from the kernel's frozen replay. Parts are placed to scale from the kernel's vehicle fixture: body limits, pack, drive, radiator, bay, axles, tracks and tyres.</span><span>Body shape, cell layout, drive internals and cable routes are illustrative</span></div>
+    </div>
+
+    <div class="demo rv">
+      <div class="dh"><h3>Where the power goes, down to the board.</h3><p>The mission model tracks the pack, the drive and every auxiliary load, using the Leaf's published parts. The board shows the electronics module at the end of that chain.</p></div>
+      <div class="frame">
+        <div class="pw">
+          <div class="ptw"><svg id="ptree" viewBox="-46 0 566 470" role="img" aria-label="Power delivery tree from the traction pack to the wheels and auxiliary loads"></svg></div>
+          <div class="pcbw">
+            <div class="ctl" role="group" aria-label="Board layers">
+              <button class="chip" type="button" data-ly="power" aria-pressed="true">power path</button>
+              <button class="chip" type="button" data-ly="signal" aria-pressed="true">signals</button>
+              <button class="chip" type="button" data-ly="silk" aria-pressed="true">silkscreen</button>
+              <button class="chip" type="button" data-ly="pour" aria-pressed="true">ground pour</button>
+            </div>
+            <svg id="pcb" viewBox="-8 -10 116 100" role="img" aria-label="Illustrative board layout on the 100 by 80 mm module footprint"></svg>
+          </div>
+        </div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      </div>
+      <div class="cap"><span>Power figures from the kernel's Leaf fixture; the highlighted load follows the configuration you picked above</span><span>Board: the real 100 × 80 mm module footprint and four Ø4 mm holes; parts and traces are illustrative, not a real design</span></div>
+    </div>
+
+    <div class="demo rv">
+      <div class="dh"><h3>Measured against reality, and against other methods.</h3><p>Predictions are scored against published measurements, and design methods are compared on held-out cases.</p></div>
+      <div class="vs">
+        <div class="frame">
+          <h4>Energy use, 2011 Leaf</h4><p class="sub">EPA highway cycle, one cycle, no accessories</p>
+          <div class="pair" data-max="260"><div class="me"><span>kernel model</span><i data-v="238.50"></i><span>238.50 Wh/mi</span></div><div><span>INL measured</span><i data-v="230.20"></i><span>230.20 Wh/mi</span></div></div>
+          <div class="delta acc">3.6%</div><p class="sub" style="margin:0">within the fixture's 15% screen</p>
+          <div style="height:22px"></div>
+          <h4>Beam tip deflection</h4><p class="sub">published static test (Wang, Langlois and Hayes)</p>
+          <div class="pair" data-max="30"><div class="me"><span>kernel solver</span><i data-v="27.315"></i><span>27.315 mm</span></div><div><span>measured</span><i data-v="26.99"></i><span>26.99 mm</span></div></div>
+          <div class="delta acc">1.2%</div>
+        </div>
+        <div class="frame">
+          <h4>Held-out design benchmark</h4><p class="sub">five methods, 40 unseen cases each, completion rate</p>
+          <div class="pair" data-max="100">
+            <div class="me"><span>deterministic rules</span><i data-v="67.5"></i><span>67.5%</span></div>
+            <div><span>bounded search</span><i data-v="52.5"></i><span>52.5%</span></div>
+            <div><span>specialist model</span><i data-v="50"></i><span>50%</span></div>
+            <div><span>local LLM</span><i data-v="42.5"></i><span>42.5%</span></div>
+            <div><span>local LLM + retrieval</span><i data-v="42.5"></i><span>42.5%</span></div>
+          </div>
+          <div class="delta ok">0</div><p class="sub" style="margin:0">bad designs wrongly accepted, by any method</p>
+          <p class="note">Preregistered, with paired 95% intervals. The finding kept rules as the default, because no learned method beat them.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about rv">
+      <div>
+        <p>Mirum Kernel is the engine underneath Mirum: a versioned product definition where every feature, interface, material and analysis case is tied to a design revision, so an edit knows which evidence it just invalidated.</p>
+        <p>It builds editable parts and assemblies, exports hierarchical STEP, then reads that STEP back with an independent inspector to prove the delivery matches the design. Alongside it sits a native geometry core written from scratch in Rust, which already builds the equipment bay with its own Booleans and writes STEP that OpenCASCADE, an independent reader and FreeCAD all read back.</p>
+      </div>
+      <div class="side">
+        <div><p class="k">// stack</p><p>Rust · Python · OpenCASCADE (XDE) · CadQuery · NumPy</p></div>
+        <div><p class="k">// also replays</p><p>A structural beam, a thermal bar, and an equipment bay that catches a supplier part off by 2 mm.</p></div>
+        <div><span class="ph">fill in: repo is private — link, demo clip or "source on request"</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 MEL -->
+<section class="chap" id="mel" data-name="mel">
+  <div class="num" aria-hidden="true">03</div>
+  <div class="in pad">
+    <div class="eyebrow rv"><b>[03]</b><span>Mirum Engineering Language</span><span>.mir · v0.1 → v0.5</span></div>
+    <h2><span class="mask"><span>MEL</span></span></h2>
+    <p class="hook rv">A design language where a forgotten unit can't scale your part.</p>
+    <div class="ctl rv" style="margin-top:28px"><a class="btn pri" href="mel/">MEL docs →</a><a class="btn" href="https://github.com/Azrkiel/Mirum/blob/main/docs/plans/checked-engineering-v1/phase-3-framework-language/LANGUAGE-0.2.md">MEL 0.2 spec ↗</a><a class="btn" href="https://github.com/Azrkiel/Mirum/blob/main/docs/plans/checked-engineering-v1/phase-3-framework-language/LANGUAGE-0.5.md">latest: 0.5 spec ↗</a></div>
+
+    <div class="demo rv">
+      <div class="dh"><h3>A real mounting plate, compiled for real.</h3><p>This plate carries the kernel's 100 × 80 mm electronics module on its four Ø4 mm holes. Break it, and the messages you see are the compiler's own.</p></div>
+      <div class="frame">
+        <div class="mel">
+          <pre class="code" id="mcode"></pre>
+          <div class="melr">
+            <div class="ctl">
+              <button class="chip" type="button" data-m="ok" aria-pressed="true">as written</button>
+              <button class="chip" type="button" data-m="unit" aria-pressed="false">drop a unit</button>
+              <button class="chip" type="button" data-m="ref" aria-pressed="false">typo a name</button>
+              <button class="chip" type="button" data-m="req" aria-pressed="false">wrong unit in a requirement</button>
+            </div>
+            <div id="mout"></div>
+          </div>
+        </div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      </div>
+      <div class="cap"><span>Checked with Mirum's MEL 0.2 compiler; outputs show its real codes and messages</span><span>Envelope and mass are measured after the OCCT build</span></div>
+    </div>
+
+    <div class="demo rv">
+      <div class="rules">
+        <div><b>Termination</b>No recursion or loops. One pass over a graph of named steps.</div>
+        <div><b>Purity</b>No I/O, clock, randomness or imports. Text never becomes a reference.</div>
+        <div><b>Units</b>Every quantity carries a dimension. There is no default length unit.</div>
+        <div><b>Determinism</b>Fixed evaluation order, no fused multiply-add, the same result every run.</div>
+      </div>
+    </div>
+
+    <ol class="vers rv" style="margin-top:12vh">
+      <li><b>0.1</b>Forms for registered capabilities</li>
+      <li><b>0.2</b>Named shape steps and a require block</li>
+      <li><b>0.3</b>Arithmetic and linear solids</li>
+      <li><b>0.4</b>Components with contracts</li>
+      <li><b>0.5</b>Typed faces and edges; assemblies specified</li>
+    </ol>
+    <a class="docs rv" href="mel/">
+      <div class="dl">
+        <div class="eyebrow"><b>docs</b><span>mel_docs</span></div>
+        <h3 style="margin-top:14px">Read the MEL docs</h3>
+        <p>The full language on its own page: a quickstart, every step and unit, requirements, components, assemblies, all the error codes and the Python API, with examples checked by the real compiler.</p>
+        <span class="go">open the documentation →</span>
+      </div>
+      <ul>
+        <li>Quickstart: a 70-line mounting plate</li>
+        <li>Sketches, steps, faces and edges</li>
+        <li>Units and requirements</li>
+        <li>Components and contracts (0.4)</li>
+        <li>Typed faces and assemblies (0.5)</li>
+        <li>Error codes and the Python API</li>
+      </ul>
+    </a>
+  </div>
+</section>
+
+<!-- 04 SIGNLINE -->
+<section class="chap" id="signline" data-name="signline">
+  <div class="num" aria-hidden="true">04</div>
+  <div class="in pad">
+    <div class="eyebrow rv"><b>[04]</b><span class="badge">Winner · Best Live Demo</span><span>Girls Hoo Hack 2026</span></div>
+    <h2><span class="mask"><span>SignLine</span></span></h2>
+    <p class="hook rv">Video calls where signs become captions.</p>
+
+    <div class="demo rv">
+      <div class="frame">
+        <div class="sl">
+          <svg id="hand" viewBox="0 0 260 280" role="img" aria-label="Animated hand with 21 tracked landmarks"></svg>
+          <div class="slr">
+            <div><div class="mute" style="margin-bottom:8px">30-frame window</div><div class="win" id="win"></div></div>
+            <p class="math"><b>21</b> landmarks per frame · <b>30</b> frames per window · <b>1,260</b> features per prediction, all on-device</p>
+            <div><div class="mute" style="margin-bottom:10px;display:flex;justify-content:space-between"><span>confidence</span><span>gate</span></div><div class="meter"><i id="conf" style="width:0"></i><b></b></div></div>
+            <div class="gate" id="gate">waiting for a steady sign…</div>
+          </div>
+        </div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      </div>
+      <div class="cap"><span>On-device recognition with a confidence gate</span><span>Illustration, not live camera input</span></div>
+    </div>
+
+    <div class="demo rv no-claude">
+      <div class="dh"><h3>Try it with your own hand.</h3><p>The live app runs in your browser: turn on your camera and SignLine reads your signs on your own device.</p></div>
+      <div class="fbk"><p>SignLine recognizes signs from 21 hand landmarks per frame over a 30-frame window, and only captions a sign when it clears the confidence gate. You review every caption before it is sent.</p><div class="ctl"><a class="btn pri" href="https://signline-api.fly.dev" target="_blank" rel="noopener">try SignLine live ↗</a></div></div>
+    </div>
+
+    <div class="demo rv only-claude" id="sltry">
+      <div class="dh"><h3>Try it with your own hand.</h3><p>Hold a sign up to your camera, or pick a photo. Claude reads one still frame and either names the sign or holds back. You edit the caption before you keep it, just like in SignLine.</p></div>
+      <div class="frame">
+        <div class="try">
+          <div class="cam" id="slcam">
+            <video id="slv" playsinline muted></video>
+            <div class="camoff" id="sloff">Your camera stays off until you turn it on. Nothing is saved.</div>
+            <div class="cd" id="slcd" aria-live="polite"></div>
+            <div class="live">● camera on</div>
+          </div>
+          <div class="tr">
+            <div class="ctl" id="slctl">
+              <button class="chip go" type="button" id="slon">turn on camera</button>
+              <button class="chip" type="button" id="slshot" disabled>read my sign in 3 s</button>
+              <label class="chip file">use a photo<input type="file" id="slfile" accept="image/jpeg,image/png,image/webp" hidden></label>
+            </div>
+            <div class="res" id="slres" aria-live="polite"><span class="mute">Try a fingerspelled letter, a number, or I LOVE YOU. Keep your whole hand in the frame against a plain background.</span></div>
+            <div><div class="mute" style="margin-bottom:10px;display:flex;justify-content:space-between"><span>confidence</span><span>gate 0.70</span></div><div class="meter"><i id="slconf" style="width:0"></i><b style="left:70%"></b></div></div>
+            <label class="mute" for="slcap">caption, edit before you keep it</label>
+            <div class="capbox"><input id="slcap" autocomplete="off" placeholder="nothing yet"><button class="chip" type="button" id="slkeep">keep</button></div>
+            <div><div class="mute" style="margin-bottom:6px">your message <button class="chip" type="button" id="slclr" style="min-height:28px;font-size:11.5px;margin-left:8px">clear</button></div><div class="capline" id="slline"></div></div>
+          </div>
+        </div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      </div>
+      <div class="cap"><span>This demo reads one still image, so it suits held handshapes: fingerspelled letters, numbers and signs like I LOVE YOU. Letters with movement (J, Z) and most word signs need SignLine's 30-frame window.</span><span>Here Claude looks at the photo; the real app recognizes signs on-device from hand landmarks</span></div>
+    </div>
+
+    <div class="about rv">
+      <div>
+        <p>SignLine lets a Deaf or hard-of-hearing signer and a hearing caller talk on the same video call. Signs are recognized on-device from MediaPipe hand landmarks and offered as captions the signer can review and edit before sending, while the hearing caller's speech is live-captioned back.</p>
+        <p>Users can teach their own signs, fingerspelling fills the gaps, and confidence gates reject weak guesses instead of putting words in anyone's mouth.</p>
+      </div>
+      <div class="side">
+        <div><p class="k">// stack</p><p>React · TypeScript · MediaPipe · in-browser random forest · WebRTC · Python · PostgreSQL</p></div>
+        <div><p class="k">// my role</p><p><span class="ph">fill in: your role on the team of four</span></p></div>
+        <div class="links"><a class="btn" href="https://devpost.com/software/signal-zku8j7">devpost ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SPEAK UP -->
+<section class="chap" id="speakup" data-name="speak-up">
+  <div class="num" aria-hidden="true">05</div>
+  <div class="in pad">
+    <div class="eyebrow rv"><b>[05]</b><span class="badge">1st place · Beginner track</span><span>HackNC 2026</span></div>
+    <h2><span class="mask"><span>Speak <em>Up</em></span></span></h2>
+    <p class="hook rv">Impromptu debate practice with a score you can trust.</p>
+
+    <div class="demo rv no-claude">
+      <div class="dh"><h3>Give a speech. Get a real grade.</h3><p>Pick a prompt and a side, argue it out loud, and get a score with targeted feedback for the next round.</p></div>
+      <div class="fbk"><p>Speak Up listens to your speech, then grades it against its rubric with deterministic code, so the same speech always earns the same score and every point can be explained.</p><div class="ctl"><a class="btn pri" href="https://speak-up.fly.dev" target="_blank" rel="noopener">try Speak Up live ↗</a></div></div>
+    </div>
+
+    <div class="demo rv only-claude" id="sutry">
+      <div class="dh"><h3>Give a speech. Get a real grade.</h3><p>Pick a motion and a side, take a minute to prep, then speak or type your case. You get a score out of 100, every point tied to the rubric below, and three things to fix next round.</p></div>
+      <div class="frame">
+        <div class="sut">
+          <div class="sul">
+            <div><div class="mute" style="margin-bottom:6px">motion</div><div class="motion" id="sumo"></div></div>
+            <div class="ctl">
+              <button class="chip" type="button" id="sunew">new motion</button>
+              <button class="chip" type="button" data-side="prop" aria-pressed="true">for (proposition)</button>
+              <button class="chip" type="button" data-side="opp" aria-pressed="false">against (opposition)</button>
+            </div>
+            <div class="meters"><div>clock<b id="suclk">0:00</b></div><div>words<b id="suwc">0</b></div><div>pace<b id="suwpm">–</b></div></div>
+            <div class="ctl">
+              <button class="chip" type="button" id="suprep">60 s prep</button>
+              <button class="chip go" type="button" id="sumic" hidden>start speaking</button>
+              <button class="chip" type="button" id="sutime">start timer (typing)</button>
+            </div>
+            <div class="partial" id="supart" aria-live="polite"></div>
+            <label class="mute" for="sutx">your speech, spoken or typed (aim for 1 to 2 minutes)</label>
+            <textarea class="sutx" id="sutx" placeholder="Speak with the mic, or type your case here."></textarea>
+            <div class="ctl"><button class="chip go" type="button" id="sugo">grade my speech</button><button class="chip" type="button" id="suclr">clear</button></div>
+          </div>
+          <div class="sur" id="sur" aria-live="polite">
+            <div class="mute">result</div>
+            <p class="dim" style="margin:0">Your score shows up here: the total, each criterion with the words that earned it, and tips for the next round.</p>
+          </div>
+        </div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      </div>
+      <div class="cap"><span>Pace, filler words and time are measured from your words and the clock. Claude places the content on fixed level descriptions with a quote as evidence, and code turns the levels into points.</span><span>Demo grading runs through Claude on claude.ai</span></div>
+    </div>
+
+    <section class="rub rv only-claude" aria-label="The rubric">
+      <h3>The rubric</h3>
+      <p>Weighted like World Schools debate judging: style 40, content 40, strategy 20. Each judged criterion has five written levels (0 to 4), and its points are the level divided by 4, times its weight. Measured criteria use the formulas shown. Typed speeches skip pace and filler words, and the total is scaled to the criteria that apply.</p>
+      <div class="rubwrap"><table class="rubt"><thead><tr><th>criterion</th><th>points</th><th>how it's scored</th></tr></thead><tbody id="rubt"></tbody></table></div>
     </section>
 
-    <!-- ───────────── TICKER ───────────── -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>[dispatch] SignLine → Best Live Demo, Girls Hoo Hack ✓</span>
-        <span>[dispatch] Speak Up → 1st Place, HackNC Beginner ✓</span>
-        <span>[research] BenchCAD v1.0 → cited in Anthropic system card</span>
-        <span>[harness] XVANT → Codex · Claude Code · OpenCode in parallel</span>
-        <span>[cad] Mirum → 78 / 82 prompts → B-Rep assemblies</span>
-        <span>[lora] Qwen2.5-Coder-7B → valid CAD 48% → 78%</span>
-        <span>[cfd] RDE resonator neck → peak pressure −20%</span>
-        <span>[org] BExSTEM → 201 builders · 13 countries</span>
-        <span>[dispatch] SignLine → Best Live Demo, Girls Hoo Hack ✓</span>
-        <span>[dispatch] Speak Up → 1st Place, HackNC Beginner ✓</span>
-        <span>[research] BenchCAD v1.0 → cited in Anthropic system card</span>
-        <span>[harness] XVANT → Codex · Claude Code · OpenCode in parallel</span>
-        <span>[cad] Mirum → 78 / 82 prompts → B-Rep assemblies</span>
-        <span>[lora] Qwen2.5-Coder-7B → valid CAD 48% → 78%</span>
-        <span>[cfd] RDE resonator neck → peak pressure −20%</span>
-        <span>[org] BExSTEM → 201 builders · 13 countries</span>
+    <div class="about rv">
+      <div>
+        <p>Speak Up is a gamified trainer for impromptu debate: pick a prompt and a side, argue it out loud, and get a score with targeted feedback for the next round.</p>
+        <p>AI listens to the speech, but deterministic code computes the grade against a rubric drawn from published research, so the same speech always earns the same score and every point can be explained.</p>
+      </div>
+      <div class="side">
+        <div><p class="k">// stack</p><p>TypeScript · Python · speech AI · PostgreSQL · Docker</p></div>
+        <div><p class="k">// my role</p><p><span class="ph">fill in: your role, and any usage numbers from the demo</span></p></div>
+        <div class="links"><a class="btn" href="https://devpost.com/software/speak-up-4ofanr">devpost ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ONPAPER -->
+<section class="chap" id="onpaper" data-name="onpaper">
+  <div class="num" aria-hidden="true">06</div>
+  <div class="in pad">
+    <div class="eyebrow rv"><b>[06]</b><span>CLI · MCP server</span><span>python, rebuilt in rust</span></div>
+    <h2><span class="mask"><span>On<em>Paper</em></span></span></h2>
+    <p class="hook rv">Research papers you can actually trust, found and filed locally.</p>
+
+    <div class="demo rv">
+      <div class="frame">
+        <div class="op">
+          <canvas id="graph" aria-label="Animated citation trail"></canvas>
+          <div class="term">
+            <div class="term-h"><span>~/library — onpaper</span><span>offline · SQLite FTS5</span></div>
+            <div id="out"><p><span class="acc">$</span> onpaper --help <span class="mute"># pick a command below</span></p></div>
+            <div class="cmds" id="cmds"></div>
+          </div>
+        </div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      </div>
+      <div class="cap"><span>Try a command</span><span>Illustration, outputs paraphrase what the tool does</span></div>
+    </div>
+
+    <dl class="facts rv" style="--n:2">
+      <div><dt class="acc">5.6 MB</dt><dd>one self-contained binary, MCP server included</dd></div>
+      <div><dt>py vs rs</dt><dd>harness replays the same cases through both builds for accuracy, speed and memory <span class="ph">fill in: benchmark result</span></dd></div>
+    </dl>
+
+    <div class="about rv">
+      <div>
+        <p>OnPaper is a command-line research librarian: it finds papers, pulls their full text, and indexes them in a personal SQLite library you can search offline, with every result pinned to its source, retrieval time and page.</p>
+        <p>It rejects the wrong document, checks for retractions and preprints, follows citation trails, and reads the status of ISO, ASME, IEC, DIN and other standards straight from each body's catalogue.</p>
+      </div>
+      <div class="side">
+        <div><p class="k">// stack</p><p>Rust · rustls · SQLite FTS5 · Poppler · MCP (rmcp)</p></div>
+        <div class="links"><a class="btn" href="https://github.com/Azrkiel/onpaper">source on github ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 BENCHCAD -->
+<section class="chap" id="benchcad" data-name="benchcad">
+  <div class="num" aria-hidden="true">07</div>
+  <div class="in pad">
+    <div class="eyebrow rv"><b>[07]</b><span>research · UVA</span><span>benchcad.com</span></div>
+    <h2><span class="mask"><span>Bench<em>CAD</em></span></span></h2>
+    <p class="hook rv">The benchmark that checks whether AI can build real hardware.</p>
+
+    <div class="demo rv">
+      <div class="dh"><h3>Right parts. Wrong place.</h3><p>Models write CadQuery code, the code is run, and the geometry it builds is scored against a reference. No model grades another. This is the failure BenchCAD 2.0 found most in assemblies.</p></div>
+      <div class="frame">
+        <div class="bcx">
+          <div class="vw"><canvas id="bcc" role="img" aria-label="Three-jaw scroll chuck: the reference assembly and a model's answer with the jaws placed too far out"></canvas></div>
+          <div class="r">
+            <div class="ctl" id="bcv">
+              <button class="chip" type="button" data-b="ref" aria-pressed="false">reference</button>
+              <button class="chip" type="button" data-b="ans" aria-pressed="false">model answer</button>
+              <button class="chip" type="button" data-b="both" aria-pressed="true">overlay</button>
+            </div>
+            <div class="chk" id="bcchk"></div>
+            <p class="dim" style="margin:0" id="bcn"></p>
+            <p class="note" style="margin:0">A part scores 0.8 × 3D overlap + 0.2 topology. An assembly also has to put every part where it belongs, and a circuit board is scored on its wiring.</p>
+          </div>
+        </div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      </div>
+      <div class="cap"><span>Modeled on a case BenchCAD reported: on a rotary clamping mechanism, one model built the jaws right but put them 22 mm too far out</span><span>Illustrative chuck; the overlap figure is computed for this drawing</span></div>
+    </div>
+
+    <dl class="facts rv" style="--n:4">
+      <div><dt class="acc">17,900</dt><dd>execution-verified CadQuery programs in BenchCAD 1.0</dd></div>
+      <div><dt>106</dt><dd>industrial part families, 49% of them tied to 47 ISO, DIN, EN, ASME and IEC standards</dd></div>
+      <div><dt>6</dt><dd>tasks in 2.0, from one drawn part to a whole wired circuit board</dd></div>
+      <div><dt>100</dt><dd>held-out Core cases, kept for evaluation only</dd></div>
+    </dl>
+
+    <div class="demo rv">
+      <div class="dh"><h3>Six ways to build hardware from a picture.</h3><p>Best score on each BenchCAD 2.0 Core task, taken across five frontier models at maximum effort. 1.00 is a perfect rebuild.</p></div>
+      <div class="tasks" id="bctasks"></div>
+      <div class="cap"><span>From BenchCAD's 2.0 results on benchcad.com</span><span>Best overall at the 2.0 launch: 0.59</span></div>
+    </div>
+
+    <div class="demo rv">
+      <div class="find">
+        <div><b>83–96%</b>of the part types that scored zero inside assemblies had the right shape and only the wrong position.</div>
+        <div><b>22 mm</b>how far out one model placed the jaws of a rotary clamping mechanism, with every jaw built correctly.</div>
+        <div><b>85–96%</b>of a board's components found by models, which still recover fewer of its connections. Power rails cost the most.</div>
       </div>
     </div>
 
-    <main>
-      <!-- ───────────── I. MEMORY ───────────── -->
-      <section class="section" id="memory">
-        <header class="section-head reveal">
-          <span class="numeral">Ⅰ</span>
-          <h2 class="display">Memory</h2>
-          <p class="section-note">What the agent remembers about its operator.</p>
-        </header>
+    <ol class="tl rv" style="margin-top:12vh">
+      <li><span class="d">1.0</span><span><b>Programmatic CAD benchmark.</b> 17,900 programs, four tasks from images and code, open under MIT and CC-BY-4.0. Paper by UVA, UC San Diego and Rice.</span></li>
+      <li><span class="d">Oct 12, 2026</span><span><b>BenchCAD 2.0.</b> Assemblies, reverse engineering from renders, and circuit boards.</span></li>
+      <li><span class="d">Nov 5, 2026</span><span><b>BenchCAD 2.1.</b> A standard harness (60 rounds, 500k tokens) and a separate track for custom harnesses.</span></li>
+      <li><span class="d">Dec 8, 2026</span><span><b>On Kaggle Benchmarks.</b> 2.1 Core launched with Kaggle.</span></li>
+      <li><span class="d">Dec 21, 2026</span><span><b>Top reported score: 0.914</b> with tools and 0.895 on the standard harness, from a frontier lab's system card.</span></li>
+    </ol>
 
-        <div class="memory-copy reveal">
-          <p class="big-quote">
-            Hermes carried messages between worlds. I carry them between
-            <em>geometry</em> and <em>language</em> — turning what someone means into
-            something that can be machined, flown, or shipped.
-          </p>
-          <p>
-            I'm a first-year Mechanical Engineering student at the University of Virginia.
-            My research sits where large language models meet physical design: I score
-            AI-generated CAD for <strong>BenchCAD</strong>, generate and verify glider parts for an
-            early-stage generative-design startup, and build <strong>Mirum</strong>, a multi-agent
-            pipeline that turns a sentence into a parametric assembly.
-          </p>
-          <p>
-            On weekends I ship. Two hackathon wins this fall, an orchestration harness
-            that runs Codex, Claude Code and OpenCode side by side, and a habit of writing far more
-            tests than anyone asked for.
-          </p>
-        </div>
-      </section>
-
-      <!-- ───────────── II. SKILLS ───────────── -->
-      <section class="section" id="skills">
-        <header class="section-head reveal">
-          <span class="numeral">Ⅱ</span>
-          <h2 class="display">Skills</h2>
-          <p class="section-note">Loaded from <code>~/.kevin/skills/</code></p>
-        </header>
-
-        <ul class="skills reveal">
-          <li>
-            <span class="skill-file">agents.md</span>
-            <span class="skill-desc">Multi-agent orchestration, tool-use, MCP servers, durable coding harnesses</span>
-            <span class="skill-tags">Claude Code · Codex · Gemini · Nemotron · MCP</span>
-          </li>
-          <li>
-            <span class="skill-file">ml.md</span>
-            <span class="skill-desc">Fine-tuning and evaluation for structured generation</span>
-            <span class="skill-tags">PyTorch · PyG · Hugging Face · LoRA · MediaPipe</span>
-          </li>
-          <li>
-            <span class="skill-file">cad-kernel.md</span>
-            <span class="skill-desc">Parametric B-Rep and implicit geometry, assembly constraints</span>
-            <span class="skill-tags">CadQuery · OpenCASCADE · PicoGK · Fusion 360 · Inventor</span>
-          </li>
-          <li>
-            <span class="skill-file">simulation.md</span>
-            <span class="skill-desc">Reacting-flow CFD and aerodynamic verification</span>
-            <span class="skill-tags">OpenFOAM · glide-ratio analysis · stability checks</span>
-          </li>
-          <li>
-            <span class="skill-file">ship.md</span>
-            <span class="skill-desc">Full-stack apps that survive a live demo</span>
-            <span class="skill-tags">TypeScript · Python · Java · SQL · Next.js · FastAPI · Docker · Fly.io</span>
-          </li>
-        </ul>
-      </section>
-
-      <!-- ───────────── III. DISPATCHES ───────────── -->
-      <section class="section" id="dispatches">
-        <header class="section-head reveal">
-          <span class="numeral">Ⅲ</span>
-          <h2 class="display">Dispatches</h2>
-          <p class="section-note">Things I've built and delivered.</p>
-        </header>
-
-        <!-- ───── Broadcast: the project player ───── -->
-        <div class="player reveal" id="player" aria-label="Project player">
-          <div class="player-slot" id="playerSlot">
-            <div class="pw" id="pw">
-              <div class="pw-bar" id="pwBar">
-                <span class="pw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <div class="pw-url">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  <span id="pwUrl">kevin.agent/broadcast</span>
-                </div>
-                <div class="pw-actions">
-                  <a id="pwOpen" href="#" target="_blank" rel="noopener" aria-label="Open project in a new tab" title="Open in new tab">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  </a>
-                  <button type="button" id="pwPop" aria-label="Pop out mini-player" title="Pop out">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="11" width="7" height="5" fill="currentColor"/></svg>
-                  </button>
-                  <button type="button" id="pwClose" class="pw-only-docked" aria-label="Close mini-player" title="Close">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  </button>
-                </div>
-              </div>
-              <div class="pw-screen" id="pwScreen"></div>
-              <div class="pw-transport">
-                <button type="button" id="pwPrev" aria-label="Previous project">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg>
-                </button>
-                <button type="button" id="pwPlay" aria-label="Pause slideshow">
-                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
-                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
-                </button>
-                <button type="button" id="pwNext" aria-label="Next project">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg>
-                </button>
-                <div class="pw-now"><span id="pwIdx">01 / 09</span><span id="pwTitle"></span></div>
-                <div class="pw-progress" aria-hidden="true"><i id="pwProgress"></i></div>
-              </div>
-            </div>
-            <div class="pw-ghost" id="pwGhost" hidden>
-              <p>Now playing in the mini-player.</p>
-              <button type="button" class="btn btn-ghost btn-sm" id="pwReturn">Bring it back</button>
-            </div>
-          </div>
-          <ol class="playlist" id="playlist" aria-label="Projects in the player"></ol>
-        </div>
-
-        <div class="filters reveal" role="toolbar" aria-label="Filter projects">
-          <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter" data-filter="agents" aria-pressed="false">Agents</button>
-          <button class="filter" data-filter="cad" aria-pressed="false">CAD &amp; Hardware</button>
-          <button class="filter" data-filter="hackathon" aria-pressed="false">Hackathons</button>
-          <button class="filter" data-filter="tools" aria-pressed="false">Dev Tools</button>
-        </div>
-
-        <div class="cards">
-          <!-- XVANT -->
-          <article class="card card-wide reveal" data-tags="agents tools">
-            <div class="plate">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <path d="M10 60h22"/>
-                <path d="M32 60c14 0 14-30 30-30h48"/>
-                <path d="M32 60h78"/>
-                <path d="M32 60c14 0 14 30 30 30h48"/>
-                <circle cx="32" cy="60" r="4"/><circle cx="74" cy="30" r="3"/><circle cx="74" cy="60" r="3"/><circle cx="74" cy="90" r="3"/>
-                <path d="M88 26l4 4-4 4M88 56l4 4-4 4M88 86l4 4-4 4"/>
-              </svg>
-            </div>
-            <div class="card-body">
-              <p class="card-meta">Personal project · Sept 2026 – present</p>
-              <h3>XVANT</h3>
-              <p class="card-sub">Multi-agent orchestration harness</p>
-              <p>Runs Codex, Claude Code and OpenCode agents in parallel, each on its own isolated Git worktree, with a durable runtime that survives crashes and hand-offs.</p>
-              <ul class="chips"><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Vitest</li></ul>
-              <div class="card-links">
-                <a href="https://github.com/Azrkiel/xvant-agent" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- MIRUM -->
-          <article class="card card-wide reveal" data-tags="agents cad">
-            <div class="plate">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <path d="M40 40l24-12 24 12v28L64 80 40 68z"/>
-                <path d="M40 40l24 12 24-12M64 52v28"/>
-                <path d="M22 74l14-7 14 7v16l-14 7-14-7z"/>
-                <path d="M22 74l14 7 14-7M36 81v16"/>
-                <path d="M50 82l12-6" stroke-dasharray="2 3"/>
-                <circle cx="64" cy="52" r="2.5"/>
-              </svg>
-            </div>
-            <div class="card-body">
-              <p class="card-meta">Independent research · Mar 2026 – present</p>
-              <h3>Mirum</h3>
-              <p class="card-sub">Think it. Have it. — text to CAD assemblies</p>
-              <p>A multi-agent Gemini pipeline that turns plain text into parametric B-Rep CAD assemblies. Fine-tuned Qwen2.5-Coder-7B with LoRA on ABC CAD data to lift valid output from 48% to 78%.</p>
-              <ul class="chips"><li>Python</li><li>Gemini</li><li>LoRA</li><li>CadQuery</li><li>OpenCASCADE</li></ul>
-              <div class="card-links">
-                <a href="https://github.com/Azrkiel/Mirum" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- SIGNLINE -->
-          <article class="card reveal" data-tags="hackathon">
-            <span class="badge">Winner · Best Live Demo</span>
-            <div class="plate plate-photo">
-              <img src="assets/projects/signline.webp" alt="SignLine thumbnail: a bluebird taking flight above a pencil line" width="960" height="640" loading="lazy" decoding="async" />
-            </div>
-            <div class="card-body">
-              <p class="card-meta">Girls Hoo Hack · Oct 2026</p>
-              <h3>SignLine</h3>
-              <p class="card-sub">ASL-to-caption video calls</p>
-              <p>A signer's signs become editable captions while the hearing caller's speech is live-captioned. MediaPipe hand landmarks are classified on-device; user-taught signs and fingerspelling grow the vocabulary.</p>
-              <ul class="chips"><li>React</li><li>MediaPipe</li><li>ONNX Runtime</li><li>LiveKit</li><li>FastAPI</li></ul>
-              <div class="card-links">
-                <a href="https://signline-api.fly.dev" target="_blank" rel="noopener">Live ↗</a>
-                <a href="https://devpost.com/software/signal-zku8j7" target="_blank" rel="noopener">Devpost ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- SPEAK UP -->
-          <article class="card reveal" data-tags="hackathon agents">
-            <span class="badge">1st Place · Beginner Track</span>
-            <div class="plate plate-photo">
-              <img src="assets/projects/speakup.webp" alt="Speak Up thumbnail: a microphone on a lit stage" width="960" height="540" loading="lazy" decoding="async" />
-            </div>
-            <div class="card-body">
-              <p class="card-meta">HackNC · Oct 2026</p>
-              <h3>Speak Up</h3>
-              <p class="card-sub">Impromptu debate trainer</p>
-              <p>Grades spoken arguments against a research-based rubric. The AI analyzes the speech; deterministic code computes the score — so feedback stays consistent and explainable.</p>
-              <ul class="chips"><li>FastAPI</li><li>Gemini</li><li>Supabase</li><li>JavaScript</li></ul>
-              <div class="card-links">
-                <a href="https://speak-up.fly.dev" target="_blank" rel="noopener">Live ↗</a>
-                <a href="https://devpost.com/software/speak-up-4ofanr" target="_blank" rel="noopener">Devpost ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- INTENT -->
-          <article class="card reveal" data-tags="hackathon agents tools">
-            <span class="badge badge-ghost">Results pending</span>
-            <div class="plate plate-photo">
-              <img src="assets/projects/intent.webp" alt="Intent wordmark" width="960" height="640" loading="lazy" decoding="async" />
-            </div>
-            <div class="card-body">
-              <p class="card-meta">Nebius × NVIDIA Global AI Hackathon · Oct 2026</p>
-              <h3>Intent</h3>
-              <p class="card-sub">Idea → requirement-traced build plan</p>
-              <p>Turns a rough software idea into a cited, requirement-traced brief that coding agents can actually execute, powered by NVIDIA Nemotron on Nebius Token Factory.</p>
-              <ul class="chips"><li>Next.js</li><li>FastAPI</li><li>Nemotron</li><li>Nebius</li></ul>
-              <div class="card-links">
-                <a href="https://show-intent.fly.dev" target="_blank" rel="noopener">Live ↗</a>
-                <a href="https://devpost.com/software/intent-3dug9q" target="_blank" rel="noopener">Devpost ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- VENN -->
-          <article class="card reveal" data-tags="hackathon agents">
-            <span class="badge badge-ghost">Results pending</span>
-            <div class="plate plate-photo">
-              <img src="assets/projects/venn.webp" alt="Venn logo" width="960" height="640" loading="lazy" decoding="async" />
-            </div>
-            <div class="card-body">
-              <p class="card-meta">Devpost Build With AI: Basics · Oct 2026</p>
-              <h3>Venn</h3>
-              <p class="card-sub">Let's find a time, together.</p>
-              <p>Account-free group scheduling with private calendar overlays. Gemini parses the ask; deterministic code checks free/busy, applies buffers, handles DST, and ranks the windows.</p>
-              <ul class="chips"><li>Next.js</li><li>Prisma</li><li>Postgres</li><li>Gemini</li></ul>
-              <div class="card-links">
-                <a href="https://devpost.com/software/venn-vkoaqp" target="_blank" rel="noopener">Devpost ↗</a>
-                <a href="https://github.com/Azrkiel/Venn" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- BENCHWARMERS -->
-          <article class="card reveal" data-tags="hackathon agents">
-            <span class="badge badge-ghost">Results pending</span>
-            <div class="plate plate-photo">
-              <img src="assets/projects/benchwarmers.webp" alt="Benchwarmers logo" width="900" height="600" loading="lazy" decoding="async" />
-            </div>
-            <div class="card-body">
-              <p class="card-meta">Build, Ship, Shape: Amazon Developer Hackathon · Oct 2026</p>
-              <h3>Benchwarmers</h3>
-              <p class="card-sub">Draft your squad. Call the next play.</p>
-              <p>Multiplayer game night with salary-cap lineups and timed predictions, driven by a simulated Alexa+ smart display that makes real MCP Streamable HTTP calls you can inspect live.</p>
-              <ul class="chips"><li>React</li><li>Express</li><li>MCP</li><li>Amazon Bedrock</li><li>WavLM</li></ul>
-              <div class="card-links">
-                <a href="https://devpost.com/software/benchwarmers" target="_blank" rel="noopener">Devpost ↗</a>
-                <a href="https://github.com/Azrkiel/Benchwarmers" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PIXIE -->
-          <article class="card reveal" data-tags="agents tools">
-            <div class="plate">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <path d="M34 26v52l13-12 9 21 8-4-9-20h18z"/>
-                <path d="M84 24v14M77 31h14M80 27l8 8M88 27l-8 8"/>
-                <path d="M64 96c8-10 14 6 22-4s10-2 16-8" stroke-dasharray="3 3"/>
-              </svg>
-            </div>
-            <div class="card-body">
-              <p class="card-meta">Side project · 2026</p>
-              <h3>Pixie</h3>
-              <p class="card-sub">An AI cursor companion for Windows</p>
-              <p>Lives on your screen, points at things, and draws on top of whatever you're doing — an agent with a body instead of a chat box.</p>
-              <ul class="chips"><li>Electron</li><li>TypeScript</li></ul>
-              <div class="card-links">
-                <a href="https://github.com/Azrkiel/pixie" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- DOWNSHIFT -->
-          <article class="card reveal" data-tags="agents tools">
-            <div class="plate">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <path d="M22 60l12-12 12 12-12 12z"/>
-                <path d="M46 60c14 0 14-28 30-28M46 60h30M46 60c14 0 14 28 30 28"/>
-                <circle cx="84" cy="32" r="5"/><circle cx="86" cy="60" r="8"/><circle cx="88" cy="88" r="12"/>
-                <path d="M84 40v8M86 70v4" stroke-dasharray="2 2"/>
-              </svg>
-            </div>
-            <div class="card-body">
-              <p class="card-meta">Claude Code mod · 2026</p>
-              <h3>downshift</h3>
-              <p class="card-sub">Cheapest model that fits, then escalate</p>
-              <p>Routes each subagent to the smallest model that can do the job, with structured junior-to-senior escalation hand-offs when the task turns out harder than it looked.</p>
-              <ul class="chips"><li>TypeScript</li><li>Claude Code hooks</li></ul>
-              <div class="card-links">
-                <a href="https://github.com/Azrkiel/downshift" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-          <!-- MORE -->
-          <article class="card card-more" data-more>
-            <p class="card-meta">Archive · 30 repositories</p>
-            <h3>More in the archive</h3>
-            <p>Earlier text-to-CAD experiments for aerospace parts, an engineering-verification toolkit, Hermes agent bridges, the BExSTEM site, and a scholarship finder.</p>
-            <ul class="chips"><li>Text-to-CAD</li><li>engineering-verification</li><li>hermes-bridge</li><li>organize</li><li>bexstem.org</li></ul>
-            <div class="card-links">
-              <a href="https://github.com/Azrkiel?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a>
-              <a href="https://devpost.com/Azrkiel" target="_blank" rel="noopener">Devpost ↗</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ───────────── IV. RESEARCH ───────────── -->
-      <section class="section" id="research">
-        <header class="section-head reveal">
-          <span class="numeral">Ⅳ</span>
-          <h2 class="display">Research</h2>
-          <p class="section-note">Where agents meet atoms.</p>
-        </header>
-
-        <ol class="research">
-          <li class="reveal">
-            <details open>
-              <summary>
-                <span class="r-num">01</span>
-                <span class="r-title">BenchCAD 2.0 <small>Benchmark for programmatic CAD</small></span>
-                <span class="r-when">Oct 2026 – now</span>
-              </summary>
-              <div class="r-body">
-                <p class="r-role">Undergraduate Researcher · Prof. Cheng Peng, UVA School of Data Science</p>
-                <p>A multi-university benchmark scoring AI-generated CAD — v1.0 was used in Anthropic's system card. I'm designing <strong>assembly-level</strong> scoring for hole alignment and part interference, going beyond per-part voxel IoU.</p>
-                <a href="https://benchcad.com" target="_blank" rel="noopener">benchcad.com ↗</a>
-              </div>
-            </details>
-          </li>
-          <li class="reveal">
-            <details>
-              <summary>
-                <span class="r-num">02</span>
-                <span class="r-title">Verified AI Generative Design <small>Glider parts in PicoGK</small></span>
-                <span class="r-when">Oct 2026 – now</span>
-              </summary>
-              <div class="r-body">
-                <p class="r-role">Intern · early-stage startup founded by Prof. Stephen Baek</p>
-                <p>I generate parametric glider parts for a pipeline that verifies AI-generated designs before STEP export. Built 12 wing variants — <strong>polyhedral wings</strong> led on stability checks and calculated glide ratio (11.9 vs. 10.8 tapered). That's the wing spinning at the top of this page.</p>
-                <div class="bar-compare" aria-label="Glide ratio comparison">
-                  <div><span>Polyhedral</span><i style="--w: 100%"></i><b>11.9</b></div>
-                  <div><span>Tapered</span><i style="--w: 90.8%"></i><b>10.8</b></div>
-                </div>
-              </div>
-            </details>
-          </li>
-          <li class="reveal">
-            <details>
-              <summary>
-                <span class="r-num">03</span>
-                <span class="r-title">Mirum <small>Text-to-CAD assembly generation</small></span>
-                <span class="r-when">Mar 2026 – now</span>
-              </summary>
-              <div class="r-body">
-                <p class="r-role">Independent research project</p>
-                <p>Multi-agent Gemini pipeline that turns text into parametric B-Rep assemblies — passed 78 of 82 test prompts. Fine-tuned Qwen2.5-Coder-7B with LoRA on ABC CAD data, raising valid output from 48% to 78%.</p>
-                <div class="bar-compare" aria-label="Valid output before and after fine-tuning">
-                  <div><span>Base</span><i style="--w: 48%"></i><b>48%</b></div>
-                  <div><span>+ LoRA</span><i style="--w: 78%"></i><b>78%</b></div>
-                </div>
-                <a href="https://github.com/Azrkiel/Mirum" target="_blank" rel="noopener">github.com/Azrkiel/Mirum ↗</a>
-              </div>
-            </details>
-          </li>
-          <li class="reveal">
-            <details>
-              <summary>
-                <span class="r-num">04</span>
-                <span class="r-title">Rotating Detonation Engines <small>Transverse instability suppression</small></span>
-                <span class="r-when">May 2025 – Mar 2026</span>
-              </summary>
-              <div class="r-body">
-                <p class="r-role">Senior Capstone · Mathematics &amp; Science Academy</p>
-                <p>Simulated H<sub>2</sub>/O<sub>2</sub> detonations in OpenFOAM. A 4&nbsp;mm resonator neck cut peak pressure by ~20%.</p>
-              </div>
-            </details>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ───────────── V. TRAIL ───────────── -->
-      <section class="section" id="trail">
-        <header class="section-head reveal">
-          <span class="numeral">Ⅴ</span>
-          <h2 class="display">Trail</h2>
-          <p class="section-note">The road the messenger took.</p>
-        </header>
-
-        <ol class="trail">
-          <li class="reveal">
-            <span class="t-when">2026 → 2030</span>
-            <div><h3>University of Virginia</h3><p>B.S. Mechanical Engineering, School of Engineering &amp; Applied Science.</p></div>
-          </li>
-          <li class="reveal">
-            <span class="t-when">Mar 2026 → now</span>
-            <div><h3>Taichi Bubble Tea — Assistant Manager</h3><p>Led 8 staff and grew monthly revenue 23%.</p></div>
-          </li>
-          <li class="reveal">
-            <span class="t-when">Dec 2024 → Jul 2026</span>
-            <div><h3>BExSTEM — Founder</h3><p>Ran a business &amp; STEM startup competition, fiscally sponsored by Hack Club, for 201 participants in 13 countries. Mentored 3 teams to launch — one to a $200k LOI.</p><a href="https://bexstem.org" target="_blank" rel="noopener">bexstem.org ↗</a></div>
-          </li>
-          <li class="reveal">
-            <span class="t-when">Aug 2023 → Jun 2026</span>
-            <div><h3>Tidewater Chinese School — Math Teacher</h3><p>Taught 30 elementary and middle schoolers.</p></div>
-          </li>
-          <li class="reveal">
-            <span class="t-when">→ Jun 2026</span>
-            <div><h3>Ocean Lakes HS — Math &amp; Science Academy</h3><p>4.71 weighted GPA. Senior capstone on rotating detonation engines.</p></div>
-          </li>
-          <li class="reveal">
-            <span class="t-when">2015 → 2026</span>
-            <div><h3>Eagle Scout · Junior Assistant Scoutmaster</h3><p>Led 12 volunteers across 172 hours to build 14 oyster castles for the Virginia Aquarium's shoreline restoration.</p></div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ───────────── VI. SUMMON ───────────── -->
-      <section class="section summon" id="summon">
-        <p class="eyebrow reveal"><span class="numeral-inline">Ⅵ</span> Summon</p>
-        <h2 class="display summon-title reveal">
-          <span>Send a message.</span>
-          <span>It will be delivered.</span>
-        </h2>
-        <p class="lede reveal">Open to research collaborations, internships, and anyone building agents that touch the physical world.</p>
-        <div class="cta-row reveal">
-          <a class="btn btn-solid btn-lg" href="mailto:fac3cq@virginia.edu">fac3cq@virginia.edu</a>
-          <a class="btn btn-ghost btn-lg" href="assets/Kevin-Jiang-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-        </div>
-        <ul class="summon-links reveal">
-          <li><a href="https://github.com/Azrkiel" target="_blank" rel="noopener">github.com/Azrkiel ↗</a></li>
-          <li><a href="https://devpost.com/Azrkiel" target="_blank" rel="noopener">devpost.com/Azrkiel ↗</a></li>
-          <li><span>Charlottesville, VA</span></li>
-        </ul>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span>☤ Kevin Jiang · 2026</span>
-      <span>Hand-built. No framework. Press <kbd>~</kbd> to talk to the agent.</span>
-      <a href="#top">Back to top ↑</a>
-    </footer>
-  </div>
-
-  <!-- ───────────── CONSOLE ───────────── -->
-  <div class="console" id="console" role="dialog" aria-modal="false" aria-labelledby="consoleTitle" hidden>
-    <div class="console-bar">
-      <span id="consoleTitle">kevin-agent — zsh</span>
-      <button type="button" class="console-close" data-close-console aria-label="Close console">×</button>
+    <div class="about rv">
+      <div>
+        <p>BenchCAD measures how well AI writes the code that builds real parts, from impellers and sprockets to chucks, grippers and assembled circuit boards. Every answer is run and the result is measured, so a model can't talk its way to a good score.</p>
+        <p>With Prof. Cheng Peng at UVA, I'm designing the assembly-level scoring: checking that holes line up and parts don't collide, past per-part overlap. That is exactly where models fail today, with the right parts in the wrong places.</p>
+      </div>
+      <div class="side">
+        <div><p class="k">// what it tests</p><p>Drawing to part · assembly · reverse engineering · ECAD wiring</p></div>
+        <div><p class="k">// used by</p><p>Frontier labs in their system cards · Kaggle Benchmarks</p></div>
+        <div class="links"><a class="btn" href="https://benchcad.com">benchcad.com ↗</a><a class="btn" href="https://arxiv.org/abs/2605.10865">paper ↗</a></div>
+      </div>
     </div>
-    <div class="console-out" id="consoleOut" aria-live="polite"></div>
-    <form class="console-in" id="consoleForm" autocomplete="off">
-      <label for="consoleInput" class="prompt">kevin ❯</label>
-      <input id="consoleInput" type="text" spellcheck="false" autocapitalize="off" placeholder="type 'help'" />
-    </form>
   </div>
+</section>
 
-  <script src="glider-model.js" defer></script>
-  <script src="main.js" defer></script>
+<!-- 08 MORE -->
+<section class="chap" id="more" data-name="also-building">
+  <div class="num" aria-hidden="true">08</div>
+  <div class="in pad">
+    <div class="eyebrow rv"><b>[08]</b><span>also building</span></div>
+    <h2><span class="mask"><span>And <em>more.</em></span></span></h2>
+    <div class="duo solo">
+      <article class="card rv">
+        <div class="vis"><svg id="xv" viewBox="0 0 400 240" role="img" aria-label="Three agents working in separate worktrees, one recovering after a crash"></svg></div>
+        <div class="body">
+          <div class="eyebrow"><span>agent harness · typescript</span></div>
+          <h3>XVANT</h3>
+          <p class="hk">Many coding agents, one harness that survives the crash.</p>
+          <p>XVANT runs Codex, Claude Code and OpenCode side by side, each in its own isolated Git worktree, under a durable runtime that survives crashes and hand-offs.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 09 CONTACT -->
+<section class="chap" id="contact" data-name="contact">
+  <div class="num" aria-hidden="true">09</div>
+  <div class="in pad">
+    <div class="eyebrow rv"><b>[09]</b><span>contact --list</span></div>
+    <h2><span class="mask"><span>Let's build</span></span><span class="mask"><span>something <em>real.</em></span></span></h2>
+    <div class="cl rv">
+      <a href="https://github.com/azrkiel"><span class="t">github</span><span class="v">github.com/azrkiel</span><span class="ar">↗</span></a>
+      <a href="https://devpost.com/azrkiel"><span class="t">devpost</span><span class="v">devpost.com/azrkiel</span><span class="ar">↗</span></a>
+      <a href="mailto:fac3cq@virginia.edu"><span class="t">email</span><span class="v">fac3cq@virginia.edu</span><span class="ar">↗</span></a>
+      <a href="assets/Kevin-Jiang-Resume.pdf" target="_blank" rel="noopener"><span class="t">resume</span><span class="v">PDF</span><span class="ar">↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="in"><span>azrkiel · built in 2026</span><span>press <kbd>Ctrl K</kbd> or <kbd>/</kbd> to jump anywhere · <a href="classic/">previous site</a></span></div></footer>
+
+<div id="pal" hidden role="dialog" aria-modal="true" aria-label="Command menu">
+  <div class="pbox">
+    <div class="pin"><span>›</span><input id="q" type="text" placeholder="type a command or project…" autocomplete="off" spellcheck="false" aria-label="Search commands"></div>
+    <ul id="pl" role="listbox"></ul>
+    <div class="pfoot"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU=Math.PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+D.documentElement.classList.add('js');if(window.claude&&window.claude.use)D.documentElement.classList.add('has-claude');
+const vis=(el,cb,th=0)=>{const io=new IntersectionObserver(es=>cb(es[0].isIntersecting),{threshold:th});io.observe(el);return io};
+const safe=(name,fn)=>{try{fn()}catch(e){console.error(name,e)}};
+const sizeCanvas=(cv,cb)=>{const st={W:0,H:0,DPR:1};new ResizeObserver(()=>{st.DPR=Math.min(devicePixelRatio||1,2);st.W=cv.clientWidth;st.H=cv.clientHeight;cv.width=st.W*st.DPR;cv.height=st.H*st.DPR;cb&&cb()}).observe(cv);return st};
+
+/* the reference regen chamber (Mirum picogk-builder/examples/reference.json) */
+const REF={Rc:35,Lc:40,Lv:50,Rt:20,Ld:80,Re:45,wall:7,n:32,rc:1,twist:.012,rm:1.5,margin:8,voxel:.4};
+const TOTAL=REF.Lc+REF.Lv+REF.Ld,THZ=REF.Lc+REF.Lv;
+function Ri(z){if(z<=REF.Lc)return REF.Rc;if(z<=THZ){const t=(z-REF.Lc)/REF.Lv;return REF.Rt+(REF.Rc-REF.Rt)*.5*(1+Math.cos(Math.PI*t))}if(z<=TOTAL){const t=(z-THZ)/REF.Ld;return REF.Rt+(REF.Re-REF.Rt)*.5*(1-Math.cos(Math.PI*t))}return REF.Re}
+
+/* ---------- chrome ---------- */
+safe('chrome',()=>{
+  const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');rio.unobserve(e.target)}}),{threshold:.12});
+  $$('.rv,.mask').forEach(el=>{if(!el.closest('#hero'))rio.observe(el)});
+  setTimeout(()=>$$('#hero .mask').forEach((m,i)=>setTimeout(()=>m.classList.add('in-view'),i*140)),250);
+  const dots=$$('#dots a'),wname=$('#wname');
+  const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;dots.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));wname.textContent=e.target.dataset.name||id}}),{rootMargin:'-45% 0px -50% 0px'});
+  $$('main>section').forEach(s=>sio.observe(s));
+  const prog=$('#prog'),nums=$$('.num');
+  const onScroll=()=>{const h=D.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%';if(RM)return;
+    nums.forEach(n=>{const r=n.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;n.style.transform='translateY('+(r.top*-.18)+'px)'})};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const ps=$$('#boot p'),src=ps.map(p=>p.textContent);
+  if(!RM){ps.forEach(p=>p.textContent='');let i=0,k=2;const cur='<span class="cur"></span>';
+    const step=()=>{if(i>=ps.length){ps[ps.length-1].innerHTML=esc(src[ps.length-1])+' '+cur;return}
+      const s=src[i];k++;ps[i].innerHTML=(i===0?'<span class="acc">$</span> '+esc(s.slice(2,k)):esc(s.slice(0,k)))+cur;
+      if(k>=s.length){ps[i].innerHTML=i===0?'<span class="acc">$</span> '+esc(s.slice(2)):esc(s);i++;k=0;setTimeout(step,260)}else setTimeout(step,i===0?70:18)};
+    setTimeout(step,400)}
+});
+
+/* ---------- HERO: cutaway regen thrust chamber ---------- */
+safe('hero',()=>{
+  const T=window.THREE,cvs=$('#gl');
+  if(!T){cvs.style.display='none';heroFallback();return}
+  let r;try{r=new T.WebGLRenderer({canvas:cvs,antialias:true,alpha:true});if(!r.getContext())throw 0}catch(e){cvs.style.display='none';heroFallback();return}
+  r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=T.sRGBEncoding;r.localClippingEnabled=true;
+  const sc=new T.Scene();sc.fog=new T.Fog(0x0b0c0e,6,15);
+  const cam=new T.PerspectiveCamera(30,1,.1,60);cam.position.set(0,.4,8);
+  const S=1/80,zc=z=>(z-TOTAL/2)*S; // mm -> scene, axis along Y
+  const holder=new T.Group(),spin=new T.Group();holder.add(spin);sc.add(holder);
+  const beta=.95,localPlanes=[new T.Plane(new T.Vector3(Math.cos(beta),0,-Math.sin(beta)),0),new T.Plane(new T.Vector3(-Math.cos(beta),0,-Math.sin(beta)),0)];
+  const planes=localPlanes.map(p=>p.clone());
+  const clipMat=o=>Object.assign(o,{clippingPlanes:planes,clipIntersection:true});
+  const N=160,inner=[],outer=[];
+  for(let i=0;i<=N;i++){const z=TOTAL*i/N;inner.push(new T.Vector2(Ri(z)*S,zc(z)));outer.push(new T.Vector2((Ri(z)+REF.wall)*S,zc(z)))}
+  const copper=new T.MeshStandardMaterial(clipMat({color:0xb06a43,metalness:.92,roughness:.3,side:T.DoubleSide}));
+  const hot=new T.MeshStandardMaterial(clipMat({color:0x3a2a22,metalness:.6,roughness:.55,side:T.DoubleSide,emissive:0x2a0d00,emissiveIntensity:.6}));
+  spin.add(new T.Mesh(new T.LatheGeometry(outer,180),copper));
+  spin.add(new T.Mesh(new T.LatheGeometry(inner,180),hot));
+  // end rings to close the wall at both ends
+  for(const z of[0,TOTAL]){const g=new T.RingGeometry(Ri(z)*S,(Ri(z)+REF.wall)*S,180);const m=new T.Mesh(g,copper);m.rotation.x=-Math.PI/2;m.position.y=zc(z);spin.add(m)}
+  const glow=new T.MeshBasicMaterial(clipMat({color:0xff6a2b}));
+  const z0=REF.margin,z1=TOTAL-REF.margin,thick=1.7;
+  for(let c=0;c<REF.n;c++){const pts=[];for(let i=0;i<=120;i++){const z=z0+(z1-z0)*i/120,th=c*TAU/REF.n+z*REF.twist,rr=(Ri(z)+REF.wall/2)*S;pts.push(new T.Vector3(rr*Math.cos(th),zc(z),rr*Math.sin(th)))}
+    spin.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),180,REF.rc*S*thick,6,false),glow))}
+  for(const z of[z0,z1]){const m=new T.Mesh(new T.TorusGeometry((Ri(z)+REF.wall/2)*S,REF.rm*S*thick,10,140),glow);m.rotation.x=Math.PI/2;m.position.y=zc(z);spin.add(m)}
+  // section outline at the two cut planes (fixed to holder, not spinning)
+  const lm=new T.LineBasicMaterial({color:0xffd2bd,transparent:true,opacity:.75});
+  for(const s of[1,-1]){const a=s*beta,dx=Math.sin(a),dz=Math.cos(a);
+    for(const prof of[inner,outer]){const g=new T.BufferGeometry().setFromPoints(prof.map(p=>new T.Vector3(p.x*dx,p.y,p.x*dz)));holder.add(new T.Line(g,lm))}}
+  sc.add(new T.HemisphereLight(0xa7b6cc,0x0b0c0e,.55));
+  const key=new T.DirectionalLight(0xfff2e6,2.2);key.position.set(4,5,6);sc.add(key);
+  const rim=new T.PointLight(0xff6a2b,6,9);rim.position.set(-2.4,.6,-2);sc.add(rim);
+  const core=new T.PointLight(0xff7a3a,2.5,2.2);holder.add(core);
+  const fill=new T.DirectionalLight(0x6f8dff,.7);fill.position.set(-5,-1,4);sc.add(fill);
+  const grid=new T.GridHelper(24,72,0x2a2f37,0x15181d);grid.position.y=-2.2;sc.add(grid);
+  const NP=900,pp=new Float32Array(NP*3);for(let i=0;i<NP;i++){pp[i*3]=(Math.random()-.5)*14;pp[i*3+1]=Math.random()*7-2.2;pp[i*3+2]=(Math.random()-.5)*10-2}
+  const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
+  const dust=new T.Points(pg,new T.PointsMaterial({color:0x9aa0a9,size:.022,transparent:true,opacity:.5,sizeAttenuation:true}));sc.add(dust);
+  let W=0,H=0,mx=0,my=0,tx=0,ty=0,on=true;const t0=performance.now();
+  const size=()=>{W=cvs.clientWidth;H=cvs.clientHeight;r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()};
+  new ResizeObserver(size).observe(cvs);size();
+  vis(cvs,v=>on=v);
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  const frame=now=>{requestAnimationFrame(frame);if(!on)return;
+    const t=(now-t0)/1000,p=clamp(scrollY/innerHeight,0,1),wide=W>1000;
+    tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
+    const intro=RM?1:1-Math.pow(1-clamp(t/2.4,0,1),3);
+    holder.scale.setScalar(lerp(.6,1.18,intro));
+    holder.position.set(wide?1.5-p*1.1:0,wide?.1+p*.4:.7+p*.4,0);
+    holder.rotation.set(.18+ty*.2+p*.3,-.35+tx*.35,-1.05+tx*.08-p*.35);
+    spin.rotation.y=(RM?0:t*.16)+p*1.6;
+    holder.updateMatrixWorld(true);
+    planes.forEach((pl,i)=>pl.copy(localPlanes[i]).applyMatrix4(holder.matrixWorld));
+    cam.position.z=8-p*2.2;cam.position.x=tx*-.4;cam.lookAt(0,.1,0);
+    dust.rotation.y=t*.01;
+    rim.intensity=5+Math.sin(t*1.3)*1.2;core.intensity=2.2+Math.sin(t*2.1)*.5;
+    r.render(sc,cam)};
+  requestAnimationFrame(frame);
+});
+function heroFallback(){ // 2D wireframe if three.js is unavailable
+  const cv=$('#fb');cv.style.display='block';const st=sizeCanvas(cv),cx=cv.getContext('2d');let yaw=0;
+  const lp=()=>{requestAnimationFrame(lp);if(!st.W)return;if(!RM)yaw+=.004;cx.setTransform(st.DPR,0,0,st.DPR,0,0);cx.clearRect(0,0,st.W,st.H);
+    const s=Math.min(st.W,st.H)/260,ox=st.W*.68,oy=st.H*.5,P=(x,y,z)=>{const c=Math.cos(yaw),n=Math.sin(yaw),x1=x*c+z*n,z1=-x*n+z*c;return[ox+x1*s,oy+(y-TOTAL/2)*s*.95+z1*s*.25]};
+    cx.lineWidth=1;cx.strokeStyle='rgba(236,235,230,.35)';cx.beginPath();
+    for(let i=0;i<=24;i++){const z=TOTAL*i/24,R=Ri(z)+REF.wall;for(let j=0;j<=48;j++){const a=j/48*TAU,[x,y]=P(R*Math.cos(a),z,R*Math.sin(a));j?cx.lineTo(x,y):cx.moveTo(x,y)}}cx.stroke();
+    cx.strokeStyle='rgba(255,106,43,.9)';cx.beginPath();
+    for(let c=0;c<REF.n;c+=2){for(let i=0;i<=60;i++){const z=REF.margin+(TOTAL-2*REF.margin)*i/60,th=c*TAU/REF.n+z*REF.twist,R=Ri(z)+REF.wall/2,[x,y]=P(R*Math.cos(th),z,R*Math.sin(th));i?cx.lineTo(x,y):cx.moveTo(x,y)}}cx.stroke()};
+  requestAnimationFrame(lp);
+}
+
+/* ---------- MIRUM: regen configurator (rules from regen_spec.py) ---------- */
+safe('regen',()=>{
+  const k={c:$('#kc'),r:$('#kr'),w:$('#kw'),t:$('#kt')},cx1=$('#rgx').getContext('2d'),cx2=$('#rgs').getContext('2d');
+  const s1=sizeCanvas($('#rgx'),()=>draw()),s2=sizeCanvas($('#rgs'),()=>draw());
+  const m=Math.max(.5,4*REF.voxel); // min feature
+  const slopeC=Math.PI/2*(REF.Rc-REF.Rt)/REF.Lv,slopeD=Math.PI/2*(REF.Re-REF.Rt)/REF.Ld,maxSlope=Math.max(slopeC,slopeD);
+  const evalSpec=(n,rc,wall,tw)=>{
+    const out=[];
+    const dia=2*rc;out.push(['channel diameter ≥ 4 voxels',dia>=4*REF.voxel,dia.toFixed(2)+' mm','Channel radius '+rc.toFixed(1)+' mm: channel diameter must be >= 4 voxels ('+(4*REF.voxel).toFixed(3)+' mm)']);
+    const wt=(wall/2-rc)*Math.cos(Math.atan(maxSlope));out.push(['hot and cold wall',wt>=m,wt.toFixed(3)+' mm','Cold/hot wall normal thickness '+wt.toFixed(3)+' mm is below minimum '+m.toFixed(3)+' mm']);
+    const rmid=REF.Rt+wall/2,b=Math.atan(tw*rmid),rib=TAU*rmid/n-2*rc/Math.cos(b);out.push(['rib at throat',rib>=m,rib.toFixed(3)+' mm','Rib at throat '+rib.toFixed(3)+' mm is below minimum '+m.toFixed(3)+' mm']);
+    const mc=wall/2-REF.rm;out.push(['manifold clearance',mc>=m,mc.toFixed(3)+' mm','Manifold wall clearance '+mc.toFixed(3)+' mm is below minimum '+m.toFixed(3)+' mm']);
+    out.push(['channel count 4 to 256',n>=4&&n<=256,String(n),'channel_count']);
+    return out};
+  let P={n:32,rc:1,wall:7,tw:.012};
+  function draw(){
+    const {n,rc,wall,tw}=P;const res=evalSpec(n,rc,wall,tw),ok=res.every(x=>x[1]),fail=res.find(x=>!x[1]);
+    // section at throat
+    if(s1.W){const c=cx1,W=s1.W,H=s1.H;c.setTransform(s1.DPR,0,0,s1.DPR,0,0);c.clearRect(0,0,W,H);
+      const R0=REF.Rt,R1=R0+wall,sc=Math.min(W,H)*.42/R1,ox=W/2,oy=H/2+10;
+      c.fillStyle='#2a1c14';c.strokeStyle='#b06a43';c.lineWidth=1.2;c.beginPath();c.arc(ox,oy,R1*sc,0,TAU);c.arc(ox,oy,R0*sc,0,TAU,true);c.fill('evenodd');c.stroke();
+      c.beginPath();c.arc(ox,oy,R0*sc,0,TAU);c.stroke();
+      const rmid=R0+wall/2,th0=THZ*tw,b=Math.atan(tw*rmid),ew=rc/Math.cos(b);
+      for(let i=0;i<n;i++){const a=i*TAU/n+th0,x=ox+rmid*sc*Math.cos(a),y=oy+rmid*sc*Math.sin(a);
+        c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.ellipse(0,0,rc*sc,ew*sc,0,0,TAU);c.fillStyle=ok?'#ff6a2b':(fail&&fail[0]==='rib at throat'?'#ff4d4d':'#ff6a2b');c.fill();c.restore()}
+      c.fillStyle='#5f6570';c.font='12px JetBrains Mono';c.textAlign='center';c.fillText('Ø'+(2*R0)+' mm hot gas side · '+n+' channels',ox,H-14)}
+    // side profile
+    if(s2.W){const c=cx2,W=s2.W,H=s2.H;c.setTransform(s2.DPR,0,0,s2.DPR,0,0);c.clearRect(0,0,W,H);
+      const Rm=REF.Re+wall,sc=Math.min((W-40)/TOTAL,(H-70)/(2*Rm)),ox=(W-TOTAL*sc)/2,oy=H/2+8,X=z=>ox+z*sc;
+      c.fillStyle='#2a1c14';c.beginPath();for(let i=0;i<=80;i++){const z=TOTAL*i/80;c.lineTo(X(z),oy-(Ri(z)+wall)*sc)}for(let i=80;i>=0;i--){const z=TOTAL*i/80;c.lineTo(X(z),oy-Ri(z)*sc)}c.fill();
+      c.beginPath();for(let i=0;i<=80;i++){const z=TOTAL*i/80;c.lineTo(X(z),oy+(Ri(z)+wall)*sc)}for(let i=80;i>=0;i--){const z=TOTAL*i/80;c.lineTo(X(z),oy+Ri(z)*sc)}c.fill();
+      c.strokeStyle='#b06a43';c.lineWidth=1.2;[1,-1].forEach(sg=>{[0,wall].forEach(o=>{c.beginPath();for(let i=0;i<=80;i++){const z=TOTAL*i/80;c.lineTo(X(z),oy-sg*(Ri(z)+o)*sc)}c.stroke()})});
+      c.strokeStyle='rgba(95,101,112,.6)';c.setLineDash([4,4]);c.beginPath();c.moveTo(X(0)-10,oy);c.lineTo(X(TOTAL)+10,oy);c.moveTo(X(THZ),oy-Rm*sc-8);c.lineTo(X(THZ),oy+Rm*sc+8);c.stroke();c.setLineDash([]);
+      // channels seen through: front half helices projected
+      c.strokeStyle='rgba(255,106,43,.85)';c.lineWidth=1;const step=Math.max(1,Math.round(n/32));
+      for(let ch=0;ch<n;ch+=step){c.beginPath();let pen=false;for(let i=0;i<=120;i++){const z=REF.margin+(TOTAL-2*REF.margin)*i/120,th=ch*TAU/n+z*tw,R=Ri(z)+wall/2,front=Math.cos(th)>0;
+        if(front){const y=oy-R*sc*Math.sin(th);pen?c.lineTo(X(z),y):c.moveTo(X(z),y);pen=true}else pen=false}c.stroke()}
+      c.fillStyle='#5f6570';c.font='12px JetBrains Mono';c.textAlign='center';c.fillText('throat',X(THZ),oy+Rm*sc+24);c.fillText(TOTAL+' mm',W/2,H-12)}
+    // verdict + checks
+    const v=$('#rv');v.className='verdict '+(ok?'ok':'no');
+    v.innerHTML=ok?'<b class="ok">✓ spec accepted</b>ready for the PicoGK voxel build':'<b class="bad">✕ spec rejected before any build</b>'+esc(fail[3]);
+    $('#rchk').innerHTML=res.map(x=>`<div><span>${esc(x[0])}</span><span class="${x[1]?'ok':'bad'}">${esc(x[2])} ${x[1]?'✓':'✕'}</span></div>`).join('');
+  }
+  const read=()=>{P={n:+k.c.value,rc:+k.r.value,wall:+k.w.value,tw:+k.t.value};$('#vc').textContent=P.n;$('#vr').textContent=P.rc.toFixed(1)+' mm';$('#vw').textContent=P.wall.toFixed(1)+' mm';$('#vt').textContent=P.tw.toFixed(3)+' rad/mm';draw()};
+  Object.values(k).forEach(i=>i.addEventListener('input',read));
+  const setv=(n,rc,w,t)=>{k.c.value=n;k.r.value=rc;k.w.value=w;k.t.value=t;read()};
+  $('#rref').addEventListener('click',()=>setv(32,1,7,.012));$('#rbad').addEventListener('click',()=>setv(64,1,7,.012));
+  read();
+});
+
+/* ---------- MIRUM: FEA grader rows (docs/cad-evaluations/wide-beam-cli-results.md) ---------- */
+safe('fea',()=>{
+  const ROWS=[[6,.653306050,.653082174,'fail'],[6.25,.578234837,.578030270,'fail'],[6.56162,.499950538,.499766794,'inconclusive'],[7.25,.371041302,.370893963,'pass'],[8,.276495102,.276376701,'pass']];
+  const MAX=.7,box=$('#fea');
+  box.innerHTML=ROWS.map(([t,a,b,v])=>`<div class="row"><span class="t">${t} mm</span><div class="track"><i class="a" data-w="${a/MAX*100}" style="width:0"></i><i class="b" data-w="${b/MAX*100}" style="width:0"></i><span class="lim" style="left:${.5/MAX*100}%"></span></div><span class="vd ${v==='pass'?'ok':v==='fail'?'bad':'acc'}">${a.toFixed(3)} mm · ${v}</span></div>`).join('');
+  vis(box,v=>{if(v)$$('#fea i').forEach(i=>i.style.width=i.dataset.w+'%')},.3);
+});
+
+/* ---------- KERNEL: EV platform scenarios (docs/m5-vehicle-platform.md) ---------- */
+safe('ev',()=>{
+  const SC=[
+    {l:'12 W module · stock mount · compact cooling',m:'+54.7 Wh',ok:true,f:[],n:'The accepted baseline.'},
+    {l:'24 W module · stock mount · compact cooling',m:'+39.2 Wh',ok:false,f:['module'],n:'Module temperature fails. The kernel reuses packaging, service, suspension and mass evidence, and recalculates power, heat and conduction.'},
+    {l:'24 W module · stock mount · uprated cooling',m:'+39.1 Wh',ok:false,f:['mount'],n:'With uprated cooling the module temperature passes, but mount deflection fails.'},
+    {l:'24 W module · reinforced mount · uprated cooling',m:'+39.1 Wh',ok:true,f:[],n:'Passes, with a +2.77 K module temperature margin.'},
+    {l:'48 W module · all six alternatives',m:'≈ +8 Wh',ok:false,f:['module','bay'],n:'Smaller cooling paths fail temperature and the largest fails bay clearance, so the accepted baseline is kept.'}];
+  const svg=$('#car'),ns='http://www.w3.org/2000/svg',el=(t,a,p=svg)=>{const e=D.createElementNS(ns,t);for(const x in a)e.setAttribute(x,a[x]);p.appendChild(e);return e};
+  const txt=(x,y,s,c='#9aa0a9',anchor='start',size=12)=>{const t=el('text',{x,y,fill:c,'font-size':size,'font-family':'JetBrains Mono','text-anchor':anchor});t.textContent=s;return t};
+  // vehicle fixture, frame: rear axle ground point, +X forward, +Y left (mm)
+  const X0=-800,X1=3645,YB=890,K=520/(X1-X0),px=x=>20+(x-X0)*K,py=y=>150-y*K,box=(cx,cy,lx,ly,a)=>el('rect',Object.assign({x:px(cx-lx/2),y:py(cy+ly/2),width:lx*K,height:ly*K},a));
+  el('rect',{x:px(X0),y:py(YB),width:(X1-X0)*K,height:2*YB*K,rx:34,fill:'#101216',stroke:'#5f6570'});
+  for(let x=-500;x<3645;x+=500)el('line',{x1:px(x),y1:py(YB)+4,x2:px(x),y2:py(-YB)-4,stroke:'#181b21'});
+  box(1480,0,1000,1100,{fill:'none',stroke:'#3b4049','stroke-dasharray':'4 4'});txt(px(1480),py(560)-6,'payload 180 kg','#5f6570','middle',11);
+  box(1260,0,1500,1140,{fill:'#16191e',stroke:'#9aa0a9'});
+  for(let i=1;i<12;i++)el('line',{x1:px(510+i*125),y1:py(570)+3,x2:px(510+i*125),y2:py(-570)-3,stroke:'#22262d'});
+  txt(px(1260),py(0)-6,'AESC 192-cell pack','#ecebe6','middle');txt(px(1260),py(0)+12,'24 kWh · 364.8 V · 294 kg','#9aa0a9','middle',11);
+  box(2700,0,580,700,{fill:'#16191e',stroke:'#9aa0a9'});txt(px(2715),py(0)-4,'ZE0 drive','#ecebe6','middle',10);txt(px(2715),py(0)+10,'80 kW','#9aa0a9','middle',10);
+  box(3350,0,100,620,{fill:'#16191e',stroke:'#9aa0a9'});txt(px(3350),py(310)-6,'radiator','#9aa0a9','middle',10);
+  const bay=box(2280,0,200,520,{fill:'#14171c',stroke:'#9aa0a9'});txt(px(2380),py(260)-6,'electronics bay','#9aa0a9','end',11);
+  box(2400,0,50,680,{fill:'none',stroke:'#5f6570','stroke-dasharray':'2 3'});
+  const mod=box(2280,60,110,130,{fill:'#1d2027',stroke:'#86e3a8'});const modT=txt(px(2280),py(-200),'','#86e3a8','middle',9);
+  const mount=box(2280,-70,110,30,{fill:'#86e3a8'});
+  [[0,1534.16],[2700,1539.24]].forEach(([x,tr])=>[1,-1].forEach(sg=>{box(x,sg*tr/2,631.9,205,{rx:2,fill:'#1a1d23',stroke:'#9aa0a9'});el('circle',{cx:px(x),cy:py(sg*tr/2),r:2,fill:'#ff6a2b'})}));
+  txt(px(0),py(-890)+28,'Ecopia EP422 205/55R16','#5f6570','middle',10);
+  const loop=el('path',{d:`M${px(2380)} ${py(0)} L${px(2560)} ${py(0)} L${px(2560)} ${py(-420)} L${px(3300)} ${py(-420)} L${px(3300)} ${py(-300)}`,fill:'none',stroke:'#ff6a2b','stroke-width':1.5,'stroke-dasharray':'5 4'});
+  el('line',{x1:px(0),y1:286,x2:px(2700),y2:286,stroke:'#5f6570'});[0,2700].forEach(x=>el('line',{x1:px(x),y1:281,x2:px(x),y2:291,stroke:'#5f6570'}));txt(px(1350),282,'wheelbase 2,700 mm','#9aa0a9','middle',11);
+  txt(px(X1)-4,py(YB)-8,'front →','#5f6570','end',11);
+  const scn=$('#scn');scn.innerHTML=SC.map((s,i)=>`<button class="chip" type="button" data-s="${i}" aria-pressed="${i===0}">${esc(s.l)}</button>`).join('');
+  let dash=0;const set=i=>{const s=SC[i];window.__evI=i;window.__evW=[12,24,24,24,48][i];D.dispatchEvent(new CustomEvent('evscn',{detail:window.__evW}));
+    $$('#scn .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===i));
+    $('#evm').textContent=s.m;const v=$('#evv');v.textContent=s.ok?'PASS':'FAIL';v.className=s.ok?'ok':'bad';$('#evn').textContent=s.n;
+    const bad=x=>s.f.includes(x);
+    mod.setAttribute('stroke',bad('module')?'#ff4d4d':'#86e3a8');modT.setAttribute('fill',bad('module')?'#ff4d4d':'#86e3a8');
+    mount.setAttribute('fill',bad('mount')?'#ff4d4d':'#86e3a8');bay.setAttribute('stroke',bad('bay')?'#ff4d4d':'#9aa0a9');
+    loop.setAttribute('stroke-width',/uprated|48/.test(s.l)?2.6:1.5)};
+  scn.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)set(+b.dataset.s)});set(0);
+  let on=false;vis(svg,v=>on=v);if(!RM){const a=()=>{requestAnimationFrame(a);if(on){dash=(dash-.6)%9;loop.setAttribute('stroke-dashoffset',dash)}};requestAnimationFrame(a)}
+  // comparison bars
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const mx=+e.target.dataset.max;e.target.querySelectorAll('i').forEach(i=>i.style.width=(+i.dataset.v/mx*100)+'%')}),{threshold:.3});
+  $$('.pair').forEach(p=>io.observe(p));
+});
+
+/* ---------- KERNEL: 3D platform (placed from fixtures/vehicle-platform.json) ---------- */
+safe('car3d',()=>{
+  const T=window.THREE,wrap=$('#car3'),cv=$('#carc');
+  if(!T||!wrap)return;
+  let r;try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});if(!r.getContext())return}catch(e){return}
+  wrap.classList.add('on3');
+  r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=T.sRGBEncoding;
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.05,80);
+  // fixture frame: rear axle ground point, +X forward, +Y left, +Z up (mm) -> scene metres (x, z, -y)
+  const P=(x,y,z)=>new T.Vector3(x/1000,z/1000,-y/1000);
+  let dirty=true;const root=new T.Group();root.position.set(-1.4225,0,0);sc.add(root);
+  sc.add(new T.HemisphereLight(0xdfe6ef,0x0b0c0e,.85));
+  const dl=new T.DirectionalLight(0xffffff,1.05);dl.position.set(3,6,4);sc.add(dl);
+  const rim=new T.DirectionalLight(0xff8a50,.45);rim.position.set(-4,2,-3);sc.add(rim);
+  const LM=(c,o=1)=>new T.LineBasicMaterial({color:c,transparent:o<1,opacity:o});
+  const SM=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,metalness:.45,roughness:.55},o||{}));
+  const add=(o,p=root)=>(p.add(o),o);
+  const box=(c,s,mat,edge)=>{const g=new T.BoxGeometry(s[0]/1000,s[2]/1000,s[1]/1000),m=add(new T.Mesh(g,mat));m.position.copy(P(...c));
+    if(edge){const e=new T.LineSegments(new T.EdgesGeometry(g),edge);m.add(e);m.userData.edge=e}return m};
+  const tube=(pts,rad,mat,closed=false)=>{const cu=new T.CatmullRomCurve3(pts.map(p=>P(...p)),closed);const m=add(new T.Mesh(new T.TubeGeometry(cu,closed?160:80,rad/1000,8,closed),mat));m.userData.curve=cu;return m};
+  const rod=(a,b,rad,mat)=>{const A=P(...a),B=P(...b),d=B.clone().sub(A),m=add(new T.Mesh(new T.CylinderGeometry(rad/1000,rad/1000,d.length(),10),mat));
+    m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return m};
+
+  /* body: ghost shell sized to the fixture's body limits [-800..3645] x [±890] x [0..1550]; the shape itself is illustrative */
+  const pl=(pts,x)=>{for(let i=0;i<pts.length-1;i++)if(x<=pts[i+1][0]){const[x0,a]=pts[i],[x1,b]=pts[i+1];return a+(b-a)*(x-x0)/(x1-x0)}return pts[pts.length-1][1]};
+  const Z0=[[-800,380],[-620,210],[-300,170],[3300,170],[3520,240],[3645,420]];
+  const ZB=[[-800,900],[-400,960],[2300,980],[2900,960],[3400,860],[3645,640]];
+  const ZT=[[-800,980],[-640,1240],[-300,1440],[150,1540],[1700,1550],[2200,1290],[2750,1000],[3645,600]];
+  const WW=[[-800,760],[-560,860],[3250,870],[3645,740]];
+  const NS=34,stations=[];
+  for(let i=0;i<=NS;i++){const x=-800+(4445*i/NS),w=pl(WW,x),z0=pl(Z0,x),zb=pl(ZB,x),zt=Math.max(pl(ZT,x),zb+24),hood=zt-zb<70,tw=hood?w*.9:w*.72;
+    stations.push([[x,-w,z0+90],[x,-w+90,z0],[x,w-90,z0],[x,w,z0+90],[x,w,zb],[x,tw,zt],[x,-tw,zt],[x,-w,zb]].map(p=>P(...p)))}
+  const bodyLines=new T.Group();root.add(bodyLines);
+  const ghostL=LM(0x7c838d,.42);
+  stations.forEach((ring,i)=>{if(i%2&&i!==NS)return;const g=new T.BufferGeometry().setFromPoints(ring.concat([ring[0]]));bodyLines.add(new T.Line(g,ghostL))});
+  for(let k=0;k<8;k++)bodyLines.add(new T.Line(new T.BufferGeometry().setFromPoints(stations.map(s=>s[k])),ghostL));
+  const pos=[],idx=[];stations.forEach(s=>s.forEach(v=>pos.push(v.x,v.y,v.z)));
+  for(let i=0;i<NS;i++)for(let k=0;k<8;k++){const a=i*8+k,b=i*8+(k+1)%8,c=a+8,d=b+8;idx.push(a,c,b,b,c,d)}
+  const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(pos,3));bg.setIndex(idx);bg.computeVertexNormals();
+  const skinX=new T.MeshBasicMaterial({color:0x9aa0a9,transparent:true,opacity:.045,side:T.DoubleSide,depthWrite:false});
+  const skinS=SM(0x1b1e24,{metalness:.7,roughness:.35,side:T.DoubleSide});
+  const skin=add(new T.Mesh(bg,skinX));
+
+  /* ground and moving road */
+  const road=new T.GridHelper(14,56,0x1c2026,0x15181d);road.position.y=0;sc.add(road);
+
+  /* wheels, tyres (P205/55R16, r 315.95), real tracks; suspension pivots at |y| 400, z 315.95 */
+  const R=315.95,TW=205,wheels=[];
+  const tyreM=SM(0x141619,{metalness:.1,roughness:.92}),rimM=SM(0x8b929c,{metalness:.85,roughness:.3}),armM=SM(0x4a5059,{metalness:.7,roughness:.4}),springM=SM(0xb4532a,{metalness:.4,roughness:.5});
+  [[0,1534.16,'rear'],[2700,1539.24,'front']].forEach(([x,tr])=>[1,-1].forEach(sg=>{
+    const g=add(new T.Group());g.position.copy(P(x,sg*tr/2,R));
+    const ty=new T.Mesh(new T.CylinderGeometry(R/1000,R/1000,TW/1000,48,1),tyreM);ty.rotation.x=Math.PI/2;g.add(ty);
+    const spin=new T.Group();g.add(spin);
+    const rm=new T.Mesh(new T.CylinderGeometry(.2,.2,TW/1000+.004,32),rimM);rm.rotation.x=Math.PI/2;spin.add(rm);
+    for(let s=0;s<5;s++){const sp=new T.Mesh(new T.BoxGeometry(.03,.2,.012),SM(0x2a2e35));sp.position.z=sg*-(TW/2000+.004);sp.rotation.z=s*TAU/5;sp.translateY(.1);spin.add(sp)}
+    wheels.push(spin);
+    rod([x,sg*400,R],[x,sg*(tr/2-70),R],14,armM);
+    rod([x+160,sg*400,R-110],[x,sg*(tr/2-80),R-80],11,armM);
+    rod([x-40,sg*(tr/2-150),R+60],[x-40,sg*(tr/2-210),760],15,springM)}));
+
+  /* battery: AESC-ZE0 192 cells, envelope 1500 x 1140 x 280 at (1260, 0, 320); cell arrangement illustrative (48 modules of 4) */
+  const pack=box([1260,0,320],[1500,1140,280],SM(0x22272e,{transparent:true,opacity:.28,depthWrite:false}),LM(0xb9bec6,.8));
+  const NX=16,NY=12,cellG=new T.BoxGeometry(.078,.2,.08),cells=new T.InstancedMesh(cellG,SM(0xffffff,{metalness:.3,roughness:.6}),NX*NY);
+  const mtx=new T.Matrix4(),col=new T.Color(),base=new T.Color(0x3d4b57),hotC=new T.Color(0xff6a2b);
+  for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){const n=i*NY+j;mtx.makeTranslation(...P(510+(i+.5)*1500/NX,-570+(j+.5)*1140/NY,320).toArray());cells.setMatrixAt(n,mtx);cells.setColorAt(n,base)}
+  add(cells);
+  const modL=[];for(let i=0;i<=NX;i+=2){modL.push(P(510+i*93.75,-570,462),P(510+i*93.75,570,462))}for(let j=0;j<=NY;j+=2){modL.push(P(510,-570+j*95,462),P(2010,-570+j*95,462))}
+  add(new T.LineSegments(new T.BufferGeometry().setFromPoints(modL),LM(0x5f6570,.9)));
+
+  /* drive: ZE0-PM-drive envelope 580 x 700 x 450 at (2700, 0, 500); internal arrangement illustrative */
+  box([2700,0,500],[580,700,450],new T.MeshBasicMaterial({visible:false}),LM(0x5f6570,.7));
+  const mot=add(new T.Mesh(new T.CylinderGeometry(.19,.19,.42,40),SM(0x6b727c,{metalness:.8,roughness:.3})));mot.rotation.x=Math.PI/2;mot.position.copy(P(2700,90,470));
+  for(let k=0;k<9;k++){const f=add(new T.Mesh(new T.TorusGeometry(.192,.006,6,40),SM(0x4a5059)));f.position.copy(P(2700,-110+k*50,470))}
+  box([2700,-235,455],[300,190,330],SM(0x3a3f48,{metalness:.7,roughness:.4}),LM(0x7c838d,.5));
+  box([2700,0,660],[500,620,110],SM(0x30353d,{metalness:.6,roughness:.4}),LM(0xb9bec6,.7));
+  [-110,110].forEach(y=>box([2470,y,670],[40,60,50],SM(0xff6a2b,{metalness:.2,roughness:.5})));
+  [1,-1].forEach(sg=>rod([2700,sg*230,420],[2700,sg*690,R],18,rimM));
+
+  /* radiator: 100 x 620 x 380 at (3350, 0, 530) */
+  box([3350,0,530],[100,620,380],SM(0x2b3037,{metalness:.6,roughness:.5}),LM(0xb9bec6,.6));
+  const fins=[];for(let k=0;k<=30;k++){const y=-300+k*20;fins.push(P(3401,y,345),P(3401,y,715))}add(new T.LineSegments(new T.BufferGeometry().setFromPoints(fins),LM(0x5cc8ff,.35)));
+
+  /* electronics bay: floor (2300, 0, 720), service ceiling 1100, bay rib keepout (2400, 0, 925) 50 x 680 x 80; module 100 x 80 x 35 on a 4 mm plate */
+  const bay=box([2300,0,910],[300,680,380],new T.MeshBasicMaterial({visible:false}),LM(0x9aa0a9,.55));
+  box([2300,0,722],[300,680,4],SM(0x2a2e35));
+  box([2400,0,925],[50,680,80],new T.MeshBasicMaterial({color:0xff4d4d,transparent:true,opacity:.14,depthWrite:false}),LM(0xff4d4d,.6));
+  const mount=box([2300,0,726],[100,80,4],SM(0x86e3a8,{metalness:.6,roughness:.4}));
+  const modM=SM(0x86e3a8,{metalness:.2,roughness:.5,emissive:0x0d2a18});const mod=box([2300,0,745.5],[100,80,35],modM,LM(0xecebe6,.6));
+  box([1480,0,850],[1000,1100,550],new T.MeshBasicMaterial({visible:false}),LM(0x3b4049,.7));
+
+  /* conductors */
+  const hvM=SM(0xff6a2b,{metalness:.2,roughness:.45,emissive:0x3a1000}),coolM=SM(0x5cc8ff,{metalness:.2,roughness:.4,emissive:0x082030}),auxM=SM(0x86e3a8,{metalness:.2,roughness:.5,emissive:0x0a2414});
+  const hv=[1,-1].map(sg=>tube([[2010,sg*120,420],[2200,sg*125,430],[2380,sg*120,560],[2470,sg*110,668]],12,hvM));
+  const coolPts=[[2560,260,700],[2950,300,660],[3300,250,650],[3330,0,560],[3300,-250,420],[2950,-310,380],[2560,-300,420],[2380,-200,620],[2300,-60,742],[2300,60,742],[2420,180,700]];
+  let cool=tube(coolPts,10,coolM,true);
+  const aux=tube([[2560,40,690],[2470,110,735],[2360,60,748],[2350,0,748]],6,auxM);
+
+  /* flow particles */
+  const flows=[];const mkFlow=(curve,n,color,size,speed)=>{const g=new T.BufferGeometry(),a=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(a,3));
+    const p=add(new T.Points(g,new T.PointsMaterial({color,size,sizeAttenuation:true,transparent:true,opacity:.95,depthWrite:false})));flows.push({p,curve,n,speed,a});return p};
+  hv.forEach(m=>mkFlow(m.userData.curve,14,0xffc29e,.035,.5));
+  let coolFlow=mkFlow(cool.userData.curve,40,0xbfeaff,.03,.12);
+  mkFlow(aux.userData.curve,8,0xc8f5d8,.028,.4);
+
+  /* labels */
+  const LB=[{t:'AESC pack · 192 cells · 24 kWh · 364.8 V',p:[1260,-570,470]},{t:'ZE0 drive · 80 kW · 280 N·m',p:[2700,-350,470],c:'d'},{t:'radiator',p:[3350,310,720],c:'c'},
+    {t:'electronics module · 100 × 80 × 35 mm',p:[2300,40,765],c:'g l'},{t:'P205/55R16 · r 316 mm',p:[0,-767,R*2],c:'w o'}];
+  const lbls=$('#lbls');LB.forEach(l=>{const d=D.createElement('div');d.className='lb '+(l.c||'');d.innerHTML='<i></i><span></span>';d.lastChild.textContent=l.t;lbls.appendChild(d);l.el=d;l.v=P(...l.p)});
+
+  /* camera */
+  const VIEWS={iso:[-.78,.34,8.6],side:[0,.06,8.4],top:[0,1.45,8.2]};
+  let yaw=-.78,pitch=.34,dist=8.6,ty=VIEWS.iso.slice(),auto=true,mode='iso',drag=null,idle=0;
+  $$('.c3ctl [data-v]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.v;ty=VIEWS[mode].slice();auto=mode==='iso';$$('.c3ctl [data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));dirty=true}));
+  const xb=$('#c3x'),fb=$('#c3f');let flowOn=true;
+  xb.addEventListener('click',()=>{const on=xb.getAttribute('aria-pressed')!=='true';xb.setAttribute('aria-pressed',on);skin.material=on?skinX:skinS;bodyLines.visible=on;lbls.style.visibility=on?'':'hidden';dirty=true});
+  fb.addEventListener('click',()=>{flowOn=fb.getAttribute('aria-pressed')!=='true';fb.setAttribute('aria-pressed',flowOn);flows.forEach(f=>f.p.visible=flowOn);dirty=true});
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:ty[0],pitch:ty[1]};auto=false;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;ty[0]=drag.yaw-(e.clientX-drag.x)*.008;ty[1]=clamp(drag.pitch+(e.clientY-drag.y)*.006,.02,1.5);dirty=true});
+  const up=()=>{if(!drag)return;drag=null;idle=performance.now()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+  /* scenarios from the kernel's frozen replay */
+  const FAIL=[[],['module'],['mount'],[],['module','bay']],UPR=[0,0,1,1,1];let watts=12;
+  const scen=()=>{const i=window.__evI||0,f=FAIL[i];watts=window.__evW||12;
+    modM.color.set(f.includes('module')?0xff4d4d:0x86e3a8);modM.emissive.set(f.includes('module')?0x3a0808:0x0d2a18);
+    mount.material.color.set(f.includes('mount')?0xff4d4d:0x86e3a8);bay.userData.edge.material.color.set(f.includes('bay')?0xff4d4d:0x9aa0a9);bay.userData.edge.material.opacity=f.includes('bay')?1:.55;
+    root.remove(cool);cool.geometry.dispose();cool=tube(coolPts,UPR[i]?16:10,coolM,true);coolFlow.material.size=UPR[i]?.04:.03;dirty=true};
+  D.addEventListener('evscn',scen);scen();
+
+  let W=0,H=0;
+  new ResizeObserver(()=>{W=wrap.clientWidth;H=wrap.clientHeight;r.setSize(W,H,false);cam.aspect=W/Math.max(1,H);cam.updateProjectionMatrix();dirty=true}).observe(wrap);
+  let on=false;vis(wrap,v=>{on=v;dirty=true});
+  const tgt=new T.Vector3(0,.55,0),tmp=new T.Vector3();let last=0,ph=0;
+  const frame=now=>{requestAnimationFrame(frame);if(!on||!W)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    if(!auto&&mode==='iso'&&!drag&&idle&&now-idle>4000)auto=true;
+    if(auto&&!RM){ty[0]+=dt*.12;dirty=true}
+    const ease=RM?1:Math.min(1,dt*5);yaw+=(ty[0]-yaw)*ease;pitch+=(ty[1]-pitch)*ease;dist+=(ty[2]-dist)*ease;
+    if(Math.abs(ty[0]-yaw)+Math.abs(ty[1]-pitch)+Math.abs(ty[2]-dist)>1e-4)dirty=true;
+    if(!RM){ph+=dt;dirty=true;
+      const k=.5+watts/48;road.position.x=-((ph*1.2)%.25);wheels.forEach(w=>w.rotation.z=-ph*1.2/(R/1000));
+      flows.forEach(f=>{for(let i=0;i<f.n;i++){f.curve.getPointAt(((i/f.n)+ph*f.speed*(f.speed<.2?1:k)*.4)%1,tmp);f.a[i*3]=tmp.x;f.a[i*3+1]=tmp.y;f.a[i*3+2]=tmp.z}f.p.geometry.attributes.position.needsUpdate=true});
+      for(let i=0;i<NX;i++){const w=.5+.5*Math.sin(ph*2.2-i*.55),hot=Math.pow(w,6)*(.25+watts/80);for(let j=0;j<NY;j++){col.copy(base).lerp(hotC,hot);cells.setColorAt(i*NY+j,col)}}cells.instanceColor.needsUpdate=true}
+    else if(dirty)flows.forEach(f=>{for(let i=0;i<f.n;i++){f.curve.getPointAt(i/f.n,tmp);f.a.set([tmp.x,tmp.y,tmp.z],i*3)}f.p.geometry.attributes.position.needsUpdate=true});
+    if(!dirty)return;dirty=false;
+    cam.position.set(tgt.x+dist*Math.cos(pitch)*Math.sin(yaw),tgt.y+dist*Math.sin(pitch),tgt.z+dist*Math.cos(pitch)*Math.cos(yaw));cam.lookAt(tgt);
+    r.render(sc,cam);root.updateMatrixWorld();
+    LB.forEach(l=>{tmp.copy(l.v).applyMatrix4(root.matrixWorld).project(cam);const vis_=tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;l.el.style.display=vis_?'block':'none';if(vis_)l.el.style.transform=`translate(${((tmp.x+1)/2*W).toFixed(1)}px,${((1-tmp.y)/2*H).toFixed(1)}px)`})};
+  requestAnimationFrame(frame);
+});
+
+/* ---------- KERNEL: power tree (fixtures/vehicle-platform.json) + illustrative PCB ---------- */
+safe('power',()=>{
+  const svg=$('#ptree'),ns='http://www.w3.org/2000/svg',el=(t,a,p=svg)=>{const e=D.createElementNS(ns,t);for(const x in a)e.setAttribute(x,a[x]);p.appendChild(e);return e};
+  const txt=(x,y,s,c='#9aa0a9',size=12,anchor='start',w=400)=>{const t=el('text',{x,y,fill:c,'font-size':size,'font-family':'JetBrains Mono','text-anchor':anchor,'font-weight':w});t.textContent=s;return t};
+  const node=(x,y,w,h,title,sub,acc)=>{el('rect',{x,y,width:w,height:h,fill:'#13161b',stroke:acc?'#ff6a2b':'#5f6570'});txt(x+12,y+22,title,'#ecebe6',13,'start',500);sub.forEach((l,i)=>txt(x+12,y+42+i*16,l,'#9aa0a9',11.5));};
+  const wire=(d,id)=>el('path',{d,fill:'none',stroke:'#ff6a2b','stroke-width':1.6,'stroke-dasharray':'6 5',class:'flow',id:id||''});
+  node(20,16,300,78,'AESC 192-cell traction pack',['24 kWh rated · 18.07 kWh usable','364.8 V nominal · 0.08 Ω · 294 kg'],true);
+  wire('M170 94 L170 140');txt(180,122,'DC out ≤ 90 kW · regen in ≤ 20 kW','#5f6570',11);
+  node(20,140,300,78,'Inverter + ZE0 PM motor',['80 kW · 280 N·m · 10,390 rpm','motor + inverter efficiency 0.87']);
+  wire('M170 218 L170 262');
+  node(20,262,300,62,'Single-speed reduction',['7.94 : 1 · gear efficiency 0.97']);
+  wire('M170 324 L170 368');
+  node(20,368,300,62,'Wheels and tires',['Ecopia EP422 205/55R16 · r 315.95 mm']);
+  el('path',{d:'M20 400 C -26 400, -26 60, 20 56',fill:'none',stroke:'#86e3a8','stroke-width':1.2,'stroke-dasharray':'3 4'});const rg=txt(-30,230,'wheel-to-pack regen 60%','#86e3a8',11,'middle');rg.setAttribute('transform','rotate(-90 -30 230)');
+  wire('M320 40 L392 40 L392 120');
+  txt(400,112,'aux bus','#5f6570',11);
+  const loads=[['base auxiliary','165 W'],['cooling fan','65 W'],['electronics module','12 W']];
+  const lt=[];loads.forEach(([a,b],i)=>{const y=130+i*82;el('rect',{x:352,y,width:150,height:62,fill:'#13161b',stroke:i===2?'#ff6a2b':'#5f6570',id:i===2?'mload':''});txt(364,y+24,a,'#ecebe6',12,'start',500);lt.push(txt(364,y+46,b,i===2?'#ff6a2b':'#9aa0a9',15,'start',500));if(i)wire(`M392 ${y-20} L392 ${y}`)});
+  const setW=w=>{lt[2].textContent=w+' W'};D.addEventListener('evscn',e=>setW(e.detail));if(window.__evW)setW(window.__evW);
+  let on=false,off=0;vis(svg,v=>on=v);
+  // ---- PCB (illustrative) on the equipment-module footprint: 100 x 80 mm, holes at centre ±38, ±28
+  const pcb=$('#pcb'),g=n=>el('g',{'data-layer':n},pcb),E=(p,t,a)=>el(t,a,p);
+  const T=(p,x,y,s,size=2.2,anchor='start',c='#e9e6dc')=>{const t=E(p,'text',{x,y,fill:c,'font-size':size,'font-family':'JetBrains Mono','text-anchor':anchor});t.textContent=s;return t};
+  const defs=E(pcb,'defs',{});const pat=E(defs,'pattern',{id:'hatch',width:1.6,height:1.6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});E(pat,'line',{x1:0,y1:0,x2:0,y2:1.6,stroke:'#c9974a','stroke-width':.25,'stroke-opacity':.35});
+  E(pcb,'rect',{x:0,y:0,width:100,height:80,rx:2.5,fill:'#0d2620',stroke:'#2f5a4c','stroke-width':.4});
+  const pour=g('pour');E(pour,'path',{d:'M3 3 H97 V77 H3 Z M24 24 H72 V44 H24 Z',fill:'url(#hatch)','fill-rule':'evenodd'});
+  const holes=[[12,12],[88,12],[12,68],[88,68]];holes.forEach(([x,y])=>{E(pcb,'circle',{cx:x,cy:y,r:3.6,fill:'#c9974a'});E(pcb,'circle',{cx:x,cy:y,r:2,fill:'#0b0c0e'})});
+  const pad=(p,x,y,w,h)=>E(p,'rect',{x:x-w/2,y:y-h/2,width:w,height:h,fill:'#d9a85a',rx:.2});
+  const part=(x,y,w,h,ref,body='#1b1d21')=>{E(pcb,'rect',{x,y,width:w,height:h,fill:body,stroke:'#3a3f48','stroke-width':.2});return{x,y,w,h,ref}};
+  const silk=g('silk');
+  const sil=(x,y,w,h,ref,dx=0,dy=-1.2)=>{E(silk,'rect',{x:x-.6,y:y-.6,width:w+1.2,height:h+1.2,fill:'none',stroke:'#e9e6dc','stroke-width':.18});T(silk,x+dx,y+dy,ref,1.9)};
+  // power path first (under parts)
+  const power=g('power');
+  const pw=(d,w=2.4)=>{E(power,'path',{d,fill:'none',stroke:'#c9974a','stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'});return E(power,'path',{d,fill:'none',stroke:'#ff6a2b','stroke-width':w*.32,'stroke-dasharray':'1.6 2.2','stroke-linecap':'round',class:'cur-flow'})};
+  const flows=[pw('M9 40 H18'),pw('M23 40 H28'),pw('M35 40 H41'),pw('M47 36 L50 33.5 H54'),pw('M58 33.5 H63 L66 36.5 V40 H90')];
+  const signal=g('signal');
+  const sg=(d,w=.45)=>E(signal,'path',{d,fill:'none',stroke:'#c9974a','stroke-width':w,'stroke-linejoin':'round'});
+  sg('M44 39 V48 L48 52 H56');sg('M60 52 H63 L64 53');sg('M71 54.5 H76');sg('M71 56 H76');sg('M82 54.5 L84 52.5 H89');sg('M82 56 L84.5 53.5 H89');sg('M66 50 V46 L70 42');
+  [[48,52],[63,52],[70,42],[30,46],[56,44],[40,24],[60,24],[20,60],[80,22]].forEach(([x,y])=>{E(signal,'circle',{cx:x,cy:y,r:.55,fill:'#d9a85a'});E(signal,'circle',{cx:x,cy:y,r:.25,fill:'#0b0c0e'})});
+  // parts
+  const J1=part(2,33,7,14,'J1','#22252b');for(let i=0;i<2;i++)pad(pcb,5.5,37+i*6,4,3.2);sil(2,33,7,14,'J1 · 12 V in');
+  part(18,38.4,5,3.2,'F1');pad(pcb,18.4,40,1.4,3);pad(pcb,22.6,40,1.4,3);sil(18,38.4,5,3.2,'F1');
+  part(17.5,47,4,2.4,'D1');sil(17.5,47,4,2.4,'D1 TVS',0,4.6);
+  part(28,36,7,8,'Q1');[38,40,42].forEach(y=>pad(pcb,27.6,y,1,1.2));pad(pcb,35,40,2.4,6);sil(28,36,7,8,'Q1');
+  part(41,34,6,6,'U1');for(let i=0;i<4;i++){pad(pcb,41.8+i*1.4,33.6,.6,1);pad(pcb,41.8+i*1.4,40.4,.6,1)}sil(41,34,6,6,'U1 buck');
+  part(53,29,7,9,'L1','#2a2c31');E(pcb,'circle',{cx:56.5,cy:33.5,r:2.2,fill:'none',stroke:'#4a4f58','stroke-width':.4});sil(53,29,7,9,'L1');
+  [[36,30],[36,47],[60,37.5],[60,42],[64,27]].forEach(([x,y],i)=>{part(x,y,3.2,2.2,'C');pad(pcb,x+.4,y+1.1,.9,2);pad(pcb,x+2.8,y+1.1,.9,2);T(silk,x,y-.7,'C'+(i+1),1.6)});
+  part(53,49,4,3,'U4');sil(53,49,4,3,'U4 3V3');
+  part(64,50,7,7,'U2');for(let i=0;i<5;i++){pad(pcb,64.8+i*1.35,49.5,.5,1);pad(pcb,64.8+i*1.35,57.5,.5,1);pad(pcb,63.5,50.8+i*1.35,1,.5);pad(pcb,71.5,50.8+i*1.35,1,.5)}sil(64,50,7,7,'U2 MCU',0,9.6);
+  part(76,52.5,6,5,'U3');for(let i=0;i<4;i++){pad(pcb,75.6,53.2+i*1.2,1,.6);pad(pcb,82.4,53.2+i*1.2,1,.6)}sil(76,52.5,6,5,'U3 CAN');
+  part(90,33,8,24,'J2','#22252b');for(let i=0;i<4;i++)pad(pcb,93,36+i*5.5,4,3);sil(90,33,8,24,'J2 out',-2,-1.2);
+  T(silk,50,76.5,'POWER MODULE · ILLUSTRATIVE LAYOUT',2.2,'middle','#9fb8ac');
+  T(silk,4,6.5,'100 × 80 mm · 4 × Ø4',2,'start','#9fb8ac');
+  // dimensions (outside board)
+  E(pcb,'path',{d:'M0 84 H100 M0 82.5 V85.5 M100 82.5 V85.5',stroke:'#5f6570','stroke-width':.25,fill:'none'});T(pcb,50,89,'100 mm',2.4,'middle','#9aa0a9');
+  E(pcb,'path',{d:'M104 0 V80 M102.5 0 H105.5 M102.5 80 H105.5',stroke:'#5f6570','stroke-width':.25,fill:'none'});
+  const vt=T(pcb,107.5,40,'80 mm',2.4,'middle','#9aa0a9');vt.setAttribute('transform','rotate(90 107.5 40)');
+  E(pcb,'path',{d:'M12 -3 H88 M12 -4.5 V-1.5 M88 -4.5 V-1.5',stroke:'#5f6570','stroke-width':.25,fill:'none'});T(pcb,50,-5,'hole pitch 76 × 56 mm (from the fixture)',2.2,'middle','#9aa0a9');
+  $$('[data-ly]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const L=pcb.querySelector(`[data-layer="${b.dataset.ly}"]`);if(L)L.style.display=on?'':'none'}));
+  let pOn=false;vis(pcb,v=>pOn=v);
+  if(!RM){const a=()=>{requestAnimationFrame(a);const sp=(window.__evW||12)/12;if(on){off-=.5;svg.querySelectorAll('.flow').forEach(f=>f.setAttribute('stroke-dashoffset',off))}
+    if(pOn){flows.forEach(f=>f.setAttribute('stroke-dashoffset',(performance.now()/1000*-3*sp)%3.8))}};requestAnimationFrame(a)}
+});
+
+/* ---------- MEL ---------- */
+safe('mel',()=>{
+  const L=s=>{if(/^\s*\/\//.test(s))return '<span class="cm">'+s+'</span>';return s.replace(/(&quot;.*?&quot;)/g,'<span class="s">$1</span>').replace(/\b(language|design|sketch|extrude|pattern|boolean|fillet|require)\b/g,'<span class="kw">$1</span>').replace(/(\d+(?:\.\d+)?) (mm|kg|kg_per_m3)\b/g,'$1 <span class="u">$2</span>')};
+  const base=["language mirum \"0.2\";", "design module_mount_plate {", "  // Mounting plate for the kernel's 100 x 80 mm electronics module.", "  require {", "    envelope = [100 mm, 80 mm, 4 mm];", "    mass_max = 0.1 kg;", "    density = 2700 kg_per_m3;", "  }", "  sketch outline {", "    plane = \"XY\";", "    offset = 0 mm;", "    profile = [", "      [\"start\", 0 mm, 0 mm],", "      [\"line\", \"du\", 100 mm, \"horizontal\"],", "      [\"line\", \"vertical\", \"v\", 80 mm],", "      [\"line\", \"horizontal\", \"u\", 0 mm],", "      [\"close\"]", "    ];", "  }", "  extrude plate {", "    profile = outline;", "    distance = 4 mm;", "  }", "  fillet rounded {", "    target = plate;", "    edges = plate.side_edges;", "    radius = 6 mm;", "  }", "  sketch low_bore {", "    plane = \"XY\";", "    offset = 0 mm;", "    profile = [[\"circle\", 12 mm, 12 mm, 2 mm]];", "  }", "  extrude low_pin {", "    profile = low_bore;", "    distance = 4 mm;", "  }", "  pattern low_pins {", "    target = low_pin;", "    arrangement = \"linear\";", "    count = 2;", "    direction = \"X\";", "    spacing = 76 mm;", "  }", "  sketch high_bore {", "    plane = \"XY\";", "    offset = 0 mm;", "    profile = [[\"circle\", 12 mm, 68 mm, 2 mm]];", "  }", "  extrude high_pin {", "    profile = high_bore;", "    distance = 4 mm;", "  }", "  pattern high_pins {", "    target = high_pin;", "    arrangement = \"linear\";", "    count = 2;", "    direction = \"X\";", "    spacing = 76 mm;", "  }", "  boolean drilled_low {", "    operation = \"subtract\";", "    target = rounded;", "    tool = low_pins;", "  }", "  boolean body {", "    operation = \"subtract\";", "    target = drilled_low;", "    tool = high_pins;", "  }", "}"];
+  const MODES={
+    ok:{edit:null,out:['<span class="acc">$</span> mirum check module_mount_plate.mir','<span class="dim">parse, names, units ......... ok</span>','<span class="dim">sketches solved exactly ...... ok</span>','<span class="dim">compiled · mirum_mel_compiler_v0_2 · 8,248 work units</span>','<span class="dim">checks queued for after the OCCT build:</span>','<span class="dim">  require.envelope  ≤ 100 × 80 × 4 mm</span>','<span class="dim">  require.mass_max  ≤ 0.1 kg at 2,700 kg/m³</span>','<span class="ok">✓ compiled, ready to build</span>']},
+    unit:{edit:[21,'    distance = 4;'],out:['<span class="acc">$</span> mirum check module_mount_plate.mir','<span class="bad">✕ MEL-C010 at 22:16</span>','<span class="dim">  distance needs a length unit; a bare number is dimensionless</span>','','<span class="mute"># no default length unit, so a forgotten 25.4 or 1000</span>','<span class="mute"># conversion fails here instead of scaling the part</span>']},
+    ref:{edit:[62,'    target = rounde;'],out:['<span class="acc">$</span> mirum check module_mount_plate.mir','<span class="bad">✕ MEL-C006 at 63:14</span>','<span class="dim">  \'rounde\' is not defined above this use</span>','','<span class="mute"># every name must be declared above its first use,</span>','<span class="mute"># so a file always compiles in one pass</span>']},
+    req:{edit:[5,'    mass_max = 0.1 mm;'],out:['<span class="acc">$</span> mirum check module_mount_plate.mir','<span class="bad">✕ MEL-C018 at 6:16</span>','<span class="dim">  mass_max needs a mass unit, not \'mm\' (length)</span>','','<span class="mute"># requirements are typed too: a wrong dimension</span>','<span class="mute"># is caught before anything is built</span>']}};
+  const code=$('#mcode'),out=$('#mout');let timer=0;
+  const show=k=>{const m=MODES[k];$$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));
+    code.innerHTML=base.map((ln,i)=>'<span class="ln">'+(i+1)+'</span>'+(m.edit&&m.edit[0]===i?'<span class="hl">'+L(esc(m.edit[1]))+'</span>':L(esc(ln)))).join('\n');
+    const hl=code.querySelector('.hl');if(hl)code.scrollTop=Math.max(0,hl.offsetTop-code.clientHeight/2);
+    clearTimeout(timer);out.innerHTML='';let i=0;const nx=()=>{if(i>=m.out.length)return;out.innerHTML+=(i?'\n':'')+m.out[i++];timer=setTimeout(nx,RM?0:140)};nx()};
+  $$('[data-m]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.m)));
+  show('ok');
+});
+
+/* ---------- SIGNLINE ---------- */
+safe('signline',()=>{
+  const OPEN=[[130,250],[96,230],[70,203],[54,176],[42,150],[100,160],[91,117],[86,89],[83,63],[130,152],[129,105],[128,74],[127,47],[156,159],[163,117],[166,90],[168,66],[178,173],[192,142],[200,121],[206,100]];
+  const FIST=[[130,250],[98,228],[78,202],[84,178],[104,170],[102,162],[100,128],[112,122],[118,140],[128,156],[128,120],[140,118],[144,140],[152,162],[156,128],[166,126],[166,146],[174,174],[182,146],[188,140],[186,158]];
+  const POINT=[[130,250],[98,228],[80,202],[90,180],[110,174],[104,160],[100,116],[98,86],[96,58],[130,156],[132,122],[142,118],[146,138],[154,164],[158,132],[166,128],[166,148],[174,176],[182,150],[188,144],[186,162]];
+  const POSES=[OPEN,POINT,FIST];
+  const E=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
+  const svg=$('#hand'),ns='http://www.w3.org/2000/svg';
+  const box=D.createElementNS(ns,'rect');Object.entries({x:26,y:26,width:208,height:240,fill:'none',stroke:'#ff6a2b','stroke-width':.8,'stroke-dasharray':'4 4'}).forEach(([k,v])=>box.setAttribute(k,v));svg.appendChild(box);
+  const lines=E.map(([a,b])=>{const l=D.createElementNS(ns,'line');l.setAttribute('stroke','#5f6570');l.setAttribute('stroke-width','1.4');svg.appendChild(l);return[l,a,b]});
+  const dots=OPEN.map((p,i)=>{const c=D.createElementNS(ns,'circle');c.setAttribute('r',i===0?5:3.6);c.setAttribute('fill',[4,8,12,16,20].includes(i)?'#ff6a2b':'#ecebe6');svg.appendChild(c);return c});
+  const win=$('#win');win.innerHTML=Array.from({length:30},()=>'<i></i>').join('');const ticks=[...win.children];
+  const conf=$('#conf'),gate=$('#gate');let on=false;vis(svg,v=>on=v);
+  const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+  const put=Q=>{lines.forEach(([l,a,b])=>{l.setAttribute('x1',Q[a][0]);l.setAttribute('y1',Q[a][1]);l.setAttribute('x2',Q[b][0]);l.setAttribute('y2',Q[b][1])});dots.forEach((c,i)=>{c.setAttribute('cx',Q[i][0]);c.setAttribute('cy',Q[i][1])})};
+  put(OPEN);
+  if(RM){ticks.forEach(t=>t.className='f');conf.style.width='88%';gate.innerHTML='<span class="ok">✓</span> caption ready · the signer reviews and edits before sending';return}
+  const HOLD=2600,MOVE=900,CYC=HOLD+MOVE;let lastF=-1,lastG='';
+  const loop=now=>{requestAnimationFrame(loop);if(!on)return;
+    const k=Math.floor(now/CYC)%3,ph=now%CYC,moving=ph>HOLD,u=moving?ease((ph-HOLD)/MOVE):0,A=POSES[k],B=POSES[(k+1)%3];
+    put(A.map((p,i)=>[lerp(p[0],B[i][0],u)+Math.sin(now/500+i)*1.1,lerp(p[1],B[i][1],u)+Math.cos(now/620+i)*1.1]));
+    const f=Math.min(29,Math.floor(ph/(HOLD/30)));
+    if(f!==lastF){lastF=f;ticks.forEach((t,i)=>t.className=moving?(i%3?'':'h'):i<=f?'f':'')}
+    const c=moving?18+Math.random()*30:clamp(30+f*2.4,0,92);conf.style.width=c+'%';conf.style.background=c>=72?'#86e3a8':'#ff6a2b';
+    const g=moving?'rej':c>=72?'ok':'wait';
+    if(g!==lastG){lastG=g;gate.innerHTML=g==='rej'?'<span class="acc">✕</span> low confidence · guess rejected, nothing captioned':g==='ok'?'<span class="ok">✓</span> caption ready · the signer reviews and edits before sending':'<span class="mute">…</span> filling the window'}};
+  requestAnimationFrame(loop);
+});
+
+/* ---------- SIGNLINE: try it (camera or photo -> Claude vision, confidence-gated) ---------- */
+safe('sltry',()=>{
+  const on=$('#slon'),shot=$('#slshot'),file=$('#slfile'),res=$('#slres'),conf=$('#slconf'),cap=$('#slcap'),keep=$('#slkeep'),line=$('#slline'),camEl=$('#slcam'),v=$('#slv'),off=$('#sloff'),cd=$('#slcd'),ctl=$('#slctl');
+  if(!on)return;
+  const GATE=.7;let sample=null,stream=null,busy=false,img=null;
+  const say=(html)=>{res.innerHTML=html};
+  const need=msg=>{ctl.querySelectorAll('button,label').forEach(b=>b.hidden=true);say('<span class="mute">'+esc(msg)+'</span>')};
+  if(!window.claude||!claude.use){need('The try-it runs inside claude.ai, where Claude can look at the photo. Open this page there to use it.');return}
+  ctl.querySelectorAll('button,label').forEach(b=>b.style.opacity=.4);
+  claude.use('sample').then(async s=>{
+    const lim=s&&await s.limits().catch(()=>null);
+    if(!s||!lim||!lim.images){need('Reading signs needs Claude to see an image, which this view does not allow. The animation above shows how SignLine works.');return}
+    sample=s;ctl.querySelectorAll('button,label').forEach(b=>b.style.opacity='')}).catch(()=>need('The try-it is not available in this view.'));
+  const stop=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}v.srcObject=null;camEl.classList.remove('on');on.textContent='turn on camera';shot.disabled=true;off.hidden=false};
+  on.addEventListener('click',async()=>{if(!sample)return;if(stream){stop();return}
+    try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960}},audio:false});
+      v.srcObject=stream;await v.play().catch(()=>{});if(img){img.remove();img=null}off.hidden=true;camEl.classList.add('on');on.textContent='turn off camera';shot.disabled=false}
+    catch(e){stream=null;say('<span class="mute">'+(e&&e.name==='NotFoundError'?'No camera was found. You can pick a photo instead.':'The camera is not available here, or it was not allowed. If you just allowed it, press the button again. You can also pick a photo.')+'</span>')}});
+  addEventListener('pagehide',stop);
+  const grab=()=>new Promise(ok=>{const c=D.createElement('canvas'),w=v.videoWidth||640,h=v.videoHeight||480;c.width=w;c.height=h;const x=c.getContext('2d');x.translate(w,0);x.scale(-1,1);x.drawImage(v,0,0,w,h);c.toBlob(b=>ok(b),'image/jpeg',.88)});
+  shot.addEventListener('click',()=>{if(busy||!stream)return;busy=true;shot.disabled=true;let n=3;cd.textContent=n;
+    const t=setInterval(async()=>{n--;if(n>0){cd.textContent=n;return}clearInterval(t);cd.textContent='';const b=await grab();read(b)},1000)});
+  file.addEventListener('change',()=>{const f=file.files&&file.files[0];file.value='';if(!f||busy||!sample)return;stop();if(img)img.remove();
+    img=D.createElement('img');img.alt='Your photo';img.src=URL.createObjectURL(f);camEl.appendChild(img);off.hidden=true;busy=true;read(f)});
+  const PROMPT=`You are the recognizer in a sign language captioning demo. Look at the one photo. Decide whether a hand clearly shows a static American Sign Language handshape, and which one.
+You may name: a fingerspelled letter A-Y except J (J and Z need motion), a number 0-10, or a common held sign such as I LOVE YOU or a thumbs-up GOOD.
+Be conservative. If no hand is visible, the hand is cut off or blurred, the shape is ambiguous, or it is just a relaxed hand, do not guess: give a low confidence.
+Reply with only JSON: {"hand_visible": true|false, "sign": "the letter, number or sign in capitals" or null, "kind": "letter"|"number"|"sign"|null, "confidence": number from 0 to 1, "handshape": "one short sentence describing the finger and thumb positions you see", "alternatives": ["up to two other readings"]}`;
+  async function read(blob){
+    say('<span class="mute">Looking at the frame…</span>');conf.style.width='0';
+    try{
+      const j=await sample.json(PROMPT,{images:[blob],cache:false});
+      const c=clamp(+j.confidence||0,0,1),sign=j.sign?String(j.sign).slice(0,24):'';
+      conf.style.width=(c*100)+'%';conf.style.background=c>=GATE?'var(--ok)':'var(--acc)';
+      const alts=Array.isArray(j.alternatives)?j.alternatives.slice(0,2).map(a=>String(a).slice(0,24)).filter(Boolean):[];
+      const desc=j.handshape?String(j.handshape).slice(0,220):'';
+      if(!j.hand_visible){say('<span class="acc">✕</span> No clear hand in the frame. Nothing captioned.'+(desc?'<div class="why">'+esc(desc)+'</div>':''));cap.value=''}
+      else if(c>=GATE&&sign){say('<div class="sg"></div><div class="why"></div>');res.querySelector('.sg').textContent=sign;res.querySelector('.why').textContent=desc+(alts.length?' Could also be: '+alts.join(', ')+'.':'');
+        cap.value=j.kind==='letter'?sign.toLowerCase():sign.toLowerCase();cap.focus()}
+      else{say('<span class="acc">✕</span> Confidence '+c.toFixed(2)+' is under the gate, so SignLine would caption nothing.<div class="why"></div>');res.querySelector('.why').textContent=(sign?'Best guess was '+sign+'. ':'')+desc;cap.value=''}
+    }catch(e){const code=e&&e.code;
+      if(code==='not_granted'||code==='sampling_disabled'||code==='images_unavailable'||code==='not_declared'){need('Claude was not allowed to look at images in this view, so the try-it is off. The animation above shows how SignLine works.')}
+      else say('<span class="mute">'+(code==='rate_limited'?'Too many tries for now. Give it a minute.':code==='image_rejected'?'That image could not be read. Try a JPEG or PNG.':code==='refused'?'Claude would not read that image. Try another.':'That did not work. Try again.')+'</span>')}
+    finally{busy=false;shot.disabled=!stream}
+  }
+  keep.addEventListener('click',()=>{const t=cap.value.trim();if(!t)return;const cur=line.textContent;
+    line.textContent=t.length===1&&/[a-z]$/i.test(cur)?cur+t:(cur?cur+' ':'')+t;cap.value=''});
+  cap.addEventListener('keydown',e=>{if(e.key==='Enter')keep.click()});
+  $('#slclr').addEventListener('click',()=>line.textContent='');
+});
+
+/* ---------- SPEAK UP: give a speech, get graded ---------- */
+safe('sutry',()=>{
+  const mo=$('#sumo'),tx=$('#sutx'),clk=$('#suclk'),wc=$('#suwc'),wpm=$('#suwpm'),mic=$('#sumic'),tim=$('#sutime'),prep=$('#suprep'),go=$('#sugo'),out=$('#sur'),part=$('#supart');
+  if(!mo)return;
+  const MOTIONS=['This House would ban homework in primary schools','This House believes social media has done more harm than good for teenagers','This House would make voting compulsory','This House would replace final exams with coursework','This House would ban private cars from city centres','This House would pay students for good grades','This House believes AI tutors should replace textbooks','This House would require a gap year before university','This House would make public transport free','This House believes school uniforms do more good than harm','This House would lower the voting age to 16','This House would ban advertising aimed at children'];
+  /* rubric: judged = level 0-4 from fixed descriptions; measured = formula on words and clock */
+  const RUB=[
+    {k:'claim',n:'Claim',g:'content',w:10,t:'judged',d:['no position','position unclear or contradicts the side','position stated','clear position tied to the motion\'s key terms','clear position plus a framing of what the debate is about']},
+    {k:'reasoning',n:'Reasoning',g:'content',w:15,t:'judged',d:['assertions only','one reason, not explained','reasons with a partial why','most arguments explain a mechanism (because, therefore)','every argument has a clear, plausible mechanism and consequence']},
+    {k:'evidence',n:'Evidence',g:'content',w:15,t:'judged',d:['none','vague generalities','one relevant example','several concrete, relevant examples or data','specific, well-chosen examples that prove the mechanisms']},
+    {k:'structure',n:'Structure',g:'strategy',w:10,t:'judged',d:['no order','a loose list','some signposting','intro, distinct signposted arguments, conclusion','a roadmap followed exactly, with a summary']},
+    {k:'weighing',n:'Rebuttal and weighing',g:'strategy',w:10,t:'judged',d:['ignores the other side','mentions the other side only','answers one opposing point','rebuts the strongest opposing point','rebuts it and explains why this side matters more']},
+    {k:'clarity',n:'Clarity',g:'style',w:10,t:'judged',d:['hard to follow','frequent rambling','understandable, some repetition','clear and concise','precise, vivid and economical']},
+    {k:'pace',n:'Pace',g:'style',w:10,t:'measured',f:'full marks at 130 to 170 words a minute, falling to zero at 70 or 230'},
+    {k:'fillers',n:'Filler words',g:'style',w:10,t:'measured',f:'full marks at 1 or fewer per 100 words (um, uh, er, you know, basically, literally, I mean, sort of, kind of), zero at 8'},
+    {k:'time',n:'Use of time',g:'style',w:10,t:'measured',f:'full marks for 60 to 120 seconds spoken (150 to 300 words if typed), falling to zero at 15 s or 180 s (40 or 450 words)'}];
+  $('#rubt').innerHTML=RUB.map(c=>`<tr><td>${esc(c.n)}<div class="grp">${c.g}</div></td><td class="w">${c.w}</td><td>${c.t==='judged'?c.d.map((s,i)=>`<b>${i}</b> ${esc(s)}`).join(' · '):esc(c.f)}</td></tr>`).join('');
+  let mi=Math.floor(Math.random()*MOTIONS.length),side='prop';
+  const showMo=()=>{mo.textContent=MOTIONS[mi]};showMo();
+  $('#sunew').addEventListener('click',()=>{mi=(mi+1+Math.floor(Math.random()*(MOTIONS.length-1)))%MOTIONS.length;showMo()});
+  $$('#sutry [data-side]').forEach(b=>b.addEventListener('click',()=>{side=b.dataset.side;$$('#sutry [data-side]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+  /* clock: counts speaking time; prep counts down */
+  let ms=0,t0=0,running=false,spoken=false,prepT=null;
+  const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  const words=()=>(tx.value.match(/[A-Za-z0-9'’]+/g)||[]).length;
+  const elapsed=()=>ms+(running?performance.now()-t0:0);
+  const tick=()=>{if(prepT)return;const s=elapsed()/1000,n=words();clk.textContent=fmt(s);wc.textContent=n;wpm.textContent=spoken&&s>8?Math.round(n/(s/60)):'–'};
+  setInterval(tick,250);tx.addEventListener('input',tick);
+  const startClock=()=>{if(running)return;if(prepT){clearInterval(prepT);prepT=null;prep.textContent='60 s prep'}running=true;t0=performance.now()};
+  const stopClock=()=>{if(!running)return;ms+=performance.now()-t0;running=false};
+  prep.addEventListener('click',()=>{if(prepT){clearInterval(prepT);prepT=null;prep.textContent='60 s prep';tick();return}let n=60;prep.textContent='skip prep';clk.textContent=fmt(n);
+    prepT=setInterval(()=>{n--;clk.textContent=fmt(Math.max(0,n));if(n<=0){clearInterval(prepT);prepT=null;prep.textContent='60 s prep';part.textContent='Prep is over. Start speaking.';tick()}},1000)});
+  tim.addEventListener('click',()=>{if(running){stopClock();tim.textContent='start timer (typing)'}else{startClock();tim.textContent='stop timer'}});
+  /* dictation */
+  let dict=null,listening=false;
+  if(window.claude&&claude.use)claude.use('dictation').then(d=>{if(!d)return;dict=d;mic.hidden=false;
+    d.onPartial(({text})=>{part.textContent=text});
+    d.onFinal(({text})=>{part.textContent='';if(!text)return;spoken=true;tx.value=(tx.value.trim()?tx.value.trim()+' ':'')+text.trim();tick()});
+    d.onState(({state})=>{listening=state==='listening';mic.textContent=listening?'stop speaking':'start speaking';mic.classList.toggle('go',!listening);if(listening){spoken=true;startClock()}else{stopClock();part.textContent=''}})}).catch(()=>{});
+  mic.addEventListener('click',()=>{if(!dict)return;if(listening){dict.stop().catch(()=>{});return}
+    dict.start().catch(e=>{const c=e&&e.code;part.textContent=c==='not_granted'?'The mic was not allowed. You can type your speech instead.':'The mic did not start. Try again, or type.';if(c==='not_granted')mic.hidden=true})});
+  $('#suclr').addEventListener('click',()=>{tx.value='';ms=0;running=false;spoken=false;tim.textContent='start timer (typing)';out.innerHTML='<div class="mute">result</div><p class="dim" style="margin:0">Cleared. Give it another go.</p>';tick()});
+  /* measured criteria */
+  const lin=(x,a0,a1,b1,b0)=>x<=a0||x>=b0?0:x<a1?(x-a0)/(a1-a0):x<=b1?1:(b0-x)/(b0-b1);
+  const measure=()=>{const n=words(),s=elapsed()/1000,low=' '+tx.value.toLowerCase().replace(/[^a-z' ]+/g,' ')+' ';
+    const fill=(low.match(/ (um+|uh+|er+|erm|ah+|you know|basically|literally|i mean|sort of|kind of) /g)||[]).length,per100=n?fill/n*100:0;
+    const timed=spoken||s>5,m={};
+    m.fillers=spoken?{v:1-clamp((per100-1)/7,0,1),note:fill+' filler'+(fill===1?'':'s')+' ('+per100.toFixed(1)+' per 100 words)'}:null;
+    m.pace=spoken&&s>8?{v:lin(n/(s/60),70,130,170,230),note:Math.round(n/(s/60))+' words a minute'}:null;
+    m.time=timed?{v:lin(s,15,60,120,180),note:fmt(s)+' on the clock'}:{v:lin(n,40,150,300,450),note:n+' words (typed, no clock)'};
+    return{m,n,s,fill}};
+  let sample=null;if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s}).catch(()=>{});
+  const prompt=(txt)=>`You are a strict, fair judge for impromptu debate practice. Rate the speech below on six criteria using ONLY the level descriptions given. The transcript may come from speech-to-text, so ignore punctuation and spelling.
+
+Motion: ${MOTIONS[mi]}
+Speaker's side: ${side==='prop'?'Proposition (for the motion)':'Opposition (against the motion)'}
+Transcript:
+"""
+${txt}
+"""
+
+Criteria, each scored 0 to 4:
+${RUB.filter(c=>c.t==='judged').map(c=>c.k+': '+c.d.map((s,i)=>i+' = '+s).join('; ')).join('\n')}
+
+For each criterion give the level, a short exact quote from the transcript that best shows why (or "" if none), and one sentence explaining the level.
+Then give exactly three tips for the next speech. Each tip is one sentence, specific to this speech, and says what to do differently.
+If the transcript is empty, off-topic, or not a speech, give level 0 everywhere and say so in the tips.
+Reply with only JSON: {"criteria":{"claim":{"level":0,"quote":"","why":""},"reasoning":{...},"evidence":{...},"structure":{...},"weighing":{...},"clarity":{...}},"tips":["","",""],"strongest":"one sentence on what worked best"}`;
+  go.addEventListener('click',async()=>{
+    stopClock();if(listening&&dict)await dict.stop().catch(()=>{});
+    const txt=tx.value.trim().slice(0,6000),{m,n,s}=measure();
+    if(n<25){out.innerHTML='<div class="mute">result</div><p class="dim" style="margin:0">Say a bit more first. A graded speech needs at least a few sentences.</p>';return}
+    go.disabled=true;out.innerHTML='<div class="mute">result</div><p class="dim" style="margin:0">Judging your speech against the rubric…</p>';
+    let j=null,err='';
+    if(sample){try{j=await sample.json(prompt(txt))}catch(e){const c=e&&e.code;err=c==='rate_limited'?'Too many gradings for now. Try again in a minute.':c==='not_granted'||c==='sampling_disabled'?'Claude was not allowed in this view, so only the measured criteria are scored.':'The content grading did not come back. Only the measured criteria are scored.'}}
+    else err='Content grading needs Claude, which this view does not have. Only the measured criteria are scored.';
+    go.disabled=false;render(j,m,txt,err)});
+  const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  function render(j,m,txt,err){
+    const crit=j&&j.criteria||{},rows=[];let got=0,max=0;
+    RUB.forEach(c=>{let pts=null,lvl='',why='',quote='';
+      if(c.t==='judged'){const x=crit[c.k];if(x&&x.level!=null){const L=clamp(Math.round(+x.level||0),0,4);pts=c.w*L/4;lvl='level '+L+' · '+c.d[L];why=String(x.why||'').slice(0,240);
+        const q=String(x.quote||'').slice(0,200);if(q&&norm(txt).includes(norm(q)))quote=q}}
+      else{const r=m[c.k];if(r){pts=c.w*r.v;lvl=r.note}}
+      if(pts!=null){got+=pts;max+=c.w}
+      rows.push({c,pts,lvl,why,quote})});
+    const judged=rows.some(x=>x.c.t==='judged'&&x.pts!=null),score=max?Math.round(got/max*100):0;
+    const tips=j&&Array.isArray(j.tips)?j.tips.slice(0,3).map(t=>String(t).slice(0,260)):[];
+    out.innerHTML=`<div class="mute">result</div><div class="sc2"><div class="score" id="sus">${judged?0:'–'}</div><div class="dim">${judged?'/ 100'+(max<100?'<br><span class="mute">scaled from '+Math.round(got*10)/10+' of '+max+' points that apply</span>':''):'no total without the content criteria'}</div></div>
+      <p class="dim" style="margin:0" id="susg"></p>
+      <div class="crit">${rows.map(r=>`<div><div class="h"><b>${esc(r.c.n)}</b><span>${r.pts==null?'<span class="mute">not scored</span>':(Math.round(r.pts*10)/10)+' / '+r.c.w}</span></div><div class="bar"><i data-w="${r.pts==null?0:r.pts/r.c.w*100}"></i></div><p class="q">${esc(r.lvl||(r.c.k==='pace'||r.c.k==='fillers'?(spoken?'needs a longer spoken speech':'measured only when you speak'):'needs Claude'))}${r.why?' · '+esc(r.why):''}${r.quote?'<br><em>“'+esc(r.quote)+'”</em>':''}</p></div>`).join('')}</div>
+      ${tips.length?'<div><div class="mute" style="margin-bottom:8px">for your next speech</div><ol class="tips">'+tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></div>':''}
+      ${err?'<p class="note">'+esc(err)+'</p>':'<p class="note">Quotes are checked against your transcript and dropped if they are not in it. The same transcript graded again within five minutes gets the same answer.</p>'}`;
+    if(j&&j.strongest)$('#susg').textContent='What worked: '+String(j.strongest).slice(0,240);
+    requestAnimationFrame(()=>out.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'));
+    const el=$('#sus');if(!judged)return;if(RM){el.textContent=score;return}let t0=null;const st=t=>{t0??=t;const u=clamp((t-t0)/900,0,1);el.textContent=Math.round(score*(1-(1-u)**3));if(u<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+});
+
+/* ---------- ONPAPER ---------- */
+safe('onpaper',()=>{
+  const cv=$('#graph'),cx=cv.getContext('2d'),st=sizeCanvas(cv);let on=false;vis(cv,v=>on=v);
+  const N=34,nodes=Array.from({length:N},(_,i)=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0006,vy:(Math.random()-.5)*.0006,r:i===0?6:2+Math.random()*2.5}));
+  const edges=[];for(let i=1;i<N;i++){edges.push([i,Math.floor(Math.random()*i)]);if(Math.random()<.35)edges.push([i,Math.floor(Math.random()*N)])}
+  let trail=[],tStart=0;
+  const newTrail=now=>{trail=[0];let c=0;for(let s=0;s<5;s++){const nb=edges.filter(e=>e[0]===c||e[1]===c).map(e=>e[0]===c?e[1]:e[0]).filter(x=>!trail.includes(x));if(!nb.length)break;c=nb[Math.floor(Math.random()*nb.length)];trail.push(c)}tStart=now};
+  newTrail(0);
+  const loop=now=>{requestAnimationFrame(loop);if(!on||!st.W)return;const W=st.W,H=st.H;
+    if(now-tStart>4200)newTrail(now);
+    if(!RM)nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<.05||n.x>.95)n.vx*=-1;if(n.y<.06||n.y>.94)n.vy*=-1});
+    cx.setTransform(st.DPR,0,0,st.DPR,0,0);cx.clearRect(0,0,W,H);const P=n=>[n.x*W,n.y*H];
+    cx.strokeStyle='rgba(95,101,112,.35)';cx.lineWidth=1;cx.beginPath();edges.forEach(([a,b])=>{const A=P(nodes[a]),B=P(nodes[b]);cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1])});cx.stroke();
+    const k=RM?trail.length:Math.min(trail.length,1+Math.floor((now-tStart)/600));
+    cx.strokeStyle='#ff6a2b';cx.lineWidth=2;cx.beginPath();for(let i=0;i<k;i++){const [x,y]=P(nodes[trail[i]]);i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
+    nodes.forEach((n,i)=>{const [x,y]=P(n),hit=trail.slice(0,k).includes(i);cx.fillStyle=hit?'#ff6a2b':'#9aa0a9';cx.beginPath();cx.arc(x,y,hit?n.r+1.5:n.r,0,TAU);cx.fill()});
+    cx.fillStyle='#5f6570';cx.font='12px JetBrains Mono';cx.fillText('citation trail',14,22)};
+  requestAnimationFrame(loop);
+  const CMDS=[
+    ['ls -lh onpaper',[['o','5.6M  onpaper'],['m','# one self-contained binary, MCP server included']]],
+    ['onpaper sources',[['o','crossref · datacite · openalex · semantic-scholar'],['o','europe-pmc · unpaywall · core'],['m','+ patent and standards registries']]],
+    ['onpaper find --full-text',[['o','finds the paper, pulls its full text, files it locally'],['o','pinned to: source · retrieval time · page'],['g','rejects the wrong document ✓']]],
+    ['onpaper check',[['o','retractions ......... checked'],['o','preprint vs published  checked'],['g','checked ✓']]],
+    ['onpaper trail',[['o','following citation trail →'],['m','(see the graph)']]],
+    ['onpaper standards',[['o','ISO · ASME · IEC · DIN · …'],['o','status read straight from each body\'s catalogue']]],
+    ['onpaper serve --mcp',[['g','running as an MCP server for AI agents ✓']]]];
+  const out=$('#out'),cmds=$('#cmds');
+  cmds.innerHTML=CMDS.map((c,i)=>`<button class="chip" type="button" data-c="${i}">${esc(c[0])}</button>`).join('');
+  let busy=false;const add=h=>{const p=D.createElement('p');p.innerHTML=h;out.appendChild(p);out.scrollTop=out.scrollHeight;return p};
+  cmds.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||busy)return;busy=true;const [cmd,lines]=CMDS[+b.dataset.c];
+    if(cmd==='onpaper trail')newTrail(performance.now());
+    const p=add('<span class="acc">$</span> ');let k=0;
+    const type=()=>{p.innerHTML='<span class="acc">$</span> '+esc(cmd.slice(0,k))+'<span class="cur"></span>';if(k++<cmd.length&&!RM)setTimeout(type,28);else{p.innerHTML='<span class="acc">$</span> '+esc(cmd);
+      lines.forEach(([c,t],i)=>setTimeout(()=>{add(`<span class="${c==='o'?'dim':c==='g'?'ok':'mute'}">${esc(t)}</span>`);if(i===lines.length-1)busy=false},RM?0:180*(i+1)))}};
+    type()});
+});
+
+/* ---------- XVANT + BenchCAD ---------- */
+safe('minor',()=>{
+  const ns='http://www.w3.org/2000/svg',el=(p,t,a)=>{const e=D.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+  const xv=$('#xv'),names=['codex','claude-code','opencode'],bars=[];
+  names.forEach((n,i)=>{const y=46+i*62;el(xv,'text',{x:20,y:y-10,fill:'#9aa0a9','font-size':12,'font-family':'JetBrains Mono'}).textContent=n+'  · worktree/'+(i+1);
+    el(xv,'rect',{x:20,y,width:360,height:14,fill:'#16191e',stroke:'#22262d'});bars.push({b:el(xv,'rect',{x:20,y,width:0,height:14,fill:'#9aa0a9'}),t:el(xv,'text',{x:380,y:y-10,fill:'#5f6570','font-size':11,'text-anchor':'end','font-family':'JetBrains Mono'}),v:Math.random()*.3,s:.0012+i*.0004,crash:0})});
+  let on=false;vis(xv,v=>on=v);
+  const loop=()=>{requestAnimationFrame(loop);if(!on)return;
+    bars.forEach((B,i)=>{if(B.crash>0){B.crash--;B.b.setAttribute('fill','#ff4d4d');B.t.textContent='crashed → resuming'}
+      else{if(!RM)B.v+=B.s;B.b.setAttribute('fill',i===1?'#ff6a2b':'#9aa0a9');B.t.textContent=B.v>=1?'done ✓':Math.round(B.v*100)+'%';
+        if(i===2&&B.v>.55&&B.v<.55+B.s*1.5)B.crash=70;if(B.v>1.35)B.v=0}
+      B.b.setAttribute('width',360*clamp(B.v,0,1))})};
+  if(RM)bars.forEach(B=>B.v=1);requestAnimationFrame(loop);
+});
+
+/* ---------- BENCHCAD ---------- */
+safe('bctasks',()=>{
+  const TK=[['Part from a drawing','a 2D engineering drawing','one CadQuery part',.84,6],['Assembly, parts supplied','the parts and a target view','the placed assembly',.72,11],['Parts and assembly','drawings of every part','each part, then the assembly',.69,18],
+    ['Part from renders','four rendered views','the part, reverse engineered',.59,28],['Assembly from renders','rendered views of an assembly','every part, placed',.50,25],['Circuit board (ECAD)','six renders of an assembled board','its wiring graph',.46,12]];
+  const g=$('#bctasks');if(!g)return;
+  g.innerHTML=TK.map(t=>`<div><h4>${esc(t[0])}</h4><div class="io"><b>in</b> ${esc(t[1])}<br><b>out</b> ${esc(t[2])}</div><div class="bs"><i><u data-v="${t[3]}"></u></i><b>${t[3].toFixed(2)}</b></div><div class="mute">${t[4]} cases</div></div>`).join('');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.querySelectorAll('u').forEach(u=>u.style.width=(+u.dataset.v*100)+'%')}),{threshold:.25});io.observe(g);
+});
+safe('bcchuck',()=>{
+  const cv=$('#bcc'),wrapV=cv&&cv.parentElement,chk=$('#bcchk'),note=$('#bcn');if(!cv)return;
+  /* illustrative three-jaw chuck, mm. Jaw = stepped block: base 40 long x 20 high, step 20 long x 12 high, 24 wide */
+  const JAW=[[0,40,0,20],[20,40,20,32]],WJ=24,RIN=18,OFF=22;
+  const vol=bs=>bs.reduce((s,b)=>s+(b[1]-b[0])*(b[3]-b[2]),0);
+  const inter=(A,dx)=>A.reduce((s,a)=>s+JAW.reduce((t,b)=>t+Math.max(0,Math.min(a[1]+dx,b[1])-Math.max(a[0]+dx,b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[2],b[2])),0),0);
+  const ov=inter(JAW,OFF)/vol(JAW);
+  const ROWS={ref:[['body, scroll and slots','reference','dim'],['3 jaws','reference','dim']],
+    ans:[['body shape','matches','ok'],['jaw shape and topology','matches ✓','ok'],['jaw position','22 mm too far out ✕','bad'],['jaw overlap with reference',(ov*100).toFixed(1)+'%','bad']],
+    both:[['body shape','matches','ok'],['jaw shape and topology','matches ✓','ok'],['jaw position','22 mm too far out ✕','bad'],['jaw overlap with reference',(ov*100).toFixed(1)+'%','bad']]};
+  const NOTE={ref:'The reference: three stepped jaws seated on the scroll, closed in on the work.',ans:'The model built every part right, then placed the jaws 22 mm out along their slots. Per-part checks pass; the assembly is wrong.',both:'Green is the reference, orange is the model\'s answer. Shape scores can\'t see this. Placement scoring can, and that\'s the scoring I\'m building.'};
+  let mode='both';
+  const paint=()=>{chk.innerHTML=ROWS[mode].map(r=>`<div><span class="dim">${esc(r[0])}</span><span class="${r[2]}">${esc(r[1])}</span></div>`).join('');note.textContent=NOTE[mode];$$('#bcv [data-b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===mode))};
+  paint();
+  const flat=()=>{ /* 2D top view when WebGL is unavailable */
+    const k=2,cx=180,cy=180;let h=`<svg viewBox="0 0 360 360" style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="Top view of the chuck"><circle cx="${cx}" cy="${cy}" r="${80*k}" fill="#1a1d23" stroke="#5f6570"/><circle cx="${cx}" cy="${cy}" r="${14*k}" fill="#0b0c0e"/>`;
+    const jaw=(a,dx,cls)=>{const c=Math.cos(a),s_=Math.sin(a);return `<g transform="translate(${cx} ${cy}) rotate(${-a*180/Math.PI})" class="${cls}"><rect x="${(RIN+dx)*k}" y="${-WJ/2*k}" width="${40*k}" height="${WJ*k}"/><rect x="${(RIN+dx+20)*k}" y="${-WJ/2*k}" width="${20*k}" height="${WJ*k}"/></g>`};
+    for(let i=0;i<3;i++){const a=i*TAU/3;h+=`<g transform="translate(${cx} ${cy}) rotate(${-a*180/Math.PI})"><rect x="${16*k}" y="${-WJ*.55*k}" width="${64*k}" height="${WJ*1.1*k}" fill="#101216"/></g>`;h+=jaw(a,0,'jr')+jaw(a,OFF,'ja')}
+    wrapV.innerHTML=h+'</svg><style>.jr rect{fill:rgba(134,227,168,.18);stroke:#86e3a8}.ja rect{fill:rgba(255,106,43,.75);stroke:#ff6a2b}</style>';
+    const show=()=>{wrapV.querySelectorAll('.jr').forEach(g=>g.style.display=mode==='ans'?'none':'');wrapV.querySelectorAll('.ja').forEach(g=>g.style.display=mode==='ref'?'none':'')};show();
+    $('#bcv').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){mode=b.dataset.b;paint();show()}})};
+  const T=window.THREE;if(!T){flat();return}
+  let r;try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});if(!r.getContext())throw 0}catch(e){flat();return}
+  r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=T.sRGBEncoding;
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,50);
+  sc.add(new T.HemisphereLight(0xdfe6ef,0x0b0c0e,.8));const dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(2,5,3);sc.add(dl);const rl=new T.DirectionalLight(0xff8a50,.4);rl.position.set(-3,1,-2);sc.add(rl);
+  const S=1/40,g=new T.Group();sc.add(g);
+  const steel=new T.MeshStandardMaterial({color:0x8b929c,metalness:.85,roughness:.32}),dark=new T.MeshStandardMaterial({color:0x2a2e35,metalness:.6,roughness:.5});
+  const body=new T.Mesh(new T.CylinderGeometry(80*S,80*S,60*S,96),steel);body.position.y=-30*S;g.add(body);
+  const lip=new T.Mesh(new T.CylinderGeometry(82*S,82*S,6*S,96),dark);lip.position.y=-57*S;g.add(lip);
+  const bore=new T.Mesh(new T.CylinderGeometry(14*S,14*S,61*S,40),new T.MeshStandardMaterial({color:0x0b0c0e,roughness:1}));bore.position.y=-30*S;g.add(bore);
+  const sp=[];for(let t=0;t<TAU*5;t+=.05){const rr=(16+t*2.1)*S;if(rr>78*S)break;sp.push(new T.Vector3(rr*Math.cos(t),.002,rr*Math.sin(t)))}
+  g.add(new T.Line(new T.BufferGeometry().setFromPoints(sp),new T.LineBasicMaterial({color:0x5f6570})));
+  for(let k=0;k<3;k++){const a=k*TAU/3,sl=new T.Mesh(new T.BoxGeometry(64*S,4*S,WJ*1.1*S),dark);sl.position.set(Math.cos(a)*48*S,0,-Math.sin(a)*48*S);sl.rotation.y=a;g.add(sl);
+    const ph=new T.Mesh(new T.CylinderGeometry(6*S,6*S,8*S,24),dark);ph.rotation.z=Math.PI/2;ph.position.set(Math.cos(a+TAU/6)*80*S,-30*S,-Math.sin(a+TAU/6)*80*S);ph.rotation.y=a+TAU/6;g.add(ph)}
+  const mkJaws=(dx,mat,edgeC)=>{const set=new T.Group();for(let k=0;k<3;k++){const a=k*TAU/3,jg=new T.Group();jg.rotation.y=a;
+      JAW.forEach(b=>{const geo=new T.BoxGeometry((b[1]-b[0])*S,(b[3]-b[2])*S,WJ*S),m=new T.Mesh(geo,mat);m.position.set((RIN+dx+(b[0]+b[1])/2)*S,(b[2]+b[3])/2*S,0);
+        if(edgeC!=null)m.add(new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:edgeC,transparent:true,opacity:.9})));jg.add(m)});
+      for(let s=0;s<3;s++){const tg=new T.Mesh(new T.BoxGeometry(1.2*S,1.2*S,WJ*S),mat);tg.position.set((RIN+dx+.8)*S,(3+s*5)*S,0);jg.add(tg)}
+      set.add(jg)}g.add(set);return set};
+  const refGhost=mkJaws(0,new T.MeshBasicMaterial({color:0x86e3a8,transparent:true,opacity:.22,depthWrite:false}),0x86e3a8);
+  const refSolid=mkJaws(0,steel,null);
+  const ans=mkJaws(OFF,new T.MeshStandardMaterial({color:0xff6a2b,metalness:.5,roughness:.4}),null);
+  const dim=new T.Group();g.add(dim);const dm=new T.LineBasicMaterial({color:0xecebe6});
+  dim.add(new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(RIN*S,36*S,0),new T.Vector3((RIN+OFF)*S,36*S,0)]),dm));
+  [RIN,RIN+OFF].forEach(x=>dim.add(new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(x*S,32*S,0),new T.Vector3(x*S,40*S,0)]),dm)));
+  const lab=D.createElement('div');lab.className='lb w';lab.innerHTML='<i></i><span>+22 mm</span>';lab.style.pointerEvents='none';wrapV.appendChild(lab);
+  const apply=()=>{refGhost.visible=mode==='both';refSolid.visible=mode==='ref';ans.visible=mode!=='ref';dim.visible=mode!=='ref';lab.style.visibility=mode==='ref'?'hidden':'visible';paint();dirty=true};
+  $('#bcv').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){mode=b.dataset.b;apply()}});
+  let yaw=.6,pitch=.75,ty=[.6,.75],drag=null,auto=true,idle=0,W=0,H=0,dirty=true,on=false,last=0;
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:ty[0],b:ty[1]};auto=false;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;ty[0]=drag.a-(e.clientX-drag.x)*.008;ty[1]=clamp(drag.b+(e.clientY-drag.y)*.006,.1,1.45);dirty=true});
+  const up=()=>{if(drag){drag=null;idle=performance.now()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  new ResizeObserver(()=>{W=wrapV.clientWidth;H=wrapV.clientHeight;r.setSize(W,H,false);cam.aspect=W/Math.max(1,H);cam.updateProjectionMatrix();dirty=true}).observe(wrapV);
+  vis(wrapV,v=>{on=v;dirty=true});apply();
+  const tgt=new T.Vector3(0,-.35,0),tmp=new T.Vector3();
+  const frame=now=>{requestAnimationFrame(frame);if(!on||!W)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    if(!auto&&!drag&&idle&&now-idle>4000)auto=true;if(auto&&!RM){ty[0]+=dt*.18;dirty=true}
+    const e=RM?1:Math.min(1,dt*6);yaw+=(ty[0]-yaw)*e;pitch+=(ty[1]-pitch)*e;if(Math.abs(ty[0]-yaw)+Math.abs(ty[1]-pitch)>1e-4)dirty=true;
+    if(!dirty)return;dirty=false;const d=9.6;cam.position.set(d*Math.cos(pitch)*Math.sin(yaw),tgt.y+d*Math.sin(pitch),d*Math.cos(pitch)*Math.cos(yaw));cam.lookAt(tgt);r.render(sc,cam);
+    tmp.set((RIN+OFF/2)*S,40*S,0).project(cam);lab.style.transform=`translate(${((tmp.x+1)/2*W).toFixed(1)}px,${((1-tmp.y)/2*H).toFixed(1)}px)`};
+  requestAnimationFrame(frame);
+});
+
+/* ---------- count-up ---------- */
+safe('count',()=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||RM)return;io.unobserve(e.target);
+    e.target.querySelectorAll('dt,.v,.delta').forEach(dt=>{const txt=dt.textContent,m=txt.match(/^([~+]?)([\d,]+)(.*)$/);if(!m||/^[a-z]/i.test(m[3]))return;
+      const dec=m[3].match(/^\.(\d+)/),end=parseFloat(m[2].replace(/,/g,'')+(dec?'.'+dec[1]:'')),rest=dec?m[3].slice(dec[0].length):m[3],dp=dec?dec[1].length:0;
+      const fmt=n=>m[1]+(m[2].includes(',')?Math.round(n).toLocaleString('en-US'):n.toFixed(dp))+rest;let t0=null;
+      const step=t=>{t0??=t;const u=clamp((t-t0)/1100,0,1);dt.textContent=fmt(end*(1-(1-u)**3));if(u<1)requestAnimationFrame(step);else dt.textContent=txt};requestAnimationFrame(step)})}),{threshold:.4});
+  $$('.facts,.strip,.vs').forEach(f=>io.observe(f));
+});
+
+/* ---------- command palette ---------- */
+safe('palette',()=>{
+  const CMDS=[['cd ~','top of the page','#hero'],['open mirum','text-to-CAD and checked design','#mirum'],['run regen configurator','thrust chamber rules','#mirum'],['open mirum-kernel','EV platform and benchmarks','#kernel'],['open mel','engineering language','#mel'],['mel docs','the full MEL documentation','mel/'],['open signline','winner · Girls Hoo Hack','#signline'],['try signline','read a sign from your camera','#signline'],['open speak-up','1st · HackNC','#speakup'],['grade a speech','give a speech, get a score','#speakup'],['open onpaper','research CLI','#onpaper'],['open xvant','agent harness','#more'],['open benchcad','AI for hardware benchmark','#benchcad'],['contact','get in touch','#contact'],['github','github.com/azrkiel','https://github.com/azrkiel'],['devpost','devpost.com/azrkiel','https://devpost.com/azrkiel']];
+  const pal=$('#pal'),q=$('#q'),pl=$('#pl');let sel=0,list=CMDS,last=null;
+  const paint=()=>{const s=q.value.trim().toLowerCase();list=CMDS.filter(c=>!s||(c[0]+' '+c[1]).toLowerCase().includes(s));if(sel>=list.length)sel=0;
+    pl.innerHTML=list.length?list.map((c,i)=>`<li role="option" data-i="${i}" class="${i===sel?'sel':''}" aria-selected="${i===sel}"><span>${esc(c[0])}</span><small>${esc(c[1])}</small></li>`).join(''):'<li><span>command not found</span></li>'};
+  const open=()=>{last=D.activeElement;pal.hidden=false;q.value='';sel=0;paint();q.focus()};
+  const close=()=>{pal.hidden=true;if(last&&last.focus)last.focus()};
+  const go=c=>{if(!c)return;close();const t=c[2];if(t.startsWith('#'))$(t).scrollIntoView({behavior:RM?'auto':'smooth'});else if(!/^https?:/.test(t))location.href=t;else{const a=D.createElement('a');a.href=t;a.target='_blank';a.rel='noopener';a.click()}};
+  $$('[data-k]').forEach(b=>b.addEventListener('click',open));
+  addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.hidden?open():close();return}
+    if(pal.hidden){if(e.key==='/'&&!/input|textarea/i.test(D.activeElement.tagName)){e.preventDefault();open()}return}
+    if(e.key==='Escape')close();else if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%Math.max(1,list.length);paint()}
+    else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+list.length)%Math.max(1,list.length);paint()}else if(e.key==='Enter'){e.preventDefault();go(list[sel])}});
+  q.addEventListener('input',()=>{sel=0;paint()});
+  pl.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)go(list[+li.dataset.i])});
+  pal.addEventListener('click',e=>{if(e.target===pal)close()});
+});
+}
+</script>
 </body>
 </html>

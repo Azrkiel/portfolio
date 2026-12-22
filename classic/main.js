@@ -1045,7 +1045,7 @@
     wins: () =>
       print("🏆 SignLine — Best Live Demo, Girls Hoo Hack (Oct 2026)\n🏆 Speak Up — 1st Place Beginner Track, HackNC (Oct 2026)\n⏳ Intent — Nebius × NVIDIA Global AI Hackathon (results pending)\n⏳ Venn — Devpost Build With AI: Basics (results pending)\n⏳ Benchwarmers — Build, Ship, Shape: Amazon Developer Hackathon (results pending)"),
     resume: () => {
-      window.open("assets/Kevin-Jiang-Resume.pdf", "_blank", "noopener");
+      window.open("../assets/Kevin-Jiang-Resume.pdf", "_blank", "noopener");
       print("opening resume…");
     },
     contact: () =>

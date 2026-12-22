@@ -24,7 +24,10 @@ function createPortfolioServer({ dbPath = resolve(__dirname, "data/flights.sqlit
   const traffic = new Map();
   const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml",
     ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".pdf": "application/pdf", ".txt": "text/plain" };
-  const publicFiles = new Set(["/index.html", "/styles.css", "/main.js", "/glider-model.js"]);
+  const publicFiles = new Set(["/index.html", "/glider-model.js", "/mel/index.html",
+    "/classic/index.html", "/classic/styles.css", "/classic/main.js"]);
+  const pageAliases = { "/": "/index.html", "/mel": "/mel/index.html", "/mel/": "/mel/index.html",
+    "/classic": "/classic/index.html", "/classic/": "/classic/index.html" };
   const assetsRoot = resolve(__dirname, "assets") + sep;
 
   function json(res, status, body, extra = {}) {
@@ -103,7 +106,10 @@ function createPortfolioServer({ dbPath = resolve(__dirname, "data/flights.sqlit
       }
       if (path.startsWith("/api/")) return json(res, 404, { error: "Unknown route." });
       if (!["GET", "HEAD"].includes(req.method)) return json(res, 405, { error: "Use GET." }, { Allow: "GET, HEAD" });
-      if (path === "/") path = "/index.html";
+      if (path === "/mel" || path === "/classic") {
+        res.writeHead(301, { Location: path + "/" }); return res.end();
+      }
+      if (Object.hasOwn(pageAliases, path)) path = pageAliases[path];
       let file;
       if (publicFiles.has(path)) file = resolve(__dirname, path.slice(1));
       else if (path.startsWith("/assets/")) {
