@@ -3,10 +3,12 @@
 A dark, terminal-style portfolio, one project per chapter, each with a live demo:
 
 - **Hero:** a 3D cutaway of Mirum's reference regeneratively cooled thrust chamber (three.js).
-- **Mirum:** a thrust-chamber configurator using Mirum's real design rules, and a solver-graded beam.
-- **Mirum Kernel:** a 3D model of the EV platform (battery pack, drive, cooling loop, electronics bay, wheels)
-  placed from the kernel's vehicle fixture, with the configurations the kernel checked.
-- **MEL:** a mounting plate compiled by MEL's real compiler, plus full documentation at `/mel/`.
+- **Mirum:** a replay of the Mirum terminal app with its real output, the 2D drawings it makes, a thrust-chamber
+  configurator using Mirum's real design rules, and a solver-graded beam.
+- **Morpheus** (Mirum's kernel): a 3D model of the EV platform (battery pack, drive, cooling loop, electronics bay,
+  wheels) placed from the kernel's vehicle fixture, with the configurations the kernel checked.
+- **Reverie** (the design language, called MEL until Dec 24, 2026): a mounting plate compiled by its real compiler,
+  plus full documentation at `/reverie/`. The old `/mel/` address redirects there.
 - **SignLine, Speak Up, OnPaper, BenchCAD, XVANT** and contact. Press `Ctrl K` or `/` to jump anywhere.
 
 The previous "Messenger Between Atoms & Agents" site, with its glider flight lab and leaderboard, is kept at
@@ -80,5 +82,5 @@ Geometry attribution and the Mirum MIT notice are in `assets/MIRUM-LICENSE.txt`.
 
 ## Editing content
 
-The main page is the single file `index.html`. The MEL docs are `mel/index.html`. The previous site lives in
+The main page is the single file `index.html`. The Reverie docs are `reverie/index.html`. The previous site lives in
 `classic/` (its console answers are in `classic/main.js`). The resume is served from `assets/Kevin-Jiang-Resume.pdf`.

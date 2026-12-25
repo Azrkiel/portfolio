@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MEL documentation</title>
+<title>Reverie documentation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ footer{border-top:1px solid var(--line);padding:24px;color:var(--mute);font:13px
 </head>
 <body>
 <header>
-  <a class="mark" href="#top">mel<i>_</i>docs</a>
+  <a class="mark" href="#top">reverie<i>_</i>docs</a>
   <nav><a href="../">portfolio</a><a href="#quickstart">quickstart</a><a href="#python" class="hide">python api</a><a href="#errors" class="hide">errors</a><a href="https://github.com/Azrkiel/Mirum">github ↗</a></nav>
 </header>
 <div class="wrap">
@@ -84,19 +84,20 @@ footer{border-top:1px solid var(--line);padding:24px;color:var(--mute);font:13px
   <a href="#versions">Versions and specs</a>
 </aside>
 <main id="top">
-  <h1>MEL, the Mirum <em>Engineering</em> Language</h1>
-  <p class="lede">MEL describes mechanical parts and assemblies as small, checked programs. Every file is finite, pure and unit-safe, and compiles to an intermediate form that Mirum builds on OpenCASCADE and checks against your requirements.</p>
+  <h1>Reverie, Mirum's <em>design</em> language</h1>
+  <p class="lede">Reverie describes mechanical parts and assemblies as small, checked programs. Every file is finite, pure and unit-safe, and compiles to an intermediate form that Mirum builds on OpenCASCADE and checks against your requirements.</p>
   <div class="cards">
     <a href="#quickstart"><b>Write your first part</b><span>A mounting plate in about 70 lines, checked by the real compiler.</span></a>
-    <a href="#python"><b>Use it from Python</b><span>Compile, check and format MEL from the reference implementation.</span></a>
+    <a href="#python"><b>Use it from Python</b><span>Compile, check and format Reverie from the reference implementation.</span></a>
   </div>
-  <div class="note">This page covers MEL 0.2 to 0.5 as written in the Mirum repository's specifications. Every example below was compiled with Mirum's own compiler. Where a feature is specified but not yet implemented, it is marked <span class="tag pr">specified</span>.</div>
+  <div class="note"><b>New name.</b> Reverie was called MEL, the Mirum Engineering Language, until Dec 24, 2026. Design files didn't change: they still end in <code>.mir</code> and open with <code>language mirum "0.x";</code>. Error codes keep the <code>MEL-</code> prefix, and compiler ids such as <code>mirum_mel_compiler_v0_2</code> keep their old names, because saved records match on them.</div>
+  <div class="note">This page covers Reverie 0.2 to 0.5 as written in the Mirum repository's specifications. Every example below was compiled with Mirum's own compiler. Where a feature is specified but not yet implemented, it is marked <span class="tag pr">specified</span>.</div>
 
   <h2 id="quickstart">Quickstart</h2>
   <p>This file describes a 100 × 80 × 4 mm aluminium mounting plate with rounded corners and four Ø4 mm holes on a 76 × 56 mm pitch. The <code>require</code> block says how big and how heavy it may be.</p>
   <div class="pre"><pre data-mir>language mirum &quot;0.2&quot;;
 design module_mount_plate {
-  // Mounting plate for the kernel&#x27;s 100 x 80 mm electronics module.
+  // Mounting plate for a 100 x 80 mm electronics module.
   require {
     envelope = [100 mm, 80 mm, 4 mm];
     mass_max = 0.1 kg;
@@ -174,7 +175,7 @@ result.checks             # ('compile', 'supports')
 result.kernel_calls       # 0</pre></div>
 
   <h2 id="rules">The four rules</h2>
-  <p>Every version of MEL keeps these four rules. A later version may only add features inside them.</p>
+  <p>Every version of Reverie keeps these four rules. A later version may only add features inside them.</p>
   <table><thead><tr><th>Rule</th><th>What it means for you</th></tr></thead><tbody>
     <tr><td>Termination</td><td>No recursion, <code>while</code>, <code>for</code>, <code>map</code> or <code>reduce</code>. A name is defined above its first use, so a file compiles in one pass.</td></tr>
     <tr><td>Purity</td><td>No I/O, clock, randomness, environment or imports of code. Text never turns into a reference.</td></tr>
@@ -316,13 +317,13 @@ assembly bolt_field {
   <h2 id="errors">Error codes</h2>
   <p>Compilation stops at the first error. Every diagnostic has a code, a category, a message, a hint and a span with line and column.</p>
   <div class="scroll"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody id="codes"></tbody></table></div>
-  <p>Later versions add codes for their own features (contracts, imports, face kinds and assemblies); each version's spec lists them.</p>
+  <p>C codes are mistakes in the design, R codes are limits on its size, and X codes come from the build. The list is the compiler's own, as on Mirum's main. Codes keep the <code>MEL-</code> prefix from before the rename.</p>
 
   <h2 id="python">Python API</h2>
   <p>The reference implementation is the Python package under <code>backend/engineering</code> in the Mirum repository. Run from <code>backend/</code>.</p>
   <h3>Compile a construction design</h3>
   <div class="pre"><pre>from engineering.language.semantic import compile_construction
-from engineering.language.diagnostics import MelError
+from engineering.language.diagnostics import ReverieError
 
 try:
     c = compile_construction(source_bytes)        # 0.2 to 0.5 files
@@ -330,7 +331,7 @@ try:
     c.work_units         # e.g. 8248
     c.ir_sha256          # content hash of the IR
     c.fixed_requirements_sha256
-except MelError as e:
+except ReverieError as e:     # MelError, its old name, still works
     d = e.diagnostic     # code, category, message, hint, span, field
     print(e)             # 'MEL-C010 at 22:16: distance needs a length unit; ...'</pre></div>
   <h3>Run every compile-time check, no kernel</h3>
@@ -361,10 +362,10 @@ report = migrate_v0_2_to_v0_3(source_text)       # rewrites the header; reports 
   <p>Older files keep compiling byte for byte under their own version: a 0.2 file is never reinterpreted by a newer front end.</p>
 </main>
 </div>
-<footer>MEL is part of <a href="https://github.com/Azrkiel/Mirum">Mirum</a> by Kevin Jiang · examples compiled with mirum_mel_compiler v0.2 to v0.4</footer>
+<footer>Reverie is part of <a href="https://github.com/Azrkiel/Mirum">Mirum</a> by Kevin Jiang · examples compiled on Mirum's main, Dec 25, 2026, by mirum_mel_compiler v0.2 to v0.4</footer>
 <script>
 {
-const CODES=[['MEL-C001','Capability items and construction items in one design'],['MEL-C002','Unknown step kind'],['MEL-C003','Unknown field for this step kind'],['MEL-C004','Missing required field (no defaults)'],['MEL-C005','Duplicate field or duplicate name'],['MEL-C006','Undefined name, or a name used above its definition'],['MEL-C007','Reference to the wrong kind of thing'],['MEL-C008','Unknown selector for this step'],['MEL-C009','Wrong kind of value'],['MEL-C010','Wrong dimension, including a bare number where a unit is needed'],['MEL-C011','Unknown unit'],['MEL-C012','Value out of range'],['MEL-C013','Invalid choice for a text field'],['MEL-C014','Sketch under-constrained'],['MEL-C015','Sketch over-constrained (redundant or conflicting)'],['MEL-C016','Invalid sketch profile'],['MEL-C017','Geometry precondition not met'],['MEL-C018','Invalid requirement'],['MEL-C019','Requirement reads construction'],['MEL-C020','The last step does not produce one solid'],['MEL-C021','Text contains a control, format or separator character'],['MEL-R001–R006','Resource caps exceeded'],['MEL-X001','Step not supported by the backend'],['MEL-X002','Kernel operation failed, or broke a post-condition'],['MEL-X003','A selector no longer matches the body'],['MEL-X004','Result is not exactly one valid solid'],['MEL-X005','Backend unavailable']];
+const CODES=[["MEL-C001","Capability items and construction items in one design"],["MEL-C002","Unknown step kind"],["MEL-C003","Unknown field for this step kind"],["MEL-C004","Missing required field (no defaults)"],["MEL-C005","Duplicate field or duplicate name"],["MEL-C006","Undefined name, or a name used above its definition"],["MEL-C007","Reference to the wrong kind of thing"],["MEL-C008","Unknown selector for this step"],["MEL-C009","Wrong kind of value"],["MEL-C010","Wrong dimension"],["MEL-C011","Unknown unit"],["MEL-C012","Value out of range"],["MEL-C013","Invalid choice for a text field"],["MEL-C014","Sketch under-constrained"],["MEL-C015","Sketch over-constrained"],["MEL-C016","Invalid sketch profile"],["MEL-C017","Geometry precondition not met"],["MEL-C018","Invalid requirement"],["MEL-C019","Requirement reads construction"],["MEL-C020","The last step does not produce one solid"],["MEL-C021","Text contains a control, format or separator character"],["MEL-C022","Solid moved twice"],["MEL-C023","Dead body"],["MEL-C024","Operator obligation fails"],["MEL-C025","Component contract does not hold"],["MEL-C026","Obligation cannot be decided"],["MEL-C027","Not allowed in a component or a 0.4 name"],["MEL-C028","Import not found"],["MEL-C029","Import names a path, URL or bare name"],["MEL-C030","Import cycle"],["MEL-C031","Not exported by the imported part"],["MEL-C032","Not a part"],["MEL-C033","Selector of the wrong kind"],["MEL-C034","Placement is not exact or does not hold"],["MEL-C035","Not allowed in an assembly, or an assembly where it cannot go"],["MEL-R001","More than 2,000 steps"],["MEL-R002","More than 256 pattern instances"],["MEL-R003","Alias chain deeper than 8"],["MEL-R004","Values nested deeper than 32"],["MEL-R005","More than 1,000,000 work units"],["MEL-R006","Compile deadline exceeded"],["MEL-R007","Component calls nested deeper than 8"],["MEL-R008","Expanded name longer than 64 characters"],["MEL-R009","Import graph deeper than 64"],["MEL-R010","More than 10,000,000 units in a model"],["MEL-R011","Too many placements"],["MEL-R012","Worker over its memory cap"],["MEL-X001","Step not supported by the backend"],["MEL-X002","Kernel operation failed"],["MEL-X003","Selector no longer matches the body"],["MEL-X004","Result is not exactly one valid solid"],["MEL-X005","Backend unavailable"]];
 document.getElementById('codes').innerHTML=CODES.map(([c,m])=>`<tr><td><code>${c}</code></td><td>${m}</td></tr>`).join('');
 const hl=s=>{if(/^\s*\/\//.test(s))return '<span class="cm">'+s+'</span>';return s.replace(/(&quot;.*?&quot;|"[^"]*")/g,'<span class="s">$1</span>').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(language|design|part|assembly|component|use|place|array|export|check|sketch|extrude|revolve|sweep|loft|pattern|boolean|fillet|chamfer|shell|require|let|name|sqrt)\b(?![^<]*>)/g,'<span class="kw">$1</span>').replace(/(\d+(?:\.\d+)?) (mm|kg|deg|kg_per_m3)\b/g,'$1 <span class="u">$2</span>')};
 document.querySelectorAll('pre[data-mir]').forEach(p=>{p.innerHTML=p.innerHTML.split('\n').map(hl).join('\n')});
