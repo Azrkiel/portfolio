@@ -67,8 +67,12 @@ test("serves public assets without exposing source, database or encoded paths", 
   try {
     const page = await fetch(app.url);
     assert.equal(page.status, 200);
-    assert.match(await page.text(), /glider-model.js/);
-    for (const path of ["/server.js", "/tests/server.test.js", "/data/flights.sqlite", "/.git/config", "/assets/%2e%2e/server.js", "/%ZZ"]) {
+    assert.match(await page.text(), /href="reverie\/"/);
+    const classic = await fetch(app.url + "/classic/");
+    assert.equal(classic.status, 200);
+    assert.match(await classic.text(), /\.\.\/glider-model\.js/);
+    for (const path of ["/server.js", "/tests/server.test.js", "/data/flights.sqlite", "/.git/config", "/assets/%2e%2e/server.js", "/%ZZ",
+      "/styles.css", "/main.js", "/reverie/../server.js", "/classic/%2e%2e/server.js", "/reverie/x.html", "/mel/x.html", "/classic/glider-model.js"]) {
       const response = await fetch(app.url + path);
       assert.ok([400, 404].includes(response.status), `${path}: ${response.status}`);
     }
@@ -89,5 +93,29 @@ test("bounds flight submissions per remote address", async () => {
     assert.equal(limited.status, 429);
     assert.ok(limited.headers.get("retry-after"));
     assert.equal((await fetch(app.url + "/api/leaderboard")).status, 200);
+  } finally { await app.close(); }
+});
+
+test("serves the Reverie docs and the classic site at their folders", async () => {
+  const app = await start(":memory:");
+  try {
+    for (const [path, pattern, type] of [["/reverie/", /Reverie documentation/, "text/html"], ["/classic/", /glider-model/, "text/html"],
+      ["/classic/styles.css", /./, "text/css"], ["/classic/main.js", /deskRequest/, "text/javascript"]]) {
+      const response = await fetch(app.url + path);
+      assert.equal(response.status, 200, path);
+      assert.ok(response.headers.get("content-type").startsWith(type), path);
+      assert.match(await response.text(), pattern, path);
+    }
+    for (const path of ["/reverie", "/classic"]) {
+      const response = await fetch(app.url + path, { redirect: "manual" });
+      assert.equal(response.status, 301, path);
+      assert.equal(response.headers.get("location"), path + "/");
+    }
+    for (const path of ["/mel", "/mel/", "/mel/index.html"]) {  // the old address of the docs, from when the language was MEL
+      const response = await fetch(app.url + path, { redirect: "manual" });
+      assert.equal(response.status, 301, path);
+      assert.equal(response.headers.get("location"), "/reverie/");
+      assert.match(await (await fetch(app.url + path)).text(), /Reverie documentation/, path);
+    }
   } finally { await app.close(); }
 });
