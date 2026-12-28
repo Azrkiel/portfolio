@@ -59,6 +59,12 @@ h1 em{color:var(--acc)}
 .scue span{width:1px;height:38px;background:linear-gradient(var(--acc),transparent);animation:drop 1.8s ease-in-out infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
+/* film */
+#film{border-top:1px solid var(--line)}
+.fin{max-width:1400px;margin:0 auto;padding:clamp(56px,9vh,110px) 48px clamp(56px,9vh,110px)}
+#filmv{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--bg)}
+@media(max-width:800px){.fin{padding:48px 18px}}
+
 /* proof strip */
 #proof{border-top:1px solid var(--line)}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -518,6 +524,7 @@ html:not(.has-claude) .no-claude{display:block}
 
 <nav id="dots" aria-label="Chapters">
   <a href="#hero" aria-label="Top"></a>
+  <a href="#film" aria-label="Film"></a>
   <a href="#mirum" aria-label="Mirum"></a>
   <a href="#kernel" aria-label="Morpheus"></a>
   <a href="#reverie" aria-label="Reverie"></a>
@@ -553,6 +560,17 @@ html:not(.has-claude) .no-claude{display:block}
     <span>cut open to show the channels · move your mouse</span>
   </div>
   <div class="scue">scroll<span></span></div>
+</section>
+
+<!-- FILM -->
+<section id="film" data-name="film">
+  <div class="fin">
+    <div class="dh"><h3 class="rv">From a sentence to a motor.</h3><p class="rv">One part, front to end. Reverie writes it down, Morpheus wires it and works out the currents, and Mirum puts it together and checks it.</p></div>
+    <div class="frame rv"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+      <video id="filmv" src="assets/film/motor.mp4" poster="assets/film/motor.jpg" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="A one-minute animation without sound. A sentence describes a 12 V motor with its driver built in. Its finned housing grows from Reverie code, Morpheus places 46 parts on the circuit board, lays the copper and works out three currents, its geometry kernel cuts a plate, and Mirum puts 61 parts together, checks them and opens the running motor."></video>
+    </div>
+    <p class="cap"><span>The shapes, copper, currents and checks are what Mirum and Morpheus gave for this motor. The movement, the light and the legs of the chips are drawn for the film.</span><span>61 s, no sound</span></p>
+  </div>
 </section>
 
 <!-- PROOF -->
@@ -2096,6 +2114,17 @@ safe('palette',()=>{
   pl.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)go(list[+li.dataset.i])});
   pal.addEventListener('click',e=>{if(e.target===pal)close()});
 });
+}
+</script>
+<script>
+{ // the film plays while it is on screen, and leaves the choice to whoever wants less movement
+  const film=document.getElementById('filmv'),calm=matchMedia('(prefers-reduced-motion: reduce)');let mine=false,stopped=false;
+  film.addEventListener('pause',()=>{if(!mine&&!film.ended)stopped=true;mine=false});
+  film.addEventListener('play',()=>{stopped=false});
+  new IntersectionObserver(([e])=>{
+    if(e.isIntersecting){if(film.paused&&!stopped&&!calm.matches)film.play().catch(()=>{})}
+    else if(!film.paused){mine=true;film.pause()}
+  },{threshold:.35}).observe(film);
 }
 </script>
 </body>

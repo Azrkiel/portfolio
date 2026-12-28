@@ -9,6 +9,7 @@ A dark, terminal-style portfolio, one project per chapter, each with a live demo
   wheels) placed from the kernel's vehicle fixture, with the configurations the kernel checked.
 - **Reverie** (the design language, called MEL until Dec 24, 2026): a mounting plate compiled by its real compiler,
   plus full documentation at `/reverie/`. The old `/mel/` address redirects there.
+- **The film** (`assets/film/motor.mp4`): one motor from a sentence to its files, 61 seconds, no sound. It plays while it is on screen.
 - **SignLine, Speak Up, OnPaper, BenchCAD, XVANT** and contact. Press `Ctrl K` or `/` to jump anywhere.
 
 The previous "Messenger Between Atoms & Agents" site, with its glider flight lab and leaderboard, is kept at

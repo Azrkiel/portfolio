@@ -119,3 +119,24 @@ test("serves the Reverie docs and the classic site at their folders", async () =
     }
   } finally { await app.close(); }
 });
+
+test("serves the film whole and in parts, as Safari asks for it", async () => {
+  const app = await start(":memory:");
+  try {
+    const url = app.url + "/assets/film/motor.mp4";
+    const whole = await fetch(url);
+    assert.equal(whole.status, 200);
+    assert.equal(whole.headers.get("content-type"), "video/mp4");
+    assert.equal(whole.headers.get("accept-ranges"), "bytes");
+    const bytes = Buffer.from(await whole.arrayBuffer());
+    const size = bytes.length;
+    for (const [range, from, to] of [["bytes=0-1", 0, 1], ["bytes=100-", 100, size - 1], ["bytes=-10", size - 10, size - 1], [`bytes=5-${size * 2}`, 5, size - 1]]) {
+      const part = await fetch(url, { headers: { Range: range } });
+      assert.equal(part.status, 206, range);
+      assert.equal(part.headers.get("content-range"), `bytes ${from}-${to}/${size}`, range);
+      assert.deepEqual(Buffer.from(await part.arrayBuffer()), bytes.subarray(from, to + 1), range);
+    }
+    assert.equal((await fetch(url, { headers: { Range: `bytes=${size}-` } })).status, 416);
+    assert.match(await (await fetch(app.url)).text(), /assets\/film\/motor\.mp4/);
+  } finally { await app.close(); }
+});
